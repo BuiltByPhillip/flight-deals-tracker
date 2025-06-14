@@ -6,6 +6,14 @@ import { ThemeProvider } from "~/app/components/theme-provider"
 
 import { TRPCReactProvider } from "~/trpc/react";
 import { Button } from "./components/button";
+import {
+	ClerkProvider,
+	SignInButton,
+	SignUpButton,
+	SignedIn,
+	SignedOut,
+	UserButton,
+} from '@clerk/nextjs'
 
 export const metadata: Metadata = {
 	title: "Create T3 App",
@@ -22,23 +30,36 @@ export default function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
+		<ClerkProvider>
+			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
-				<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-					<header className="items-center flex justify-between px-4 py-2">
-						<div className="text-lg font-bold">DealsByPhil</div>
-						<div className="flex space-x-4">
-							<Button variant="secondary">Create login</Button>
-							<Button variant="default">Login</Button>
-						</div>
+			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+				<header className="items-center flex justify-between px-4 py-2">
+					<div className="text-lg font-bold">DealsByPhil</div>
+					<div className="flex space-x-4">
+						<SignedOut>
+							<SignInButton mode="modal">
+								<Button variant="default">Login</Button>
+							</SignInButton>
+							<SignUpButton mode="modal">
+								<Button variant="secondary">Create login</Button>
+							</SignUpButton>
+						</SignedOut>
+						<SignedIn>
+							<UserButton/>
+						</SignedIn>
 
-					</header>
-					<TRPCReactProvider>
-						{children}
-					</TRPCReactProvider>
-				</ThemeProvider>
+					</div>
+
+				</header>
+				<TRPCReactProvider>
+					{children}
+				</TRPCReactProvider>
+			</ThemeProvider>
 
 			</body>
-		</html>
+			</html>
+		</ClerkProvider>
+
 	);
 }

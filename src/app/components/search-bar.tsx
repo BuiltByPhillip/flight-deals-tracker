@@ -1,7 +1,6 @@
 "use client";
 
 import type {SearchParams} from "next/dist/server/request/search-params";
-import type {DateTime} from "@auth/core/providers/kakao";
 
 interface SearchBarProps {
     className?: string;
