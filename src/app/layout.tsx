@@ -2,9 +2,10 @@ import "~/styles/globals.css";
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { ThemeProvider } from "~/app/_components/theme-provider"
+import { ThemeProvider } from "~/app/components/theme-provider"
 
 import { TRPCReactProvider } from "~/trpc/react";
+import { Button } from "./components/button";
 
 export const metadata: Metadata = {
 	title: "Create T3 App",
@@ -23,12 +24,11 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
-				<ThemeProvider
-					attribute="class"
-					defaultTheme="system"
-					enableSystem
-					disableTransitionOnChange
-				>
+				<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+					<header className="items-center flex justify-between px-4 py-2">
+						<div className="text-lg font-bold">DealsByPhil</div>
+						<Button variant="default">Login</Button>
+					</header>
 					<TRPCReactProvider>
 						{children}
 					</TRPCReactProvider>
