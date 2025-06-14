@@ -2,10 +2,10 @@ import "~/styles/globals.css";
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { ThemeProvider } from "~/app/components/theme-provider"
+import { ThemeProvider } from "~/app/components/ui/theme-provider"
 
 import { TRPCReactProvider } from "~/trpc/react";
-import { Button } from "./components/button";
+import { Button } from "./components/ui/button";
 import {
 	ClerkProvider,
 	SignInButton,
@@ -34,7 +34,7 @@ export default function RootLayout({
 			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
 			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-				<header className="items-center flex justify-between px-4 py-2">
+				<header className="items-center flex justify-between px-100 py-2">
 					<div className="text-lg font-bold">DealsByPhil</div>
 					<div className="flex space-x-4">
 						<SignedOut>
