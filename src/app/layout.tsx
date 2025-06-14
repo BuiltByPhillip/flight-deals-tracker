@@ -27,7 +27,11 @@ export default function RootLayout({
 				<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 					<header className="items-center flex justify-between px-4 py-2">
 						<div className="text-lg font-bold">DealsByPhil</div>
-						<Button variant="default">Login</Button>
+						<div className="flex space-x-4">
+							<Button variant="secondary">Create login</Button>
+							<Button variant="default">Login</Button>
+						</div>
+
 					</header>
 					<TRPCReactProvider>
 						{children}
