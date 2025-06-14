@@ -17,5 +17,10 @@ interface TravelSearchParams {
 }
 
 export function SearchBar({ className, onSearch }: SearchBarProps){
-
+    return (
+        <div className={className}>
+            {/* Your search bar UI here */}
+            <input type="text" placeholder="Where are you going?" />
+        </div>
+    );
 }
