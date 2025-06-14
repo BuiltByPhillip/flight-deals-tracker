@@ -1,5 +1,6 @@
 import { auth } from "~/server/auth";
 import { HydrateClient, api } from "~/trpc/server";
+import {SearchBar} from "~/app/components/search-bar";
 
 export default async function Home() {
 	const session = await auth();
@@ -11,6 +12,9 @@ export default async function Home() {
 	return (
 		<HydrateClient>
 			<main className="min-h-screen bg-background text-foreground">
+				<div className="min-h-screen flex items-center justify-center">
+					<SearchBar></SearchBar>
+				</div>
 
 			</main>
 		</HydrateClient>
