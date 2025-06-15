@@ -3,6 +3,7 @@
 import type {SearchParams} from "next/dist/server/request/search-params";
 import { Popover, PopoverTrigger, PopoverContent } from "~/app/components/ui/popover";
 import { Input } from "~/app/components/ui/input";
+import { Combobox } from "~/app/components/ui/combobox";
 import { useState } from "react";
 
 interface SearchBarProps {
@@ -47,9 +48,12 @@ function DestinationInput({searchInputText}: DestinationInputProps) {
 
 export function SearchBar({ className, onSearch }: SearchBarProps){
     return (
-        <div className={className}>
-            <DestinationInput searchInputText={"Departure Airport"}/>
-            <DestinationInput searchInputText={"Destination Airport"}/>
+        <div className={`w-full max-w-3xl ${className}`}>
+            <div className="flex rounded-full bg-primary border border-input shadow-sm overflow-hidden">
+                <Combobox searchInputText={"Select Airport"}/>
+                <Combobox searchInputText={"Select Airport"}/>
+            </div>
+
         </div>
     );
 }

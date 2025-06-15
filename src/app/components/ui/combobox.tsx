@@ -53,8 +53,8 @@ export function Combobox({searchInputText}: ComboboxProps) {
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
-                    variant="outline"
-                    role="combobox"
+                    variant="searchBar"
+                    size="default"
                     aria-expanded={open}
                     className="w-[200px] justify-between"
                 >
@@ -64,7 +64,7 @@ export function Combobox({searchInputText}: ComboboxProps) {
                     <ChevronsUpDown className="opacity-50" />
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-[200px] p-0">
+            <PopoverContent className="w-[200px] p-0 !border-none">
                 <Command>
                     <CommandInput placeholder={searchInputText} className="h-9" />
                     <CommandList>
