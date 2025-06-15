@@ -61,7 +61,6 @@ export function Combobox({searchInputText}: ComboboxProps) {
                     {value
                         ? frameworks.find((framework) => framework.value === value)?.label
                         : searchInputText}
-                    <ChevronsUpDown className="opacity-50" />
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-[200px] p-0 !border-none">
