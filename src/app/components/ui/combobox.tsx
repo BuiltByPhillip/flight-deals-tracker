@@ -21,24 +21,24 @@ import {
 
 const frameworks = [
     {
-        value: "next.js",
-        label: "Next.js",
+        value: "copenhagen",
+        label: "Copenhagen",
     },
     {
-        value: "sveltekit",
-        label: "SvelteKit",
+        value: "aalborg",
+        label: "Aalborg",
     },
     {
-        value: "nuxt.js",
-        label: "Nuxt.js",
+        value: "milano",
+        label: "Milano",
     },
     {
-        value: "remix",
-        label: "Remix",
+        value: "venice",
+        label: "Venice",
     },
     {
-        value: "astro",
-        label: "Astro",
+        value: "miami",
+        label: "Miami",
     },
 ]
 
