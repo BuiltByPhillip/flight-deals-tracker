@@ -17,39 +17,10 @@ interface TravelSearchParams {
     travelers: number;
 }
 
-interface DestinationInputProps {
-    searchInputText: string;
-}
-
-function DestinationInput({searchInputText}: DestinationInputProps) {
-    const [value, setValue] = useState("");
-    const [open, setOpen] = useState(false);
-
-    return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <Input
-                    placeholder={searchInputText}
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                />
-            </PopoverTrigger>
-            <PopoverContent className="w-72">
-                {/* You can put suggestions or a list here */}
-                <ul className="space-y-2">
-                    <li className="hover:bg-accent px-2 py-1 rounded">Paris, France</li>
-                    <li className="hover:bg-accent px-2 py-1 rounded">New York, USA</li>
-                    <li className="hover:bg-accent px-2 py-1 rounded">Tokyo, Japan</li>
-                </ul>
-            </PopoverContent>
-        </Popover>
-    );
-}
-
 export function SearchBar({ className, onSearch }: SearchBarProps){
     return (
-        <div className={`w-full max-w-3xl ${className}`}>
-            <div className="flex rounded-full bg-primary border border-input shadow-sm overflow-hidden">
+        <div className={`w-full max-w-4xl ${className}`}>
+            <div className="flex h-14 items-center rounded-full bg-primary border-input shadow-sm overflow-hidden ">
                 <Combobox searchInputText={"Select Airport"}/>
                 <Combobox searchInputText={"Select Airport"}/>
             </div>
