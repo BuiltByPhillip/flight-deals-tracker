@@ -14,6 +14,7 @@ import {
 	SignedOut,
 	UserButton,
 } from '@clerk/nextjs'
+import {clerkAppearance} from "~/lib/clerkConfig";
 
 export const metadata: Metadata = {
 	title: "Create T3 App",
@@ -30,7 +31,22 @@ export default function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<ClerkProvider>
+		<ClerkProvider
+			appearance={clerkAppearance}
+			localization={{
+				signIn: {
+					start: {
+						title: "Welcome to DealsByPhil",
+						subtitle: "Login to access your flight trackers",
+					},
+				},
+				signUp: {
+					start: {
+						title: "Join DealsByPhil",
+						subtitle: "Create your account and start tracking flight deals",
+					},
+				},
+			}}>
 			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
 			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
