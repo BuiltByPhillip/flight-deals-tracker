@@ -20,18 +20,22 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         <div className={`w-full max-w-4xl ${className}`}>
             <div className="flex h-14 items-center rounded-full bg-primary border-input shadow-sm overflow-hidden">
 
+                {/*Departure Airport*/}
                 <div className="flex h-full">
                     <Combobox searchInputText={"Select Airport"}/>
                 </div>
 
+                {/*Arrival Airport*/}
                 <div className="flex h-full">
                     <Combobox searchInputText={"Select Airport"}/>
                 </div>
 
+                {/*Start date*/}
                 <div className="flex h-full">
                     <DatePicker></DatePicker>
                 </div>
 
+                {/*End date*/}
                 <div className="flex h-full">
                     <DatePicker></DatePicker>
                 </div>
