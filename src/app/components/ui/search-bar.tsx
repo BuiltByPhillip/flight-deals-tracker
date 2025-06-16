@@ -3,6 +3,7 @@
 import type {SearchParams} from "next/dist/server/request/search-params";
 import { Combobox } from "~/app/components/ui/combobox";
 import { DatePicker } from "~/app/components/ui/date-picker";
+import VerticalSeparator from "~/app/components/ui/vertical-separator";
 
 interface SearchBarProps {
     className?: string;
@@ -21,8 +22,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             <div className="flex h-14 items-center rounded-full bg-primary border-input shadow-sm overflow-hidden">
 
                 {/*Departure Airport*/}
-                <div className="flex h-full">
+                <div className="group/button-1 flex h-full">
                     <Combobox searchInputText={"Select Airport"}/>
+                </div>
+
+                <div>
+                    <VerticalSeparator/>
                 </div>
 
                 {/*Arrival Airport*/}
@@ -30,9 +35,17 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <Combobox searchInputText={"Select Airport"}/>
                 </div>
 
+                <div>
+                    <VerticalSeparator/>
+                </div>
+
                 {/*Start date*/}
                 <div className="flex h-full">
                     <DatePicker></DatePicker>
+                </div>
+
+                <div>
+                    <VerticalSeparator/>
                 </div>
 
                 {/*End date*/}
