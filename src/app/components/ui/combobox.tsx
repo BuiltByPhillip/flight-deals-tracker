@@ -56,7 +56,7 @@ export function Combobox({searchInputText}: ComboboxProps) {
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
-                    className="w-[200px] h-full justify-between"
+                    className="h-full w-auto justify-between"
                 >
                     {value
                         ? frameworks.find((framework) => framework.value === value)?.label

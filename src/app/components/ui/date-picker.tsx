@@ -22,9 +22,9 @@ export function DatePicker() {
                 <Button
                     variant="searchBar"
                     data-empty={!date}
-                    className="data-[empty=true]:text-muted-foreground w-[120px] h-full justify-start text-left font-normal"
+                    className="h-full data-[empty=true]:text-muted-foreground w-auto min-w-[105px] max-w-[121px] justify-start text-left font-normal justify-center"
                 >
-                    {date ? format(date, "dd MMMM yyyy") : <span>Pick a date</span>}
+                    {date ? format(date, "dd MMMM") : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
