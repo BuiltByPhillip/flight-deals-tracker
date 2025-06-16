@@ -19,7 +19,7 @@ import {
     PopoverTrigger,
 } from "./popover"
 
-const frameworks = [
+const airports = [
     {
         value: "copenhagen",
         label: "Copenhagen",
@@ -53,13 +53,14 @@ export function Combobox({searchInputText}: ComboboxProps) {
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    data-empty={value === '' || !value}
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
-                    className="h-full w-auto justify-between"
+                    className="h-full w-auto justify-between data-[empty=true]:text-muted-foreground"
                 >
                     {value
-                        ? frameworks.find((framework) => framework.value === value)?.label
+                        ? airports.find((airport) => airport.value === value)?.label
                         : searchInputText}
                 </Button>
             </PopoverTrigger>
@@ -69,7 +70,7 @@ export function Combobox({searchInputText}: ComboboxProps) {
                     <CommandList>
                         <CommandEmpty>No results found.</CommandEmpty>
                         <CommandGroup>
-                            {frameworks.map((framework) => (
+                            {airports.map((framework) => (
                                 <CommandItem
                                     key={framework.value}
                                     value={framework.value}
