@@ -1,11 +1,8 @@
 "use client";
 
 import type {SearchParams} from "next/dist/server/request/search-params";
-import { Popover, PopoverTrigger, PopoverContent } from "~/app/components/ui/popover";
-import { Input } from "~/app/components/ui/input";
 import { Combobox } from "~/app/components/ui/combobox";
 import { DatePicker } from "~/app/components/ui/date-picker";
-import { useState } from "react";
 
 interface SearchBarProps {
     className?: string;
