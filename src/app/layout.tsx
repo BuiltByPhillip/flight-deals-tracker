@@ -4,6 +4,12 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "~/app/components/ui/theme-provider"
+import {
+	NavigationMenu, NavigationMenuContent,
+	NavigationMenuItem, NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuTrigger
+} from "~/app/components/ui/navigation-menu"
 
 import { TRPCReactProvider } from "~/trpc/react";
 import { Button } from "./components/ui/button";
@@ -68,6 +74,23 @@ export default function RootLayout({
 							className="hidden dark:block"
 						/>
 					</a>
+
+					<div>
+						<NavigationMenu>
+							<NavigationMenuList>
+								<NavigationMenuItem>
+									<NavigationMenuLink>Homepage</NavigationMenuLink>
+								</NavigationMenuItem>
+								<NavigationMenuItem>
+									<NavigationMenuLink>Current Flight Alerts</NavigationMenuLink>
+								</NavigationMenuItem>
+								<NavigationMenuItem>
+									<NavigationMenuLink>About</NavigationMenuLink>
+								</NavigationMenuItem>
+							</NavigationMenuList>
+						</NavigationMenu>
+					</div>
+
 					<div className="flex space-x-4">
 						<SignedOut>
 							<SignInButton mode="modal">
