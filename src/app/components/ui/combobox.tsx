@@ -44,9 +44,10 @@ const airports = [
 
 interface ComboboxProps {
     searchInputText: string;
+    heading: string;
 }
 
-export function Combobox({searchInputText}: ComboboxProps) {
+export function Combobox({searchInputText, heading}: ComboboxProps) {
     const [open, setOpen] = React.useState(false)
     const [value, setValue] = React.useState("")
     return (
@@ -57,8 +58,12 @@ export function Combobox({searchInputText}: ComboboxProps) {
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
-                    className="h-full w-auto justify-between data-[empty=true]:text-muted-foreground"
+                    className="flex flex-col items-start gap-0.3 h-full w-auto justify-between data-[empty=true]:text-muted-foreground"
                 >
+                    {/* Header */}
+                    <span className="text-sm text-primary-foreground">{heading}</span>
+
+                    {/* Value */}
                     {value
                         ? airports.find((airport) => airport.value === value)?.label
                         : searchInputText}
