@@ -22,8 +22,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             <div className="flex h-14 rounded-full bg-primary border-input shadow-sm overflow-hidden">
 
                 {/*Departure Airport*/}
-                <div className="group/button-1 flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Departure"}/>
+                <div className="flex h-full">
+                    <Combobox searchInputText={"Select Airport"} heading={"Departure"} buttonWidth={"150"}/>
                 </div>
 
                 <div>
@@ -32,7 +32,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Arrival Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"}/>
+                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} buttonWidth={"150"}/>
                 </div>
 
                 <div>
