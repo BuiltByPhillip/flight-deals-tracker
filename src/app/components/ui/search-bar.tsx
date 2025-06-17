@@ -43,7 +43,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         <div ref={searchBarRef} className={`w-full max-w-4xl ${className}`}>
             <div className={cn(
                 "flex h-14 items-center rounded-full bg-primary border-input overflow-hidden",
-                activeSection ? "bg-muted" : "bg-primary"
+                activeSection ? "duration-200 bg-muted-foreground" : "bg-primary"
                 )}>
 
                 {/*Departure Airport*/}
@@ -66,7 +66,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Start date*/}
                 <div className="flex h-full">
-                    <DatePicker heading={"Start"} minButtonWidth={"105"} maxButtonWidth={"121"}/>
+                    <DatePicker heading={"Start"} minButtonWidth={"105"} maxButtonWidth={"121"} isActive={activeSection === "startDate"} onActivate={() => setActiveSection("startDate")}/>
                 </div>
 
                 <div>
@@ -75,7 +75,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*End date*/}
                 <div className="flex h-full">
-                    <DatePicker heading={"End"} minButtonWidth={"105"} maxButtonWidth={"121"}/>
+                    <DatePicker heading={"End"} minButtonWidth={"105"} maxButtonWidth={"121"} isActive={activeSection === "endDate"} onActivate={() => setActiveSection("endDate")}/>
                 </div>
 
             </div>

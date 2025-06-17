@@ -17,18 +17,27 @@ interface DatePickerProps {
     heading: string;
     minButtonWidth: string;
     maxButtonWidth: string;
+    isActive?: boolean;
+    onActivate?: () => void;
 }
 
-export function DatePicker({heading, minButtonWidth, maxButtonWidth}: DatePickerProps) {
+export function DatePicker({heading, minButtonWidth, maxButtonWidth, isActive, onActivate}: DatePickerProps) {
     const [date, setDate] = React.useState<Date>()
 
     return (
         <Popover>
             <PopoverTrigger asChild>
                 <Button
+                    onFocus={onActivate}
                     variant="searchBar"
                     data-empty={!date}
-                    className={cn(`flex flex-col gap-0.3 pl-6 pr-6 h-full items-start data-[empty=true]:text-muted-foreground w-auto min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px] justify-start justify-center`)}
+                    className={cn(
+                        "flex flex-col gap-0.3 pl-6 pr-6 h-full items-start data-[empty=true]:text-muted-foreground w-auto justify-start justify-center",
+                        'min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px]',
+                        isActive
+                            ? "bg-primary shadow-md rounded-full"
+                            : "bg-transparent hover:bg-secondary/30"
+                    )}
                 >
                     <span className="text-sm text-primary-foreground">{heading}</span>
                     {date ? format(date, "dd MMMM") : <span>Pick a date</span>}
