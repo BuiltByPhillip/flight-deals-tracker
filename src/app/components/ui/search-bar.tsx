@@ -23,7 +23,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Departure Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Departure"} buttonWidth={"150"}/>
+                    <Combobox searchInputText={"Select Airport"} heading={"Departure"} minButtonWidth={"150"}/>
                 </div>
 
                 <div>
@@ -32,7 +32,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Arrival Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} buttonWidth={"150"}/>
+                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} minButtonWidth={"150"}/>
                 </div>
 
                 <div>
@@ -41,7 +41,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Start date*/}
                 <div className="flex h-full">
-                    <DatePicker></DatePicker>
+                    <DatePicker heading={"Start"} minButtonWidth={"105"} maxButtonWidth={"121"}/>
                 </div>
 
                 <div>
@@ -50,7 +50,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*End date*/}
                 <div className="flex h-full">
-                    <DatePicker></DatePicker>
+                    <DatePicker heading={"End"} minButtonWidth={"105"} maxButtonWidth={"121"}/>
                 </div>
 
             </div>

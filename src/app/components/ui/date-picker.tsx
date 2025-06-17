@@ -13,7 +13,13 @@ import {
     PopoverTrigger,
 } from "../ui/popover"
 
-export function DatePicker() {
+interface DatePickerProps {
+    heading: string;
+    minButtonWidth: string;
+    maxButtonWidth: string;
+}
+
+export function DatePicker({heading, minButtonWidth, maxButtonWidth}: DatePickerProps) {
     const [date, setDate] = React.useState<Date>()
 
     return (
@@ -22,8 +28,9 @@ export function DatePicker() {
                 <Button
                     variant="searchBar"
                     data-empty={!date}
-                    className="h-full data-[empty=true]:text-muted-foreground w-auto min-w-[105px] max-w-[121px] justify-start text-left font-normal justify-center"
+                    className={cn(`h-full items-start data-[empty=true]:text-muted-foreground w-auto min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px] justify-start font-normal justify-center`)}
                 >
+                    <span>{heading}</span>
                     {date ? format(date, "dd MMMM") : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>
