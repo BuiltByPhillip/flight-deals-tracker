@@ -64,7 +64,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                     size="default"
                     aria-expanded={open}
                     className={cn(
-                        "flex flex-col items-start gap-0.3 h-full pl-6 pr-6 justify-between data-[empty=true]:text-muted-foreground",
+                        "flex flex-col items-start gap-0.3 h-full pl-6 pr-6 justify-between",
                         'w-[${buttonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"

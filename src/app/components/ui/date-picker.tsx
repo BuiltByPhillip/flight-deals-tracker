@@ -32,7 +32,7 @@ export function DatePicker({heading, minButtonWidth, maxButtonWidth, isActive, o
                     variant="searchBar"
                     data-empty={!date}
                     className={cn(
-                        "flex flex-col gap-0.3 pl-6 pr-6 h-full items-start data-[empty=true]:text-muted-foreground w-auto justify-start justify-center",
+                        "flex flex-col gap-0.3 pl-6 pr-6 h-full items-start w-auto justify-start justify-center",
                         'min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"
