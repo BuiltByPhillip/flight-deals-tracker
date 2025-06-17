@@ -28,9 +28,9 @@ export function DatePicker({heading, minButtonWidth, maxButtonWidth}: DatePicker
                 <Button
                     variant="searchBar"
                     data-empty={!date}
-                    className={cn(`h-full items-start data-[empty=true]:text-muted-foreground w-auto min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px] justify-start font-normal justify-center`)}
+                    className={cn(`flex flex-col gap-0.3 pl-6 pr-6 h-full items-start data-[empty=true]:text-muted-foreground w-auto min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px] justify-start justify-center`)}
                 >
-                    <span>{heading}</span>
+                    <span className="text-sm text-primary-foreground">{heading}</span>
                     {date ? format(date, "dd MMMM") : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>
