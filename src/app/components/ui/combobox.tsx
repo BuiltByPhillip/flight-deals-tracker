@@ -68,7 +68,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                         'w-[${buttonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"
-                            : "bg-transparent hover:bg-secondary/30"
+                            : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
                     {/* Header */}

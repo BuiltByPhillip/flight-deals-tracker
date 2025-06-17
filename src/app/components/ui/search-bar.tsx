@@ -43,7 +43,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         <div ref={searchBarRef} className={`w-full max-w-4xl ${className}`}>
             <div className={cn(
                 "flex h-14 items-center rounded-full bg-primary border-input overflow-hidden",
-                activeSection ? "duration-200 bg-[var(--muted-searchbar)]" : "bg-primary"
+                activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
                 )}>
 
                 {/*Departure Airport*/}

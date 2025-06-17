@@ -36,7 +36,7 @@ export function DatePicker({heading, minButtonWidth, maxButtonWidth, isActive, o
                         'min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"
-                            : "bg-transparent hover:bg-secondary/30"
+                            : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
                     <span className="text-sm text-primary-foreground">{heading}</span>
