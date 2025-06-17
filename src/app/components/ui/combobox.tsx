@@ -45,21 +45,27 @@ const airports = [
 interface ComboboxProps {
     searchInputText: string;
     heading: string;
-    minButtonWidth: string;
+    buttonWidth: string;
+    isActive?: boolean;
+    onActivate?: () => void;
 }
 
-export function Combobox({searchInputText, heading, minButtonWidth}: ComboboxProps) {
+export function Combobox({searchInputText, heading, buttonWidth, isActive, onActivate}: ComboboxProps) {
     const [open, setOpen] = React.useState(false)
     const [value, setValue] = React.useState("")
+
     return (
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    onFocus={onActivate}
                     data-empty={value === '' || !value}
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
-                    className={cn(`flex flex-col items-start gap-0.3 h-full pl-6 pr-6 min-w-[${minButtonWidth}px] justify-between data-[empty=true]:text-muted-foreground`)}
+                    className={cn(`flex flex-col items-start gap-0.3 h-full pl-6 pr-6 w-[${buttonWidth}px] justify-between data-[empty=true]:text-muted-foreground`,
+                        isActive ? "bg-primary shadow-md rounded-full" : "bg-transparent"
+                    )}
                 >
                     {/* Header */}
                     <span className="text-sm text-primary-foreground">{heading}</span>
