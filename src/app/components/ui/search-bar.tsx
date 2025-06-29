@@ -73,7 +73,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         searchInputText={"Select Airport"}
                         heading={"Departure"} buttonWidth={"200"}
                         isActive={activeSection === "departure"}
-                        onActivate={() => setActiveSection("departure")}
+                        onActivate={() => setActiveSection((prev) => (prev === "departure" ? null : "departure"))}
                         onSelect={() => setActiveSection(null)}
                     />
                 </div>
@@ -88,7 +88,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         searchInputText={"Select Airport"}
                         heading={"Arrival"} buttonWidth={"200"}
                         isActive={activeSection === "arrival"}
-                        onActivate={() => setActiveSection("arrival")}
+                        onActivate={() => setActiveSection((prev) => (prev === "arrival" ? null : "arrival"))}
                         onSelect={() => setActiveSection(null)}
                     />
                 </div>
