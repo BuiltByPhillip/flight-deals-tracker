@@ -1,0 +1,57 @@
+"use client"
+
+
+import Image from "next/image";
+import {NavigationMenu} from "~/app/components/ui/navigation-menu";
+import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} from "@clerk/nextjs";
+import {Button} from "~/app/components/ui/button";
+
+export function Header() {
+    const { isSignedIn } = useUser()
+
+    const navItems = [
+        { label: "Home", href: "/" },
+        { label: "Flight Alerts", href: "/alerts", requiresAuth: true},
+        { label: "About", href: "/about"}
+    ];
+
+    return (
+        <header className="relative items-center flex justify-between px-100 py-2">
+            <a href="/" className="flex items-center space-x-2">
+                <Image
+                    src="/LogoBlack.svg"
+                    alt="DealsByPhil logo (lightmode)"
+                    width={40}
+                    height={40}
+                    className="block dark:hidden"
+                />
+                <Image
+                    src="/LogoWhite.svg"
+                    alt="DealsByPhil logo (darkmode)"
+                    width={40}
+                    height={40}
+                    className="hidden dark:block"
+                />
+            </a>
+
+            <div className="absolute left-1/2 transform -translate-x-1/2">
+                <NavigationMenu items={navItems} isLoggedIn={isSignedIn || false}/>
+            </div>
+
+            <div className="flex space-x-4">
+                <SignedOut>
+                    <SignInButton mode="modal">
+                        <Button variant="default">Login</Button>
+                    </SignInButton>
+                    <SignUpButton mode="modal">
+                        <Button variant="secondary">Create login</Button>
+                    </SignUpButton>
+                </SignedOut>
+                <SignedIn>
+                    <UserButton/>
+                </SignedIn>
+            </div>
+
+        </header>
+    );
+}
