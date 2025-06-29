@@ -4,8 +4,10 @@ import type {SearchParams} from "next/dist/server/request/search-params";
 import { Combobox } from "~/app/components/ui/combobox";
 import { DatePicker } from "~/app/components/ui/date-picker";
 import VerticalSeparator from "~/app/components/ui/vertical-separator";
-import React from "react";
+import React, {useState} from "react";
 import {cn} from "~/lib/utils";
+import {FlightOptions} from "~/app/components/ui/flight-search/flight-options";
+import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 
 interface SearchBarProps {
     className?: string;
@@ -21,6 +23,9 @@ interface TravelSearchParams {
 export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeSection, setActiveSection] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
+    const [tripType, setTripType] = useState("return")
+    const [passengers, setPassengers] = useState(1)
+    const [company, setCompany] = useState("any")
 
     React.useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -41,11 +46,19 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
     return (
         <div ref={searchBarRef} className={`w-full max-w-4xl ${className}`}>
+            <FlightOptions
+                className={SEARCH_BAR_START_LEFT_PADDING}
+                tripType={tripType}
+                passengers={passengers}
+                company={company}
+                onTripTypeChange={setTripType}
+                onPassengersChange={setPassengers}
+                onCompanyChange={setCompany}
+            />
             <div className={cn(
                 "flex h-14 items-center rounded-full bg-primary border-input overflow-hidden",
                 activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
                 )}>
-
                 {/*Departure Airport*/}
                 <div className="flex h-full">
                     <Combobox searchInputText={"Select Airport"} heading={"Departure"} buttonWidth={"200"} isActive={activeSection === "departure"} onActivate={() => setActiveSection("departure")}/>

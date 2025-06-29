@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Check, ChevronsUpDown } from "lucide-react"
+import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 
 import { cn } from "~/lib/utils"
 import { Button } from "./button"
@@ -64,7 +65,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                     size="default"
                     aria-expanded={open}
                     className={cn(
-                        "flex flex-col items-start gap-0.3 h-full pl-6 pr-6 justify-between",
+                        `flex flex-col items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6 justify-between`,
                         'w-[${buttonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"
