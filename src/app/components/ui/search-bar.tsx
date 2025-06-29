@@ -8,6 +8,8 @@ import React, {useState} from "react";
 import {cn} from "~/lib/utils";
 import {FlightOptions} from "~/app/components/ui/flight-search/flight-options";
 import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
+import { useActiveSection } from "~/app/hooks/useActiveSection";
+import { useClickOutside } from "~/app/hooks/useClickOutside";
 
 interface SearchBarProps {
     className?: string;
@@ -21,35 +23,29 @@ interface TravelSearchParams {
 }
 
 export function SearchBar({ className, onSearch }: SearchBarProps){
-    const [activeSection, setActiveSection] = React.useState<string | null>(null);
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
     const [tripType, setTripType] = useState("return")
     const [passengers, setPassengers] = useState(1)
     const [company, setCompany] = useState("any")
+    const {
+        activeSection,
+        toggleSection,
+        clearSection,
+    } = useActiveSection();
 
-    React.useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            const target = event.target as Element;
-
-            if (
-                searchBarRef.current &&
-                !searchBarRef.current.contains(target) &&
-                !target.closest('[data-radix-popper-content-wrapper]') &&
-                !target.closest('[data-radix-select-content]') &&
-                !target.closest('[data-radix-popover-content]')
-            ) {
-                setActiveSection(null);
-                setActiveDropdown(null);
-            }
-        };
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, []);
-
+    useClickOutside({
+        ref: searchBarRef,
+        ignoreSelectors: [
+            '[data-radix-popper-content-wrapper]',
+            '[data-radix-select-content]',
+            '[data-radix-popover-content]',
+        ],
+        onClickOutside: () => {
+            clearSection();
+            setActiveDropdown(null);
+        },
+    });
 
     return (
         <div ref={searchBarRef} className={`w-full max-w-4xl ${className}`}>
@@ -70,11 +66,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 {/*Departure Airport*/}
                 <div className="flex h-full">
                     <Combobox
-                        searchInputText={"Select Airport"}
-                        heading={"Departure"} buttonWidth={"200"}
+                        searchInputText="Select Airport"
+                        heading="Departure"
+                        buttonWidth="200"
                         isActive={activeSection === "departure"}
-                        onActivate={() => setActiveSection((prev) => (prev === "departure" ? null : "departure"))}
-                        onSelect={() => setActiveSection(null)}
+                        onActivate={() => toggleSection("departure")}
+                        onSelect={clearSection}
                     />
                 </div>
 
@@ -85,11 +82,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 {/*Arrival Airport*/}
                 <div className="flex h-full">
                     <Combobox
-                        searchInputText={"Select Airport"}
-                        heading={"Arrival"} buttonWidth={"200"}
+                        searchInputText="Select Airport"
+                        heading="Arrival"
+                        buttonWidth="200"
                         isActive={activeSection === "arrival"}
-                        onActivate={() => setActiveSection((prev) => (prev === "arrival" ? null : "arrival"))}
-                        onSelect={() => setActiveSection(null)}
+                        onActivate={() => toggleSection("arrival")}
+                        onSelect={clearSection}
                     />
                 </div>
 
@@ -100,12 +98,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 {/*Start date*/}
                 <div className="flex h-full">
                     <DatePicker
-                        heading={"Start"}
-                        minButtonWidth={"105"}
-                        maxButtonWidth={"121"}
+                        heading="Start"
+                        minButtonWidth="105"
+                        maxButtonWidth="121"
                         isActive={activeSection === "startDate"}
-                        onActivate={() =>
-                            setActiveSection((prev) => (prev === "startDate" ? null : "startDate"))}
+                        onActivate={() => toggleSection("startDate")}
                     />
                 </div>
 
@@ -116,12 +113,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 {/*End date*/}
                 <div className="flex h-full">
                     <DatePicker
-                        heading={"End"}
-                        minButtonWidth={"105"}
-                        maxButtonWidth={"121"}
+                        heading="End"
+                        minButtonWidth="105"
+                        maxButtonWidth="121"
                         isActive={activeSection === "endDate"}
-                        onActivate={() =>
-                            setActiveSection((prev) => (prev === "endDate" ? null : "endDate"))}
+                        onActivate={() => toggleSection("endDate")}
                     />
                 </div>
 
