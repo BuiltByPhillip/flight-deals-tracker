@@ -28,7 +28,7 @@ export function DatePicker({heading, minButtonWidth, maxButtonWidth, isActive, o
         <Popover>
             <PopoverTrigger asChild>
                 <Button
-                    onFocus={onActivate}
+                    onClick={onActivate}
                     variant="searchBar"
                     data-empty={!date}
                     className={cn(

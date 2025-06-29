@@ -99,7 +99,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Start date*/}
                 <div className="flex h-full">
-                    <DatePicker heading={"Start"} minButtonWidth={"105"} maxButtonWidth={"121"} isActive={activeSection === "startDate"} onActivate={() => setActiveSection("startDate")}/>
+                    <DatePicker
+                        heading={"Start"}
+                        minButtonWidth={"105"}
+                        maxButtonWidth={"121"}
+                        isActive={activeSection === "startDate"}
+                        onActivate={() =>
+                            setActiveSection((prev) => (prev === "startDate" ? null : "startDate"))}
+                    />
                 </div>
 
                 <div>
@@ -108,7 +115,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*End date*/}
                 <div className="flex h-full">
-                    <DatePicker heading={"End"} minButtonWidth={"105"} maxButtonWidth={"121"} isActive={activeSection === "endDate"} onActivate={() => setActiveSection("endDate")}/>
+                    <DatePicker
+                        heading={"End"}
+                        minButtonWidth={"105"}
+                        maxButtonWidth={"121"}
+                        isActive={activeSection === "endDate"}
+                        onActivate={() =>
+                            setActiveSection((prev) => (prev === "endDate" ? null : "endDate"))}
+                    />
                 </div>
 
             </div>
