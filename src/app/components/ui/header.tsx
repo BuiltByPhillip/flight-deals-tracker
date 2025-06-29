@@ -6,6 +6,7 @@ import { NavigationMenu } from "~/app/components/ui/navigation-menu";
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import { Button } from "~/app/components/ui/button";
 import { TextScramble } from "~/app/components/ui/effects/text-scramble";
+import { WEBSITE_NAME } from "~/lib/constants";
 
 
 export function Header() {
@@ -22,19 +23,19 @@ export function Header() {
             <a href="/" className="flex items-center space-x-2">
                 <Image
                     src="/LogoBlack.svg"
-                    alt="DealsByPhil logo (lightmode)"
+                    alt={`${WEBSITE_NAME}DealsByPhil logo (lightmode)`}
                     width={40}
                     height={40}
                     className="block dark:hidden"
                 />
                 <Image
                     src="/LogoWhite.svg"
-                    alt="DealsByPhil logo (darkmode)"
+                    alt={`${WEBSITE_NAME} logo (darkmode)`}
                     width={40}
                     height={40}
                     className="hidden dark:block"
                 />
-                <TextScramble className="font-geist-mono text-xl uppercase">FlightMafia</TextScramble>
+                <TextScramble className="font-geist-mono text-xl uppercase">{WEBSITE_NAME}</TextScramble>
             </a>
 
             <div className="absolute left-1/2 transform -translate-x-1/2">

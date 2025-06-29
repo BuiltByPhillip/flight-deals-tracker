@@ -8,6 +8,7 @@ import { ThemeProvider } from "~/app/components/ui/theme-provider"
 import { TRPCReactProvider } from "~/trpc/react";
 import { Button } from "./components/ui/button";
 import { NavigationMenu } from "./components/ui/navigation-menu"
+import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
 import {
 	ClerkProvider,
 	SignInButton,
@@ -20,7 +21,7 @@ import {clerkAppearance} from "~/lib/clerkConfig";
 import {Header} from "~/app/components/ui/header";
 
 export const metadata: Metadata = {
-	title: "DealsByPhil",
+	title: `${WEBSITE_NAME_LOWER}`,
 	description: "A flight pricing tracker",
 	icons: [{ rel: "icon", url: "/LogoWhite.svg" }],
 };
@@ -40,13 +41,13 @@ export default function RootLayout({
 			localization={{
 				signIn: {
 					start: {
-						title: "Welcome to DealsByPhil",
+						title: `Welcome to ${WEBSITE_NAME}`,
 						subtitle: "Login to access your flight trackers",
 					},
 				},
 				signUp: {
 					start: {
-						title: "Join DealsByPhil",
+						title: `Join ${WEBSITE_NAME}`,
 						subtitle: "Create your account and start tracking flight deals",
 					},
 				},
