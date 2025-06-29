@@ -49,9 +49,10 @@ interface ComboboxProps {
     buttonWidth: string;
     isActive?: boolean;
     onActivate?: () => void;
+    onSelect?: () => void;
 }
 
-export function Combobox({searchInputText, heading, buttonWidth, isActive, onActivate}: ComboboxProps) {
+export function Combobox({searchInputText, heading, buttonWidth, isActive, onActivate, onSelect}: ComboboxProps) {
     const [open, setOpen] = React.useState(false)
     const [value, setValue] = React.useState("")
 
@@ -59,7 +60,9 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
-                    onFocus={onActivate}
+                    onClick={() => {
+                        onActivate?.();
+                    }}
                     data-empty={value === '' || !value}
                     variant="searchBar"
                     size="default"
@@ -94,6 +97,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                                     onSelect={(currentValue) => {
                                         setValue(currentValue === value ? "" : currentValue)
                                         setOpen(false)
+                                        onSelect?.();
                                     }}
                                 >
                                     {framework.label}

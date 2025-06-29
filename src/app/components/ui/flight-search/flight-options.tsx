@@ -4,9 +4,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~
 
 type FlightOptionsProps = {
     className: string;
+    activeSection: string | null;
     tripType: string;
     passengers: number;
     company: string;
+    onActiveSectionChange: (section: string | null) => void;
     onTripTypeChange: (value: string) => void;
     onPassengersChange: (value: number) => void;
     onCompanyChange: (value: string) => void;
@@ -14,9 +16,11 @@ type FlightOptionsProps = {
 
 export function FlightOptions({
     className,
+    activeSection,
     tripType,
     passengers,
     company,
+    onActiveSectionChange,
     onTripTypeChange,
     onPassengersChange,
     onCompanyChange
@@ -24,7 +28,15 @@ export function FlightOptions({
     return (
         <div className={`flex gap-4 ${className}`}>
             {/*Trip type*/}
-            <Select value={tripType} onValueChange={onTripTypeChange}>
+            <Select
+                value={tripType}
+                onValueChange={onTripTypeChange}
+                open={activeSection === 'trip-type'}
+                onOpenChange={(isOpen) => {
+                    console.log('Trip type dropdown:', isOpen ? 'opening' : 'closing');
+                    onActiveSectionChange(isOpen ? 'trip-type' : null)
+                }}
+            >
                 <SelectTrigger className="w-32">
                     <SelectValue placeholder="Trip type" />
                 </SelectTrigger>
@@ -35,7 +47,12 @@ export function FlightOptions({
             </Select>
 
             {/*Passengers*/}
-            <Select value={passengers.toString()} onValueChange={(value) => onPassengersChange(parseInt(value))}>
+            <Select
+                value={passengers.toString()}
+                onValueChange={(value) => onPassengersChange(parseInt(value))}
+                open={activeSection === 'passengers'}
+                onOpenChange={(isOpen) => onActiveSectionChange(isOpen ? 'passengers' : null)}
+            >
                 <SelectTrigger className="w-32">
                     <SelectValue placeholder="Passengers" />
                 </SelectTrigger>
@@ -48,7 +65,12 @@ export function FlightOptions({
             </Select>
 
             {/*Flight Company*/}
-            <Select value={company} onValueChange={onCompanyChange}>
+            <Select
+                value={company}
+                onValueChange={onCompanyChange}
+                open={activeSection === 'company'}
+                onOpenChange={(isOpen) => onActiveSectionChange(isOpen ? 'company' : null)}
+            >
                 <SelectTrigger className="w-37">
                     <SelectValue placeholder="Companies" />
                 </SelectTrigger>

@@ -22,26 +22,33 @@ interface TravelSearchParams {
 
 export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeSection, setActiveSection] = React.useState<string | null>(null);
+    const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
     const [tripType, setTripType] = useState("return")
     const [passengers, setPassengers] = useState(1)
     const [company, setCompany] = useState("any")
 
-    React.useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (
-                searchBarRef.current &&
-                !searchBarRef.current.contains(event.target as Node)
-            ) {
-                setActiveSection(null);
-            }
-        };
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, []);
+    // React.useEffect(() => {
+    //     const handleClickOutside = (event: MouseEvent) => {
+    //         const target = event.target as Element;
+    //
+    //         if (
+    //             searchBarRef.current &&
+    //             !searchBarRef.current.contains(target) &&
+    //             !target.closest('[data-radix-popper-content-wrapper]') &&
+    //             !target.closest('[data-radix-select-content]') &&
+    //             !target.closest('[data-radix-popover-content]')
+    //         ) {
+    //             setActiveSection(null);
+    //             setActiveDropdown(null);
+    //         }
+    //     };
+    //
+    //     document.addEventListener("mousedown", handleClickOutside);
+    //     return () => {
+    //         document.removeEventListener("mousedown", handleClickOutside);
+    //     };
+    // }, []);
 
 
     return (
@@ -54,14 +61,21 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 onTripTypeChange={setTripType}
                 onPassengersChange={setPassengers}
                 onCompanyChange={setCompany}
-            />
+                activeSection={activeDropdown}
+                onActiveSectionChange={setActiveDropdown}/>
             <div className={cn(
                 "flex h-14 items-center rounded-full bg-primary border-input overflow-hidden",
                 activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
                 )}>
                 {/*Departure Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Departure"} buttonWidth={"200"} isActive={activeSection === "departure"} onActivate={() => setActiveSection("departure")}/>
+                    <Combobox
+                        searchInputText={"Select Airport"}
+                        heading={"Departure"} buttonWidth={"200"}
+                        isActive={activeSection === "departure"}
+                        onActivate={() => setActiveSection("departure")}
+                        onSelect={() => setActiveSection(null)}
+                    />
                 </div>
 
                 <div>
@@ -70,7 +84,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Arrival Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} buttonWidth={"200"} isActive={activeSection === "arrival"} onActivate={() => setActiveSection("arrival")}/>
+                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} buttonWidth={"200"} isActive={activeSection === "arrival"} onActivate={() => {
+                        setActiveSection("arrival")
+                        setActiveSection(null)
+                    }}/>
                 </div>
 
                 <div>
