@@ -84,10 +84,13 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Arrival Airport*/}
                 <div className="flex h-full">
-                    <Combobox searchInputText={"Select Airport"} heading={"Arrival"} buttonWidth={"200"} isActive={activeSection === "arrival"} onActivate={() => {
-                        setActiveSection("arrival")
-                        setActiveSection(null)
-                    }}/>
+                    <Combobox
+                        searchInputText={"Select Airport"}
+                        heading={"Arrival"} buttonWidth={"200"}
+                        isActive={activeSection === "arrival"}
+                        onActivate={() => setActiveSection("arrival")}
+                        onSelect={() => setActiveSection(null)}
+                    />
                 </div>
 
                 <div>
