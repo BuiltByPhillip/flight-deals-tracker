@@ -2,9 +2,11 @@
 
 
 import Image from "next/image";
-import {NavigationMenu} from "~/app/components/ui/navigation-menu";
-import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} from "@clerk/nextjs";
-import {Button} from "~/app/components/ui/button";
+import { NavigationMenu } from "~/app/components/ui/navigation-menu";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
+import { Button } from "~/app/components/ui/button";
+import { TextScramble } from "~/app/components/ui/effects/text-scramble";
+
 
 export function Header() {
     const { isSignedIn } = useUser()
@@ -32,6 +34,7 @@ export function Header() {
                     height={40}
                     className="hidden dark:block"
                 />
+                <TextScramble className="font-geist-mono text-xl uppercase">FlightMafia</TextScramble>
             </a>
 
             <div className="absolute left-1/2 transform -translate-x-1/2">

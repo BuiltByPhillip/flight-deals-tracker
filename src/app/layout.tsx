@@ -54,7 +54,7 @@ export default function RootLayout({
 			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
 			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-				<Header />
+				<Header/>
 				<TRPCReactProvider>
 					{children}
 				</TRPCReactProvider>
