@@ -28,27 +28,27 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [passengers, setPassengers] = useState(1)
     const [company, setCompany] = useState("any")
 
-    // React.useEffect(() => {
-    //     const handleClickOutside = (event: MouseEvent) => {
-    //         const target = event.target as Element;
-    //
-    //         if (
-    //             searchBarRef.current &&
-    //             !searchBarRef.current.contains(target) &&
-    //             !target.closest('[data-radix-popper-content-wrapper]') &&
-    //             !target.closest('[data-radix-select-content]') &&
-    //             !target.closest('[data-radix-popover-content]')
-    //         ) {
-    //             setActiveSection(null);
-    //             setActiveDropdown(null);
-    //         }
-    //     };
-    //
-    //     document.addEventListener("mousedown", handleClickOutside);
-    //     return () => {
-    //         document.removeEventListener("mousedown", handleClickOutside);
-    //     };
-    // }, []);
+    React.useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as Element;
+
+            if (
+                searchBarRef.current &&
+                !searchBarRef.current.contains(target) &&
+                !target.closest('[data-radix-popper-content-wrapper]') &&
+                !target.closest('[data-radix-select-content]') &&
+                !target.closest('[data-radix-popover-content]')
+            ) {
+                setActiveSection(null);
+                setActiveDropdown(null);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
 
 
     return (
