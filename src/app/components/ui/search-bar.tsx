@@ -60,9 +60,9 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 activeSection={activeDropdown}
                 onActiveSectionChange={setActiveDropdown}/>
             <div className={cn(
-                "flex h-14 items-center rounded-full bg-primary border-input overflow-hidden",
+                "flex h-14 items-center rounded-full bg-primary border-input",
                 activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
-                )}>
+            )}>
                 {/*Departure Airport*/}
                 <div className="flex h-full">
                     <Combobox
@@ -119,6 +119,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         isActive={activeSection === "endDate"}
                         onActivate={() => toggleSection("endDate")}
                     />
+                </div>
+
+                <div>
+                    <VerticalSeparator/>
                 </div>
 
             </div>
