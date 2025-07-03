@@ -28,5 +28,15 @@ type Airport = {
 let cachedAirports: Airport[] | null = null;
 
 function loadAirports(): Airport[] {
-    return [];
+    if (cachedAirports) return cachedAirports;
+
+    const filePath = path.resolve(process.cwd(), 'src/server/data/airports.csv');
+    const fileContent = fs.readFileSync(filePath, 'utf-8');
+
+    cachedAirports = parse(fileContent, {
+        columns: true, // uses the CSV header row as keys
+        skip_empty_lines: true,
+    }) as Airport[];
+
+    return cachedAirports;
 }
