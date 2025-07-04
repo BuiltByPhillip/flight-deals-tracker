@@ -28,7 +28,7 @@ type Airport = {
 // Either type Airport[] or null and then we initialize the variable to null
 let cachedAirports: Airport[] | null = null;
 
-function loadAirports(): Airport[] {
+export function loadAirports(): Airport[] {
     if (cachedAirports) return cachedAirports;
 
     const filePath = path.resolve(process.cwd(), 'src/server/data/airports.csv');
@@ -42,13 +42,13 @@ function loadAirports(): Airport[] {
     return cachedAirports;
 }
 
-function filterAirports(): Airport[] {
+export function filterAirports(): Airport[] {
     cachedAirports = loadAirports()
 
     return cachedAirports?.filter(
         (a) =>
             a.scheduled_service === "true" &&
             a.iata_code &&
-            (a.type === "large_airport" || a.type === "medium_airport")
+            (a.type.toLowerCase() === "large_airport" || a.type.toLowerCase() === "medium_airport")
     ).sort((a,b) => a.name.localeCompare(b.name)) // Sorts alphabetically;
 }
