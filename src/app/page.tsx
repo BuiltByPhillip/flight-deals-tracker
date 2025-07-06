@@ -1,7 +1,14 @@
 import { HydrateClient, api } from "~/trpc/server";
 import { SearchBar } from "~/app/components/ui/search-bar";
+import { auth } from "@clerk/nextjs/server";
 
 export default async function Home() {
+
+	// const { userId } = auth();
+	//
+	// if (userId) {
+	// 	void api.post.getLatest.prefetch();
+	// }
 
 	return (
 		<HydrateClient>

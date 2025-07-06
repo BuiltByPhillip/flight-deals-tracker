@@ -1,5 +1,8 @@
 import { drizzle } from 'drizzle-orm/neon-http'
-import {users} from "~/server/db/schema/users";
+import { users } from "~/server/db/schema/users";
 
-const sql = drizzle(process.env.DATABASE_URL);
-export const db = drizzle(sql, { schema: { users } })
+if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not defined in environment variables.");
+}
+
+export const db = drizzle(process.env.DATABASE_URL, { schema: { users } })
