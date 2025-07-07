@@ -4,11 +4,8 @@ import { auth } from "@clerk/nextjs/server";
 
 export default async function Home() {
 
-	// const { userId } = auth();
-	//
-	// if (userId) {
-	// 	void api.post.getLatest.prefetch();
-	// }
+	await api.user.getMe.prefetch()
+
 
 	return (
 		<HydrateClient>
