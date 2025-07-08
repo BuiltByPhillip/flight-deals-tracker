@@ -52,10 +52,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             <FlightOptions
                 className={SEARCH_BAR_START_LEFT_PADDING}
                 tripType={tripType}
-                passengers={passengers}
                 company={company}
                 onTripTypeChange={setTripType}
-                onPassengersChange={setPassengers}
                 onCompanyChange={setCompany}
                 activeSection={activeDropdown}
                 onActiveSectionChange={setActiveDropdown}/>
