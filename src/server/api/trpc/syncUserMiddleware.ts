@@ -22,8 +22,8 @@ export const syncUserMiddleware = t.middleware(async ({ ctx, next}) => {
         throw new TRPCError({ code: "UNAUTHORIZED" });
     }
     const client = await clerkClient();
+
     const clerkUser = await client.users.getUser(userId)
-    console.log("Retrieved the clerkUser: " + clerkUser)
     const userEmail = getUserEmail(clerkUser)
 
     // Check if user exists in Neon
