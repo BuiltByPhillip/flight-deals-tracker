@@ -9,6 +9,7 @@ import { TRPCReactProvider } from "~/trpc/react";
 import { Button } from "./components/ui/button";
 import { NavigationMenu } from "./components/ui/navigation-menu"
 import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
+import { Analytics } from "@vercel/analytics/next"
 import {
 	ClerkProvider,
 	SignInButton,
@@ -58,6 +59,7 @@ export default function RootLayout({
 				<Header/>
 				<TRPCReactProvider>
 					{children}
+					<Analytics/>
 				</TRPCReactProvider>
 			</ThemeProvider>
 
