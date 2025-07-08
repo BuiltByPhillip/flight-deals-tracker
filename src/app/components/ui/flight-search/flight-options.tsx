@@ -6,11 +6,9 @@ type FlightOptionsProps = {
     className: string;
     activeSection: string | null;
     tripType: string;
-    passengers: number;
     company: string;
     onActiveSectionChange: (section: string | null) => void;
     onTripTypeChange: (value: string) => void;
-    onPassengersChange: (value: number) => void;
     onCompanyChange: (value: string) => void;
 }
 
@@ -18,11 +16,9 @@ export function FlightOptions({
     className,
     activeSection,
     tripType,
-    passengers,
     company,
     onActiveSectionChange,
     onTripTypeChange,
-    onPassengersChange,
     onCompanyChange
 }: FlightOptionsProps) {
     return (
@@ -43,24 +39,6 @@ export function FlightOptions({
                 <SelectContent>
                     <SelectItem value="return">Return</SelectItem>
                     <SelectItem value="one-way">One way</SelectItem>
-                </SelectContent>
-            </Select>
-
-            {/*Passengers*/}
-            <Select
-                value={passengers.toString()}
-                onValueChange={(value) => onPassengersChange(parseInt(value))}
-                open={activeSection === 'passengers'}
-                onOpenChange={(isOpen) => onActiveSectionChange(isOpen ? 'passengers' : null)}
-            >
-                <SelectTrigger className="w-32">
-                    <SelectValue placeholder="Passengers" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="1">1 passenger</SelectItem>
-                    <SelectItem value="2">2 passengers</SelectItem>
-                    <SelectItem value="3">3 passengers</SelectItem>
-                    <SelectItem value="4">4 passengers</SelectItem>
                 </SelectContent>
             </Select>
 
