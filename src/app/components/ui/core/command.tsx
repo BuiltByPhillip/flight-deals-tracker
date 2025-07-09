@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "~/app/components/ui/dialog"
+} from "~/app/components/ui/core/dialog"
 
 function Command({
   className,

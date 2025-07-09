@@ -3,11 +3,11 @@ import Image from "next/image";
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { ThemeProvider } from "~/app/components/ui/theme-provider"
+import { ThemeProvider } from "~/app/components/ui/core/theme-provider"
 
 import { TRPCReactProvider } from "~/trpc/react";
-import { Button } from "./components/ui/button";
-import { NavigationMenu } from "./components/ui/navigation-menu"
+import { Button } from "./components/ui/core/button";
+import { NavigationMenu } from "./components/ui/feature/navigation-menu"
 import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
 import { Analytics } from "@vercel/analytics/next"
 import {
@@ -19,7 +19,7 @@ import {
 	UserButton, useUser,
 } from '@clerk/nextjs'
 import {clerkAppearance} from "~/lib/clerkConfig";
-import {Header} from "~/app/components/ui/header";
+import {Header} from "~/app/components/ui/feature/header";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,

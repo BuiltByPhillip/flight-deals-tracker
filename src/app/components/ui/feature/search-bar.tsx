@@ -1,15 +1,16 @@
 "use client";
 
 import type {SearchParams} from "next/dist/server/request/search-params";
-import { Combobox } from "~/app/components/ui/combobox";
-import { DatePicker } from "~/app/components/ui/date-picker";
-import VerticalSeparator from "~/app/components/ui/vertical-separator";
-import React, {useState} from "react";
-import {cn} from "~/lib/utils";
-import {FlightOptions} from "~/app/components/ui/flight-search/flight-options";
+import { Combobox } from "~/app/components/ui/core/combobox";
+import { DatePicker } from "~/app/components/ui/core/date-picker";
+import { VerticalSeparator } from "~/app/components/ui/feature/vertical-separator";
+import React, { useState } from "react";
+import { cn } from "~/lib/utils";
+import { FlightOptions } from "~/app/components/ui/feature/flight-search/flight-options";
 import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 import { useActiveSection } from "~/app/hooks/useActiveSection";
 import { useClickOutside } from "~/app/hooks/useClickOutside";
+import { Popover } from "~/app/components/ui/core/popover";
 
 interface SearchBarProps {
     className?: string;
@@ -120,6 +121,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 <div>
                     <VerticalSeparator/>
+                </div>
+
+                <div className="flex h-full">
+                    <Popover/>
                 </div>
 
             </div>

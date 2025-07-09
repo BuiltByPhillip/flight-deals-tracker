@@ -4,14 +4,14 @@ import * as React from "react"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
 
-import { cn } from "../../../lib/utils"
-import { Button } from "../ui/button"
-import { Calendar } from "../ui/calendar"
+import { cn } from "../../../../lib/utils"
+import { Button } from "./button"
+import { Calendar } from "./calendar"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "../ui/popover"
+} from "./popover"
 
 interface DatePickerProps {
     heading: string;

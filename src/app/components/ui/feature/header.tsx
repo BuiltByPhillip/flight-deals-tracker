@@ -2,9 +2,9 @@
 
 
 import Image from "next/image";
-import { NavigationMenu } from "~/app/components/ui/navigation-menu";
+import { NavigationMenu } from "~/app/components/ui/feature/navigation-menu";
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
-import { Button } from "~/app/components/ui/button";
+import { Button } from "~/app/components/ui/core/button";
 import { TextScramble } from "~/app/components/ui/effects/text-scramble";
 import { WEBSITE_NAME } from "~/lib/constants";
 
@@ -20,7 +20,7 @@ export function Header() {
 
     return (
         <header className="relative items-center flex justify-between px-100 py-2">
-            <a href="/" className="flex items-center space-x-2">
+            <a href="/public" className="flex items-center space-x-2">
                 <Image
                     src="/LogoBlack.svg"
                     alt={`${WEBSITE_NAME}DealsByPhil logo (lightmode)`}

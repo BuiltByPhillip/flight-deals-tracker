@@ -1,7 +1,7 @@
 // clerkConfig.ts
 import { dark } from "@clerk/themes";
-import { buttonVariants } from "~/app/components/ui/button";
-import { inputVariants } from "~/app/components/ui/input";
+import { buttonVariants } from "~/app/components/ui/core/button";
+import { inputVariants } from "~/app/components/ui/core/input";
 
 export const clerkAppearance = {
     elements: {

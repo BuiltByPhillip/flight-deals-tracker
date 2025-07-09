@@ -1,5 +1,5 @@
 import { HydrateClient, api } from "~/trpc/server";
-import { SearchBar } from "~/app/components/ui/search-bar";
+import { SearchBar } from "~/app/components/ui/feature/search-bar";
 import { auth } from "@clerk/nextjs/server";
 
 export default async function Home() {

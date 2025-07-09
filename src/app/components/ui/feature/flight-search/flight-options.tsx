@@ -1,6 +1,6 @@
 "use client"
 
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/app/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/app/components/ui/core/select"
 
 type FlightOptionsProps = {
     className: string;
