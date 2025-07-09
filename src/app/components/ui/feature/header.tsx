@@ -19,7 +19,7 @@ export function Header() {
     ];
 
     return (
-        <header className="relative items-center flex justify-between px-100 py-2">
+        <header className="relative items-center flex justify-between px-4 py-2">
             <a href="/public" className="flex items-center space-x-2">
                 <Image
                     src="/LogoBlack.svg"
