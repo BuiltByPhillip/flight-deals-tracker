@@ -26,7 +26,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
     const [tripType, setTripType] = useState("return")
-    const [passengers, setPassengers] = useState(1)
     const [company, setCompany] = useState("any")
     const {
         activeSection,
