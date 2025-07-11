@@ -2,21 +2,37 @@ import { Popover, PopoverTrigger, PopoverContent} from "../core/popover"
 import { Button } from "../core/button"
 import { Input } from "../core/input"
 import { Label } from "../core/label"
+import {cn} from "~/lib/utils";
+
+interface passengerSelectionPopoverProps {
+    heading: string;
+    isActive: boolean;
+    onActivate: () => void;
+}
 
 
-export function passengerSelectionPopover () {
+export function PassengerSelectionPopover ({heading, isActive, onActivate}: passengerSelectionPopoverProps) {
     return (
         <Popover>
             <PopoverTrigger asChild>
-                <Button variant="outline">Open popover</Button>
+                <Button
+                    onClick={onActivate}
+                    variant="searchBar"
+                    className={cn(
+                        "flex flex-col gap-0.3 pl-6 pr-6 h-full items-start w-auto justify-start justify-center",
+                        'min-w-[${minButtonWidth}px] max-w-[${maxButtonWidth}px]',
+                        isActive
+                            ? "bg-primary shadow-md rounded-full"
+                            : "bg-transparent hover:bg-[var(--muted-searchbar)]"
+                    )}
+                >
+                    {heading}
+                </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80">
                 <div className="grid gap-4">
                     <div className="space-y-2">
-                        <h4 className="leading-none font-medium">Dimensions</h4>
-                        <p className="text-muted-foreground text-sm">
-                            Set the dimensions for the layer.
-                        </p>
+                        <h4 className="leading-none font-medium">Travelers</h4>
                     </div>
                     <div className="grid gap-2">
                         <div className="grid grid-cols-3 items-center gap-4">
@@ -24,30 +40,6 @@ export function passengerSelectionPopover () {
                             <Input
                                 id="width"
                                 defaultValue="100%"
-                                className="col-span-2 h-8"
-                            />
-                        </div>
-                        <div className="grid grid-cols-3 items-center gap-4">
-                            <Label htmlFor="maxWidth">Max. width</Label>
-                            <Input
-                                id="maxWidth"
-                                defaultValue="300px"
-                                className="col-span-2 h-8"
-                            />
-                        </div>
-                        <div className="grid grid-cols-3 items-center gap-4">
-                            <Label htmlFor="height">Height</Label>
-                            <Input
-                                id="height"
-                                defaultValue="25px"
-                                className="col-span-2 h-8"
-                            />
-                        </div>
-                        <div className="grid grid-cols-3 items-center gap-4">
-                            <Label htmlFor="maxHeight">Max. height</Label>
-                            <Input
-                                id="maxHeight"
-                                defaultValue="none"
                                 className="col-span-2 h-8"
                             />
                         </div>

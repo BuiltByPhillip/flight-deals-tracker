@@ -11,6 +11,7 @@ import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 import { useActiveSection } from "~/app/hooks/useActiveSection";
 import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
+import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
 
 interface SearchBarProps {
     className?: string;
@@ -124,7 +125,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 </div>
 
                 <div className="flex h-full">
-                    <Popover/>
+                    <PassengerSelectionPopover
+                        heading="temp"
+                        isActive={activeSection === "additions"}
+                        onActivate={() => toggleSection("additions")}
+                    />
                 </div>
 
             </div>
