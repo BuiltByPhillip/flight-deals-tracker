@@ -124,11 +124,16 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <VerticalSeparator/>
                 </div>
 
+                {/*Additional information such as amount of travelers and flight class*/}
                 <div className="flex h-full">
                     <PassengerSelectionPopover
                         isActive={activeSection === "additions"}
                         onActivate={() => toggleSection("additions")}
                     />
+                </div>
+
+                <div>
+                    <VerticalSeparator/>
                 </div>
 
             </div>
