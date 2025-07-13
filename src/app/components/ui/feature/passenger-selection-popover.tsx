@@ -13,8 +13,8 @@ interface passengerSelectionPopoverProps {
 }
 
 export function PassengerSelectionPopover ({heading, isActive, onActivate}: passengerSelectionPopoverProps) {
-    // LuggageCounter
-    const { count, increment, decrement } = useCounter(0)
+    // Adult Counter
+    const { count, increment, decrement } = useCounter(1, 1)
 
     return (
         <Popover>
@@ -40,7 +40,7 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
                     </div>
                     <div className="grid gap-2">
                         <div className="grid grid-cols-2 items-center gap-4">
-                            <Label htmlFor="Luggage">Luggage</Label>
+                            <Label htmlFor="Adults">Adults</Label>
                             <div className="grid grid-cols-3 gap-2 items-center">
                                 <DecrementButton onClick={decrement}/>
                                 <span className="text-center">{count}</span>
