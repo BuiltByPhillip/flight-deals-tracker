@@ -12,3 +12,6 @@ https://dashboard.clerk.com/
 
 ### Convert color to oklch format
 https://oklch.com/#0.1867,0,0,100
+
+### Icons
+[Lucide](https://lucide.dev/)
