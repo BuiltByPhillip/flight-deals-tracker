@@ -1,10 +1,10 @@
-import { Popover, PopoverTrigger, PopoverContent} from "../core/popover"
+import { Popover, PopoverTrigger, PopoverContent } from "../core/popover"
 import { Button } from "../core/button"
-import { Input } from "../core/input"
 import { Label } from "../core/label"
-import {cn} from "~/lib/utils";
-import {Minus, Plus} from "lucide-react";
-import {DecrementButton, IncrementButton} from "~/app/components/ui/feature/action-button";
+import { cn } from "~/lib/utils";
+import { DecrementButton, IncrementButton } from "~/app/components/ui/feature/action-button";
+import {useState} from "react";
+import {useCounter} from "~/app/hooks/useCounter";
 
 interface passengerSelectionPopoverProps {
     heading: string;
@@ -12,8 +12,10 @@ interface passengerSelectionPopoverProps {
     onActivate: () => void;
 }
 
-
 export function PassengerSelectionPopover ({heading, isActive, onActivate}: passengerSelectionPopoverProps) {
+    // LuggageCounter
+    const { count, increment, decrement } = useCounter(0)
+
     return (
         <Popover>
             <PopoverTrigger asChild>
@@ -37,11 +39,15 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
                         <h4 className="leading-none font-medium">Travelers</h4>
                     </div>
                     <div className="grid gap-2">
-                        <div className="grid grid-cols-3 items-center gap-4">
-                            <Label htmlFor="Luggage">Width</Label>
-                            <DecrementButton/>
+                        <div className="grid grid-cols-2 items-center gap-4">
+                            <Label htmlFor="Luggage">Luggage</Label>
+                            <div className="grid grid-cols-3 gap-2 items-center">
+                                <DecrementButton onClick={decrement}/>
+                                <span className="text-center">{count}</span>
+                                <IncrementButton onClick={increment}/>
+                            </div>
 
-                            <IncrementButton/>
+
                         </div>
                     </div>
                 </div>
