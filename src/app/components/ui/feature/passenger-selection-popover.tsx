@@ -3,6 +3,8 @@ import { Button } from "../core/button"
 import { Input } from "../core/input"
 import { Label } from "../core/label"
 import {cn} from "~/lib/utils";
+import {Minus, Plus} from "lucide-react";
+import {DecrementButton, IncrementButton} from "~/app/components/ui/feature/action-button";
 
 interface passengerSelectionPopoverProps {
     heading: string;
@@ -36,12 +38,10 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
                     </div>
                     <div className="grid gap-2">
                         <div className="grid grid-cols-3 items-center gap-4">
-                            <Label htmlFor="width">Width</Label>
-                            <Input
-                                id="width"
-                                defaultValue="100%"
-                                className="col-span-2 h-8"
-                            />
+                            <Label htmlFor="Luggage">Width</Label>
+                            <DecrementButton/>
+
+                            <IncrementButton/>
                         </div>
                     </div>
                 </div>
