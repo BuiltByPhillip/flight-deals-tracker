@@ -12,6 +12,7 @@ import { useActiveSection } from "~/app/hooks/useActiveSection";
 import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
 import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
+import {SearchButton} from "~/app/components/ui/feature/action-button";
 
 interface SearchBarProps {
     className?: string;
@@ -132,8 +133,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     />
                 </div>
 
-                <div>
-                    <VerticalSeparator/>
+                <div className="ml-auto px-1">
+                    <SearchButton className="h-12 w-12"/>
                 </div>
 
             </div>
