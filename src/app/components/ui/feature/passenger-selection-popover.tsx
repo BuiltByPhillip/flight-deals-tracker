@@ -5,16 +5,19 @@ import { cn } from "~/lib/utils";
 import { DecrementButton, IncrementButton } from "~/app/components/ui/feature/action-button";
 import {useState} from "react";
 import {useCounter} from "~/app/hooks/useCounter";
+import {useRegisterClass} from "~/app/hooks/useRegisterClass";
 
 interface passengerSelectionPopoverProps {
-    heading: string;
     isActive: boolean;
     onActivate: () => void;
 }
 
-export function PassengerSelectionPopover ({heading, isActive, onActivate}: passengerSelectionPopoverProps) {
+export function PassengerSelectionPopover ({isActive, onActivate}: passengerSelectionPopoverProps) {
     // Adult Counter
-    const { count, increment, decrement } = useCounter(1, 1)
+    const { count, increment, decrement } = useCounter(1, 1);
+
+    // Flight Class
+    const { flightClass, economy, business, firstClass} = useRegisterClass()
 
     return (
         <Popover>
@@ -30,7 +33,7 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    {heading}
+                    {count + " travelers, " + flightClass}
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80">
@@ -50,13 +53,14 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
 
                         </div>
                     </div>
+                    <hr/>
                     <div className="space-y-2">
                         <h4 className="leading-none font-medium">Ticket Class</h4>
                     </div>
                     <div className="grid gap-2">
-                        <Button variant="outline">Economy</Button>
-                        <Button variant="outline">Business</Button>
-                        <Button variant="outline">First Class</Button>
+                        <Button variant="outline" onClick={economy}>Economy</Button>
+                        <Button variant="outline" onClick={business}>Business</Button>
+                        <Button variant="outline" onClick={firstClass}>First Class</Button>
                     </div>
                 </div>
             </PopoverContent>

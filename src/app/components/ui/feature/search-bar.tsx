@@ -126,7 +126,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 <div className="flex h-full">
                     <PassengerSelectionPopover
-                        heading="temp"
                         isActive={activeSection === "additions"}
                         onActivate={() => toggleSection("additions")}
                     />
