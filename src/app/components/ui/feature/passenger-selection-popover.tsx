@@ -50,6 +50,14 @@ export function PassengerSelectionPopover ({heading, isActive, onActivate}: pass
 
                         </div>
                     </div>
+                    <div className="space-y-2">
+                        <h4 className="leading-none font-medium">Ticket Class</h4>
+                    </div>
+                    <div className="grid gap-2">
+                        <Button variant="outline">Economy</Button>
+                        <Button variant="outline">Business</Button>
+                        <Button variant="outline">First Class</Button>
+                    </div>
                 </div>
             </PopoverContent>
         </Popover>
