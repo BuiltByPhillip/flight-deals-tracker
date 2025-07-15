@@ -58,9 +58,9 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
                         <h4 className="leading-none font-medium">Ticket Class</h4>
                     </div>
                     <div className="grid gap-2">
-                        <Button variant="outline" onClick={economy}>Economy</Button>
-                        <Button variant="outline" onClick={business}>Business</Button>
-                        <Button variant="outline" onClick={firstClass}>First Class</Button>
+                        <Button variant="default" onClick={economy}>Economy</Button>
+                        <Button variant="default" onClick={business}>Business</Button>
+                        <Button variant="default" onClick={firstClass}>First Class</Button>
                     </div>
                 </div>
             </PopoverContent>

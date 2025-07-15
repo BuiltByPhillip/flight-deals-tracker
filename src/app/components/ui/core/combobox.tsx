@@ -67,9 +67,9 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
+                    style={{ width: `${buttonWidth}px` }}
                     className={cn(
                         `flex flex-col items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6 justify-between`,
-                        'w-[${buttonWidth}px]',
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
