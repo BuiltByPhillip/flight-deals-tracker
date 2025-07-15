@@ -134,7 +134,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 </div>
 
                 <div className="ml-auto px-1">
-                    <SearchButton className="h-12 w-12"/>
+                    <SearchButton className="group h-12 w-12 hover:w-24"/>
                 </div>
 
             </div>

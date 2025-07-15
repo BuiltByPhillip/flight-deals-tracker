@@ -16,7 +16,7 @@ const buttonVariants = cva(
         icon:
           "bg-primary text-primary-foreground shadow-none rounded-full hover:bg-primary/70",
         searchIcon:
-          "bg-secondary text-secondary-foreground shadow-none rounded-full hover:bg-primary/90",
+          "bg-secondary text-secondary-foreground shadow-none rounded-full hover:bg-secondary overflow-hidden",
         navMenu:
           "bg-background text-primary shadow-xs hover:bg-primary hover:text-secondary",
         destructive:

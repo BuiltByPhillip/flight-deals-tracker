@@ -23,6 +23,7 @@ export function SearchButton (props: React.ComponentProps<typeof Button>) {
     return (
         <Button variant="searchIcon" size="icon" {...props}>
             <Search size={16}/>
+            <span className="hidden group-hover:inline transition-all">Search</span>
         </Button>
     )
 }
