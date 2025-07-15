@@ -68,7 +68,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <Combobox
                         searchInputText="Select Airport"
                         heading="Departure"
-                        buttonWidth="190"
+                        buttonWidth="180"
                         isActive={activeSection === "departure"}
                         onActivate={() => toggleSection("departure")}
                         onSelect={clearSection}
@@ -84,7 +84,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <Combobox
                         searchInputText="Select Airport"
                         heading="Arrival"
-                        buttonWidth="190"
+                        buttonWidth="180"
                         isActive={activeSection === "arrival"}
                         onActivate={() => toggleSection("arrival")}
                         onSelect={clearSection}
