@@ -126,16 +126,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 </div>
 
                 {/*Additional information such as amount of travelers and flight class*/}
-                <div className="flex h-full">
+                {/* Combined: PassengerPopover with embedded SearchButton */}
+                <div className="relative flex items-center h-full pr-14">
                     <PassengerSelectionPopover
                         isActive={activeSection === "additions"}
                         onActivate={() => toggleSection("additions")}
                     />
                 </div>
 
-                <div className="ml-auto px-1">
-                    <SearchButton className="group h-12 w-12 hover:w-24"/>
-                </div>
 
             </div>
 
