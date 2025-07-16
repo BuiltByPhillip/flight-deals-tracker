@@ -68,7 +68,7 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
                     </div>
                 </PopoverContent>
             </Popover>
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 z-10">
+            <div className="absolute right-1 top-1/2 -translate-y-1/2 z-10">
                 <SearchButton
                     className="group h-12 w-12 hover:w-24"
                 />

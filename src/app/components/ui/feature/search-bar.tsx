@@ -30,6 +30,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const searchBarRef = React.useRef<HTMLDivElement>(null);
     const [tripType, setTripType] = useState("return")
     const [company, setCompany] = useState("any")
+    const [startDate, setStartDate] = useState<Date | null>(null);
+    const [endDate, setEndDate] = useState<Date | null>(null);
     const {
         activeSection,
         toggleSection,
@@ -99,10 +101,16 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 <div className="flex h-full">
                     <DatePicker
                         heading="Start"
-                        minButtonWidth="105"
-                        maxButtonWidth="121"
                         isActive={activeSection === "startDate"}
                         onActivate={() => toggleSection("startDate")}
+                        selectedDate={startDate}
+                        onDateChange={(date) => {
+                            setStartDate(date);
+                            // Resetting end date if it is before the start date
+                            if (endDate && date && endDate < date) {
+                                setEndDate(null);
+                            }
+                        }}
                     />
                 </div>
 
@@ -114,8 +122,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                 <div className="flex h-full">
                     <DatePicker
                         heading="End"
-                        minButtonWidth="105"
-                        maxButtonWidth="121"
+                        selectedDate={endDate}
+                        onDateChange={(date) => {
+                            setEndDate(date);
+                        }}
+                        minDate={startDate}
                         isActive={activeSection === "endDate"}
                         onActivate={() => toggleSection("endDate")}
                     />
