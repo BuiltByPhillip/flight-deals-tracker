@@ -1,5 +1,5 @@
 import { Popover, PopoverTrigger, PopoverContent } from "../core/popover"
-import { Button } from "../core/button"
+import {Button, buttonVariants} from "../core/button"
 import { Label } from "../core/label"
 import { cn } from "~/lib/utils";
 import {DecrementButton, IncrementButton, SearchButton} from "~/app/components/ui/feature/action-button";
@@ -21,22 +21,25 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
 
     return (
         <div className={cn(
-            "relative flex items-center pr-19 h-full rounded-full transition-colors",
-            isActive
-                ? "bg-primary shadow-md"
-                : "bg-transparent hover:bg-[var(--muted-searchbar)]"
+            "relative flex items-center h-full w-full",
         )}>
             <Popover>
                 <PopoverTrigger asChild>
-                    <Button
+                    <div
+                        role="button"
+                        tabIndex={0}
                         onClick={onActivate}
-                        variant="searchBar"
                         className={cn(
-                            "flex flex-col gap-0.3 pl-6 pr-6 h-full bg-transparent items-start w-auto justify-start justify-center",
+                            buttonVariants({ variant: "searchBar"}),
+                            "cursor-pointer flex flex-col pl-6 h-full w-full bg-transparent items-start justify-start justify-center",
+                            "rounded-full transition-colors",
+                            isActive
+                                ? "bg-primary shadow-md"
+                                : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                         )}
                     >
-                        {count + " travelers, " + flightClass}
-                    </Button>
+                        <span className="text-left">{count + " travelers, " + flightClass}</span>
+                    </div>
                 </PopoverTrigger>
                 <PopoverContent className="w-80">
                     <div className="grid gap-4">
@@ -51,8 +54,6 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
                                     <span className="text-center">{count}</span>
                                     <IncrementButton onClick={increment}/>
                                 </div>
-
-
                             </div>
                         </div>
                         <hr/>
@@ -67,8 +68,10 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
                     </div>
                 </PopoverContent>
             </Popover>
-            <div className="absolute right-1 top-1/2 -translate-y-1/2">
-                <SearchButton className="group h-12 w-12 hover:w-24"/>
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 z-10">
+                <SearchButton
+                    className="group h-12 w-12 hover:w-24"
+                />
             </div>
         </div>
 

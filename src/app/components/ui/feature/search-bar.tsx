@@ -68,7 +68,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <Combobox
                         searchInputText="Select Airport"
                         heading="Departure"
-                        buttonWidth="180"
+                        buttonWidth="165"
                         isActive={activeSection === "departure"}
                         onActivate={() => toggleSection("departure")}
                         onSelect={clearSection}
@@ -84,7 +84,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                     <Combobox
                         searchInputText="Select Airport"
                         heading="Arrival"
-                        buttonWidth="180"
+                        buttonWidth="165"
                         isActive={activeSection === "arrival"}
                         onActivate={() => toggleSection("arrival")}
                         onSelect={clearSection}
@@ -127,7 +127,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
                 {/*Additional information such as amount of travelers and flight class*/}
                 {/* Combined: PassengerPopover with embedded SearchButton */}
-                <div className="relative flex items-center h-full pr-14">
+                <div className="relative flex items-center h-full flex-grow">
                     <PassengerSelectionPopover
                         isActive={activeSection === "additions"}
                         onActivate={() => toggleSection("additions")}
