@@ -19,29 +19,8 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "./popover"
-
-const airports = [
-    {
-        value: "copenhagen",
-        label: "Copenhagen",
-    },
-    {
-        value: "aalborg",
-        label: "Aalborg",
-    },
-    {
-        value: "milano",
-        label: "Milano",
-    },
-    {
-        value: "venice",
-        label: "Venice",
-    },
-    {
-        value: "miami",
-        label: "Miami",
-    },
-]
+import {api} from "~/trpc/react";
+import {ScrollArea} from "~/app/components/ui/core/scroll-area";
 
 interface ComboboxProps {
     searchInputText: string;
@@ -55,6 +34,8 @@ interface ComboboxProps {
 export function Combobox({searchInputText, heading, buttonWidth, isActive, onActivate, onSelect}: ComboboxProps) {
     const [open, setOpen] = React.useState(false)
     const [value, setValue] = React.useState("")
+    const { data: airports, isLoading, error } = api.airports.getFiltered.useQuery();
+
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
@@ -80,7 +61,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
 
                     {/* Value */}
                     {value
-                        ? airports.find((airport) => airport.value === value)?.label
+                        ? airports?.find((airport) => airport.value === value)?.label
                         : searchInputText}
                 </Button>
             </PopoverTrigger>
@@ -90,7 +71,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                     <CommandList>
                         <CommandEmpty>No results found.</CommandEmpty>
                         <CommandGroup>
-                            {airports.map((framework) => (
+                            {airports?.map((framework) => (
                                 <CommandItem
                                     key={framework.value}
                                     value={framework.value}

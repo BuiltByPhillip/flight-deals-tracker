@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
-import {isThenable} from "next/dist/shared/lib/is-thenable";
 
 type Airport = {
     id: string;
@@ -43,12 +42,14 @@ export function loadAirports(): Airport[] {
 }
 
 export function filterAirports(): Airport[] {
-    cachedAirports = loadAirports()
+    cachedAirports = loadAirports();
 
-    return cachedAirports?.filter(
+    const filtered = cachedAirports?.filter(
         (a) =>
-            a.scheduled_service === "true" &&
+            a.scheduled_service === "yes" &&
             a.iata_code &&
             (a.type.toLowerCase() === "large_airport" || a.type.toLowerCase() === "medium_airport")
-    ).sort((a,b) => a.name.localeCompare(b.name)) // Sorts alphabetically;
+    ).sort((a,b) => a.name.localeCompare(b.name)) // Sorts alphabetically
+
+    return filtered
 }
