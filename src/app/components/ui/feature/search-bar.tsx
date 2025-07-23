@@ -19,12 +19,6 @@ interface SearchBarProps {
     onSearch?: (query: SearchParams) => void;
 }
 
-interface TravelSearchParams {
-    startDate: Date;
-    endDate: Date;
-    travelers: number;
-}
-
 export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);

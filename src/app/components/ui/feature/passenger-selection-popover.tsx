@@ -61,9 +61,25 @@ export function PassengerSelectionPopover ({isActive, onActivate}: passengerSele
                             <h4 className="leading-none font-medium">Ticket Class</h4>
                         </div>
                         <div className="grid gap-2">
-                            <Button variant="default" onClick={economy}>Economy</Button>
-                            <Button variant="default" onClick={business}>Business</Button>
-                            <Button variant="default" onClick={firstClass}>First Class</Button>
+                            <div className="w-full">
+                                <Button
+                                    variant={flightClass === "Economy" ? "default" : "secondary"}
+                                    onClick={economy}
+                                    className="w-full"
+                                >Economy</Button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2">
+                                <Button
+                                    variant={flightClass === "Business" ? "default" : "secondary"}
+                                    onClick={business}
+                                >Business</Button>
+
+                                <Button
+                                    variant={flightClass === "First Class" ? "default" : "secondary"}
+                                    onClick={firstClass}
+                                >First Class</Button>
+                        </div>
+
                         </div>
                     </div>
                 </PopoverContent>
