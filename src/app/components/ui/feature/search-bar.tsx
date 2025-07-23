@@ -46,102 +46,106 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     });
 
     return (
-        <div ref={searchBarRef} className={`w-full max-w-4xl ${className}`}>
-            <FlightOptions
-                className={SEARCH_BAR_START_LEFT_PADDING}
-                tripType={tripType}
-                company={company}
-                onTripTypeChange={setTripType}
-                onCompanyChange={setCompany}
-                activeSection={activeDropdown}
-                onActiveSectionChange={setActiveDropdown}/>
-            <div className={cn(
-                "flex h-14 items-center rounded-full bg-primary border-input",
-                activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
-            )}>
-                {/*Departure Airport*/}
-                <div className="flex h-full">
-                    <Combobox
-                        searchInputText="Select Airport"
-                        heading="Departure"
-                        buttonWidth="165"
-                        isActive={activeSection === "departure"}
-                        onActivate={() => toggleSection("departure")}
-                        onSelect={clearSection}
-                    />
+        <div className="w-full flex flex-col items-center max-w-4xl">
+            <div className="w-full">
+                <FlightOptions
+                    className={`self-start ${SEARCH_BAR_START_LEFT_PADDING}`}
+                    tripType={tripType}
+                    company={company}
+                    onTripTypeChange={setTripType}
+                    onCompanyChange={setCompany}/>
+
+                <div ref={searchBarRef} className={className}>
+                    <div className={cn(
+                        "flex h-14 items-center rounded-full bg-primary border-input",
+                        activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
+                    )}>
+                        {/*Departure Airport*/}
+                        <div className="flex h-full">
+                            <Combobox
+                                searchInputText="Select Airport"
+                                heading="Departure"
+                                buttonWidth="165"
+                                isActive={activeSection === "departure"}
+                                onActivate={() => toggleSection("departure")}
+                                onSelect={clearSection}
+                            />
+                        </div>
+
+                        <div>
+                            <VerticalSeparator/>
+                        </div>
+
+                        {/*Arrival Airport*/}
+                        <div className="flex h-full">
+                            <Combobox
+                                searchInputText="Select Airport"
+                                heading="Arrival"
+                                buttonWidth="165"
+                                isActive={activeSection === "arrival"}
+                                onActivate={() => toggleSection("arrival")}
+                                onSelect={clearSection}
+                            />
+                        </div>
+
+                        <div>
+                            <VerticalSeparator/>
+                        </div>
+
+                        {/*Start date*/}
+                        <div className="flex h-full">
+                            <DatePicker
+                                heading="Start"
+                                isActive={activeSection === "startDate"}
+                                onActivate={() => toggleSection("startDate")}
+                                selectedDate={startDate}
+                                onDateChange={(date) => {
+                                    setStartDate(date);
+                                    // Resetting end date if it is before the start date
+                                    if (endDate && date && endDate < date) {
+                                        setEndDate(null);
+                                    }
+                                }}
+                            />
+                        </div>
+
+                        <div>
+                            <VerticalSeparator/>
+                        </div>
+
+                        {/*End date*/}
+                        <div className="flex h-full">
+                            <DatePicker
+                                heading="End"
+                                selectedDate={endDate}
+                                onDateChange={(date) => {
+                                    setEndDate(date);
+                                }}
+                                minDate={startDate}
+                                isActive={activeSection === "endDate"}
+                                onActivate={() => toggleSection("endDate")}
+                            />
+                        </div>
+
+                        <div>
+                            <VerticalSeparator/>
+                        </div>
+
+                        {/*Additional information such as amount of travelers and flight class*/}
+                        {/* Combined: PassengerPopover with embedded SearchButton */}
+                        <div className="relative flex items-center h-full flex-grow">
+                            <PassengerSelectionPopover
+                                isActive={activeSection === "additions"}
+                                onActivate={() => toggleSection("additions")}
+                            />
+                        </div>
+
+
+                    </div>
+
                 </div>
-
-                <div>
-                    <VerticalSeparator/>
-                </div>
-
-                {/*Arrival Airport*/}
-                <div className="flex h-full">
-                    <Combobox
-                        searchInputText="Select Airport"
-                        heading="Arrival"
-                        buttonWidth="165"
-                        isActive={activeSection === "arrival"}
-                        onActivate={() => toggleSection("arrival")}
-                        onSelect={clearSection}
-                    />
-                </div>
-
-                <div>
-                    <VerticalSeparator/>
-                </div>
-
-                {/*Start date*/}
-                <div className="flex h-full">
-                    <DatePicker
-                        heading="Start"
-                        isActive={activeSection === "startDate"}
-                        onActivate={() => toggleSection("startDate")}
-                        selectedDate={startDate}
-                        onDateChange={(date) => {
-                            setStartDate(date);
-                            // Resetting end date if it is before the start date
-                            if (endDate && date && endDate < date) {
-                                setEndDate(null);
-                            }
-                        }}
-                    />
-                </div>
-
-                <div>
-                    <VerticalSeparator/>
-                </div>
-
-                {/*End date*/}
-                <div className="flex h-full">
-                    <DatePicker
-                        heading="End"
-                        selectedDate={endDate}
-                        onDateChange={(date) => {
-                            setEndDate(date);
-                        }}
-                        minDate={startDate}
-                        isActive={activeSection === "endDate"}
-                        onActivate={() => toggleSection("endDate")}
-                    />
-                </div>
-
-                <div>
-                    <VerticalSeparator/>
-                </div>
-
-                {/*Additional information such as amount of travelers and flight class*/}
-                {/* Combined: PassengerPopover with embedded SearchButton */}
-                <div className="relative flex items-center h-full flex-grow">
-                    <PassengerSelectionPopover
-                        isActive={activeSection === "additions"}
-                        onActivate={() => toggleSection("additions")}
-                    />
-                </div>
-
-
             </div>
-
         </div>
+
     );
 }

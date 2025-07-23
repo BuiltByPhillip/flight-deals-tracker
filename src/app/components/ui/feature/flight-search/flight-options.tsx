@@ -4,20 +4,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~
 
 type FlightOptionsProps = {
     className: string;
-    activeSection: string | null;
     tripType: string;
     company: string;
-    onActiveSectionChange: (section: string | null) => void;
     onTripTypeChange: (value: string) => void;
     onCompanyChange: (value: string) => void;
 }
 
 export function FlightOptions({
     className,
-    activeSection,
     tripType,
     company,
-    onActiveSectionChange,
     onTripTypeChange,
     onCompanyChange
 }: FlightOptionsProps) {
@@ -27,10 +23,8 @@ export function FlightOptions({
             <Select
                 value={tripType}
                 onValueChange={onTripTypeChange}
-                open={activeSection === 'trip-type'}
                 onOpenChange={(isOpen) => {
                     console.log('Trip type dropdown:', isOpen ? 'opening' : 'closing');
-                    onActiveSectionChange(isOpen ? 'trip-type' : null)
                 }}
             >
                 <SelectTrigger className="w-32">
@@ -46,8 +40,6 @@ export function FlightOptions({
             <Select
                 value={company}
                 onValueChange={onCompanyChange}
-                open={activeSection === 'company'}
-                onOpenChange={(isOpen) => onActiveSectionChange(isOpen ? 'company' : null)}
             >
                 <SelectTrigger className="w-37">
                     <SelectValue placeholder="Companies" />
