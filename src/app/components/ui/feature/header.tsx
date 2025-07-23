@@ -48,7 +48,7 @@ export function Header() {
                         <Button variant="default">Login</Button>
                     </SignInButton>
                     <SignUpButton mode="modal">
-                        <Button variant="secondary">Create login</Button>
+                        <Button variant="outline">Create login</Button>
                     </SignUpButton>
                 </SignedOut>
                 <SignedIn>
