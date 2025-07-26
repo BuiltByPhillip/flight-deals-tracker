@@ -81,46 +81,43 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
             <PopoverContent forceMount className="w-[200px] p-0 !border-none">
                 <Command>
                     <CommandInput placeholder={searchInputText} className="h-9" />
-                    <div ref={scrollRef} className="max-h-[300px] overflow-auto">
-                        <div
+                    {/* The scrollable element for the list */}
+                    <CommandList ref={scrollRef} className="max-h-[300px] overflow-auto">
+                        <CommandEmpty>No items found.</CommandEmpty>
+                        {/* The large inner element to hold all items */}
+                        <CommandGroup
                             className="relative"
                             style={{height: `${virtualizer?.getTotalSize()}px`}}
                         >
                             {virtualItems.map((vItem) => {
                                 const airport = airports?.[vItem.index];
                                 if (!airport) return null;
-
                                 return (
-                                    <div
+                                    <CommandItem
                                         className="absolute top-0 left-0 w-full"
+                                        key={airport?.value}
+                                        value={airport.value}
                                         style={{transform: `translateY(${vItem.start}px)`,
-                                                height: `${vItem.size}px`,
+                                            height: `${vItem.size}px`,
                                         }}
-                                        key={vItem.key}
-                                        data-index={vItem.index}
+                                        onSelect={(currentValue) => {
+                                            setValue(currentValue === value ? "" : currentValue)
+                                            setOpen(false)
+                                            onSelect?.();
+                                        }}
                                     >
-                                        <CommandItem
-                                            key={airport.value}
-                                            value={airport.value}
-                                            onSelect={(currentValue) => {
-                                                setValue(currentValue === value ? "" : currentValue)
-                                                setOpen(false)
-                                                onSelect?.();
-                                            }}
-                                        >
-                                            {airport.label}
-                                            <Check
-                                                className={cn(
-                                                    "ml-auto",
-                                                    value === airport.value ? "opacity-100" : "opacity-0"
-                                                )}
-                                            />
-                                        </CommandItem>
-                                    </div>
+                                        {airport.label}
+                                        <Check
+                                            className={cn(
+                                                "ml-auto",
+                                                value === airport.value ? "opacity-100" : "opacity-0"
+                                            )}
+                                        />
+                                    </CommandItem>
                                 );
                             })}
-                        </div>
-                    </div>
+                        </CommandGroup>
+                    </CommandList>
                 </Command>
             </PopoverContent>
         </Popover>
