@@ -39,7 +39,7 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
 
     const { data: airports, isLoading, error } = api.airports.getFiltered.useQuery();
 
-    const scrollRef = useRef<HTMLDivElement>(null)
+    const scrollRef = useRef(null)
 
     const virtualizer = useVirtualizer({
         count: airports?.length ?? 0,
@@ -49,7 +49,6 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
 
 
     const virtualItems = virtualizer.getVirtualItems()
-    console.log("Virtual items: " + virtualItems)
 
     return (
         <Popover
@@ -57,7 +56,10 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
             onOpenChange={(nextOpen) => {
                 setOpen(nextOpen);
                 if (nextOpen) {
-                    virtualizer.measure();
+                    requestAnimationFrame(() => {
+                        virtualizer.measure();
+                    });
+
                 }
             }}
                 >
