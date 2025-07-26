@@ -48,10 +48,19 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
     })
 
 
-    const virtualItems = virtualizer?.getVirtualItems() ?? []
+    const virtualItems = virtualizer.getVirtualItems()
+    console.log("Virtual items: " + virtualItems)
 
     return (
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover
+            open={open}
+            onOpenChange={(nextOpen) => {
+                setOpen(nextOpen);
+                if (nextOpen) {
+                    virtualizer.measure();
+                }
+            }}
+                >
             <PopoverTrigger asChild>
                 <Button
                     onClick={() => {
