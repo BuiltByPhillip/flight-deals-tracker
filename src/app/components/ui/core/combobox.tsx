@@ -1,11 +1,10 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Check, ChevronsUpDown } from "lucide-react"
-import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
-
-import { cn } from "~/lib/utils"
-import { Button } from "./button"
+import * as React from "react";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants";
+import { cn } from "~/lib/utils";
+import { Button } from "./button";
 import {
     Command,
     CommandEmpty,
@@ -13,16 +12,14 @@ import {
     CommandInput,
     CommandItem,
     CommandList,
-} from "./command"
+} from "./command";
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "./popover"
-import {api} from "~/trpc/react";
-import {ScrollArea} from "~/app/components/ui/core/scroll-area";
-import {useVirtualizer} from "@tanstack/react-virtual";
-import {useMemo, useRef} from "react";
+} from "./popover";
+import { api } from "~/trpc/react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 
 interface ComboboxProps {
     searchInputText: string;
@@ -33,22 +30,81 @@ interface ComboboxProps {
     onSelect?: () => void;
 }
 
-export function Combobox({searchInputText, heading, buttonWidth, isActive, onActivate, onSelect}: ComboboxProps) {
-    const [open, setOpen] = React.useState(false)
-    const [value, setValue] = React.useState("")
+export function Combobox({
+                             searchInputText,
+                             heading,
+                             buttonWidth,
+                             isActive,
+                             onActivate,
+                             onSelect,
+                         }: ComboboxProps) {
+    const [open, setOpen] = React.useState(false);
+    const [selectedValue, setSelectedValue] = React.useState("");
+    const [filteredOptions, setFilteredOptions] = React.useState<{ value: string; label: string }[]>([]);
+    const [focusedIndex, setFocusedIndex] = React.useState(0);
+    const [isKeyboardNav, setIsKeyboardNav] = React.useState(false);
 
     const { data: airports, isLoading, error } = api.airports.getFiltered.useQuery();
 
-    const scrollRef = useRef(null)
+    // When data loads, set full list
+    React.useEffect(() => {
+        if (airports) {
+            setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
+        }
+    }, [airports]);
+
+    const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
     const virtualizer = useVirtualizer({
-        count: airports?.length ?? 0,
-        estimateSize: () => 40,
+        count: filteredOptions.length,
         getScrollElement: () => scrollRef.current,
-    })
+        estimateSize: () => 40,
+    });
 
+    const virtualItems = virtualizer.getVirtualItems();
 
-    const virtualItems = virtualizer.getVirtualItems()
+    const handleSearch = (input: string) => {
+        setIsKeyboardNav(false);
+        if (!airports) return;
+        const filtered = airports.filter((a) =>
+            `${a.label} ${a.value}`.toLowerCase().includes(input.toLowerCase())
+        );
+        setFilteredOptions(filtered.map((a) => ({ value: a.value, label: a.label })));
+    };
+
+    const handleKeyDown = (event: React.KeyboardEvent) => {
+        if (!filteredOptions.length) return;
+
+        switch (event.key) {
+            case "ArrowDown":
+                event.preventDefault();
+                setIsKeyboardNav(true);
+                setFocusedIndex((prev) => {
+                    const newIndex = Math.min(prev + 1, filteredOptions.length - 1);
+                    virtualizer.scrollToIndex(newIndex, { align: "center" });
+                    return newIndex;
+                });
+                break;
+            case "ArrowUp":
+                event.preventDefault();
+                setIsKeyboardNav(true);
+                setFocusedIndex((prev) => {
+                    const newIndex = Math.max(prev - 1, 0);
+                    virtualizer.scrollToIndex(newIndex, { align: "center" });
+                    return newIndex;
+                });
+                break;
+            case "Enter":
+                event.preventDefault();
+                const current = filteredOptions[focusedIndex];
+                if (current) {
+                    setSelectedValue(current.value);
+                    setOpen(false);
+                    onSelect?.();
+                }
+                break;
+        }
+    };
 
     return (
         <Popover
@@ -56,19 +112,14 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
             onOpenChange={(nextOpen) => {
                 setOpen(nextOpen);
                 if (nextOpen) {
-                    requestAnimationFrame(() => {
-                        virtualizer.measure();
-                    });
-
+                    requestAnimationFrame(() => virtualizer.measure());
                 }
             }}
-                >
+        >
             <PopoverTrigger asChild>
                 <Button
-                    onClick={() => {
-                        onActivate?.();
-                    }}
-                    data-empty={value === '' || !value}
+                    onClick={() => onActivate?.()}
+                    data-empty={!selectedValue}
                     variant="searchBar"
                     size="default"
                     aria-expanded={open}
@@ -80,57 +131,76 @@ export function Combobox({searchInputText, heading, buttonWidth, isActive, onAct
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    {/* Header */}
                     <span className="text-sm text-primary-foreground">{heading}</span>
-
-                    {/* Value */}
-                    {value
-                        ? airports?.find((airport) => airport.value === value)?.label
+                    {selectedValue
+                        ? airports?.find((a) => a.value === selectedValue)?.label
                         : searchInputText}
                 </Button>
             </PopoverTrigger>
             <PopoverContent forceMount className="w-[200px] p-0 !border-none">
-                <Command>
-                    <CommandInput placeholder={searchInputText} className="h-9" />
-                    {/* The scrollable element for the list */}
-                    <CommandList ref={scrollRef} className="max-h-[300px] overflow-auto">
-                        <CommandEmpty>No items found.</CommandEmpty>
-                        {/* The large inner element to hold all items */}
-                        <CommandGroup
-                            className="relative"
-                            style={{height: `${virtualizer?.getTotalSize()}px`}}
-                        >
-                            {virtualItems.map((vItem) => {
-                                const airport = airports?.[vItem.index];
-                                if (!airport) return null;
-                                return (
-                                    <CommandItem
-                                        className="absolute top-0 left-0 w-full"
-                                        key={airport?.value}
-                                        value={airport.value}
-                                        style={{transform: `translateY(${vItem.start}px)`,
-                                            height: `${vItem.size}px`,
-                                        }}
-                                        onSelect={(currentValue) => {
-                                            setValue(currentValue === value ? "" : currentValue)
-                                            setOpen(false)
-                                            onSelect?.();
-                                        }}
-                                    >
-                                        {airport.label}
-                                        <Check
+                <Command shouldFilter={false} onKeyDown={handleKeyDown}>
+                    <CommandInput
+                        onValueChange={handleSearch}
+                        placeholder={searchInputText}
+                        className="h-9"
+                    />
+                    <CommandList
+                        ref={scrollRef}
+                        className="max-h-[300px] overflow-auto"
+                        onMouseDown={() => setIsKeyboardNav(false)}
+                        onMouseMove={() => setIsKeyboardNav(false)}
+                    >
+                        <CommandEmpty>
+                            {isLoading ? "Loading..." : "No results found."}
+                        </CommandEmpty>
+                        <CommandGroup>
+                            <div
+                                style={{
+                                    height: `${virtualizer.getTotalSize()}px`,
+                                    position: "relative",
+                                }}
+                            >
+                                {virtualItems.map((vItem) => {
+                                    const option = filteredOptions[vItem.index];
+                                    return (
+                                        <CommandItem
+                                            key={option?.value}
+                                            value={option?.value}
                                             className={cn(
-                                                "ml-auto",
-                                                value === airport.value ? "opacity-100" : "opacity-0"
+                                                "absolute top-0 left-0 w-full",
+                                                focusedIndex === vItem.index && "bg-accent text-accent-foreground",
+                                                isKeyboardNav &&
+                                                focusedIndex !== vItem.index &&
+                                                "aria-selected:bg-transparent aria-selected:text-primary"
                                             )}
-                                        />
-                                    </CommandItem>
-                                );
-                            })}
+                                            style={{
+                                                transform: `translateY(${vItem.start}px)`,
+                                                height: `${vItem.size}px`,
+                                            }}
+                                            disabled={isKeyboardNav}
+                                            onMouseEnter={() => !isKeyboardNav && setFocusedIndex(vItem.index)}
+                                            onMouseLeave={() => !isKeyboardNav && setFocusedIndex(-1)}
+                                            onSelect={(val) => {
+                                                setSelectedValue(val === selectedValue ? "" : val);
+                                                setOpen(false);
+                                                onSelect?.();
+                                            }}
+                                        >
+                                            {option?.label}
+                                            <Check
+                                                className={cn(
+                                                    "ml-auto",
+                                                    selectedValue === option?.value ? "opacity-100" : "opacity-0"
+                                                )}
+                                            />
+                                        </CommandItem>
+                                    );
+                                })}
+                            </div>
                         </CommandGroup>
                     </CommandList>
                 </Command>
             </PopoverContent>
         </Popover>
-    )
+    );
 }
