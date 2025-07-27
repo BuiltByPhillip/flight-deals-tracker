@@ -17,19 +17,23 @@ interface DatePickerProps {
     heading: string;
     selectedDate: Date | null;
     onDateChange: (date: Date | null) => void;
+    onOpenChange: (open: boolean) => void;
+    isOpen: boolean;
     minDate?: Date | null;
     isActive?: boolean;
     onActivate?: () => void;
+    monthRender?: Date | null;
 }
 
-export function DatePicker({heading, selectedDate, onDateChange, minDate, isActive, onActivate}: DatePickerProps) {
+export function DatePicker({heading, selectedDate, onDateChange, onOpenChange, isOpen, minDate, isActive, onActivate, monthRender}: DatePickerProps) {
+
 
     if (!minDate) {
         minDate = new Date();
     }
 
     return (
-        <Popover>
+        <Popover open={isOpen} onOpenChange={onOpenChange}>
             <PopoverTrigger asChild>
                 <Button
                     onClick={onActivate}
@@ -51,7 +55,10 @@ export function DatePicker({heading, selectedDate, onDateChange, minDate, isActi
                     mode="single"
                     selected={selectedDate ?? undefined}
                     onSelect={(date) => {onDateChange(date ?? null)}}
-                    disabled={date => minDate ? date < minDate : false} />
+                    disabled={date => minDate ? date < minDate : false}
+                    defaultMonth={monthRender ? monthRender : new Date()}
+                    showOutsideDays={false}
+                />
             </PopoverContent>
         </Popover>
     )

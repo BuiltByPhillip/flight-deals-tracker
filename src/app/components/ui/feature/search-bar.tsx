@@ -13,6 +13,7 @@ import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
 import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
+import * as Console from "node:console";
 
 interface SearchBarProps {
     className?: string;
@@ -26,6 +27,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [company, setCompany] = useState("any")
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
+    const [startOpen, setStartOpen] = React.useState(false)
+    const [endOpen, setEndOpen] = React.useState(false)
     const {
         activeSection,
         toggleSection,
@@ -44,6 +47,27 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             setActiveDropdown(null);
         },
     });
+
+    const handleStartDateChange = (date: Date | null) => {
+        setStartDate(date)
+
+        if (endDate && date && endDate < date) {
+            setEndDate(null);
+        }
+
+        if (!startDate) {
+            setStartOpen(false)
+            toggleSection("endDate")
+            setEndOpen(true)
+        }
+
+    }
+
+    const handleEndDateChange = (date: Date | null) => {
+        setEndDate(date)
+        setEndOpen(false)
+        clearSection()
+    }
 
     return (
         <div className="w-full flex flex-col items-center max-w-4xl">
@@ -99,13 +123,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 isActive={activeSection === "startDate"}
                                 onActivate={() => toggleSection("startDate")}
                                 selectedDate={startDate}
-                                onDateChange={(date) => {
-                                    setStartDate(date);
-                                    // Resetting end date if it is before the start date
-                                    if (endDate && date && endDate < date) {
-                                        setEndDate(null);
-                                    }
-                                }}
+                                onDateChange={handleStartDateChange}
+                                onOpenChange={setStartOpen}
+                                isOpen={startOpen}
+                                monthRender={startDate}
                             />
                         </div>
 
@@ -117,13 +138,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         <div className="flex h-full">
                             <DatePicker
                                 heading="End"
-                                selectedDate={endDate}
-                                onDateChange={(date) => {
-                                    setEndDate(date);
-                                }}
-                                minDate={startDate}
                                 isActive={activeSection === "endDate"}
                                 onActivate={() => toggleSection("endDate")}
+                                selectedDate={endDate}
+                                onDateChange={handleEndDateChange}
+                                onOpenChange={setEndOpen}
+                                isOpen={endOpen}
+                                minDate={startDate}
+                                monthRender={endDate ? endDate : startDate}
                             />
                         </div>
 
