@@ -111,7 +111,9 @@ export function Combobox({
             open={open}
             onOpenChange={(nextOpen) => {
                 setOpen(nextOpen);
-                if (nextOpen) {
+                if (nextOpen && airports) {
+                    setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
+                    setFocusedIndex(0);
                     requestAnimationFrame(() => virtualizer.measure());
                 }
             }}
