@@ -49,13 +49,15 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     });
 
     const handleStartDateChange = (date: Date | null) => {
-        setStartDate(date)
+        const changedDate = startDate !== date
 
         if (endDate && date && endDate < date) {
             setEndDate(null);
         }
 
-        if (!startDate) {
+        setStartDate(date)
+
+        if (changedDate) {
             setStartOpen(false)
             toggleSection("endDate")
             setEndOpen(true)
@@ -64,9 +66,19 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     }
 
     const handleEndDateChange = (date: Date | null) => {
+        if (date && startDate && date < startDate) {
+            setEndOpen(false)
+            setStartDate(null)
+            toggleSection("startDate")
+            setStartOpen(true)
+        }
+        else {
+            setEndOpen(false)
+            clearSection()
+        }
         setEndDate(date)
-        setEndOpen(false)
-        clearSection()
+
+
     }
 
     return (
@@ -144,7 +156,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 onDateChange={handleEndDateChange}
                                 onOpenChange={setEndOpen}
                                 isOpen={endOpen}
-                                minDate={startDate}
                                 monthRender={endDate ? endDate : startDate}
                             />
                         </div>
