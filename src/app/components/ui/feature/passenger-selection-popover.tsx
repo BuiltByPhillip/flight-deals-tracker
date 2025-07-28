@@ -15,9 +15,10 @@ interface passengerSelectionPopoverProps {
     setSelectedTicketClass: (ticketClass: string) => void;
     onOpenChange: (open: boolean) => void;
     isOpen: boolean;
+    onSearchClick: () => void;
 }
 
-export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange}: passengerSelectionPopoverProps) {
+export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange, onSearchClick}: passengerSelectionPopoverProps) {
     // Adult Counter
     const { count, increment, decrement } = useCounter(
         1,
@@ -102,6 +103,7 @@ export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults
             <div className="absolute right-1 top-1/2 -translate-y-1/2 z-10">
                 <SearchButton
                     className="group h-12 w-12 hover:w-24"
+                    onClick={onSearchClick}
                 />
             </div>
         </div>

@@ -13,6 +13,7 @@ import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
 import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
+import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
 
 interface SearchBarProps {
     className?: string;
@@ -31,12 +32,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [endDate, setEndDate] = useState<Date | null>(null);
     const [numAdults, setNumAdults] = useState(1);
     const [ticketClass, setTicketClass] = useState("Economy");
+    const [maxPrice, setMaxPrice] = useState<number | null>(null);
 
     const [departureOpen, setDepartureOpen] = React.useState(false);
     const [arrivalOpen, setArrivalOpen] = React.useState(false);
     const [startOpen, setStartOpen] = React.useState(false);
     const [endOpen, setEndOpen] = React.useState(false);
     const [additionsOpen, setAdditionsOpen] = React.useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const {
         activeSection,
@@ -56,6 +59,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             setActiveDropdown(null);
         },
     });
+
+    const handleMaxPriceSubmit = (price: number) => {
+        setMaxPrice(price);
+        setIsDialogOpen(false);
+    };
 
     const handleStartDateChange = (date: Date | null) => {
         const changedDate = startDate !== date
@@ -208,9 +216,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 setSelectedTicketClass={setTicketClass}
                                 onOpenChange={setAdditionsOpen}
                                 isOpen={additionsOpen}
+                                onSearchClick={() => setIsDialogOpen(true)}
                             />
                         </div>
-
+                        <MaxPriceDialog
+                            open={isDialogOpen}
+                            onOpenChange={setIsDialogOpen}
+                            onSubmit={handleMaxPriceSubmit}
+                        />
                     </div>
 
                 </div>
