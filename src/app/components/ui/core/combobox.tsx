@@ -112,6 +112,7 @@ export function Combobox({
         }
     };
 
+    // This is necessary for the list to work. And we have to use: useEffect since we are controlling the open/close state from the parent component
     React.useEffect(() => {
         if (isOpen && airports) {
             setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
@@ -191,9 +192,11 @@ export function Combobox({
                                             onMouseEnter={() => !isKeyboardNav && setFocusedIndex(vItem.index)}
                                             onMouseLeave={() => !isKeyboardNav && setFocusedIndex(-1)}
                                             onSelect={(val) => {
-                                                setSelectedValue(val === selectedValue ? null : val);
-                                                if (selectedValue === null) {
-                                                    onOpenChange(false)
+                                                const isDeselect = val === selectedValue;
+                                                setSelectedValue(isDeselect ? null : val);
+
+                                                if (!isDeselect) {
+                                                    onOpenChange(false);
                                                     onSelect?.();
                                                 }
                                             }}
