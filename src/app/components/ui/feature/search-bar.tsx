@@ -65,7 +65,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
         setStartDate(date)
 
-        if (changedDate) {
+        if (changedDate && date !== null) {
             setStartOpen(false)
             toggleSection("endDate")
             setEndOpen(true)
@@ -74,17 +74,24 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
     const handleEndDateChange = (date: Date | null) => {
         if (date && startDate && date < startDate) {
-            setEndOpen(false)
-            setStartDate(null)
-            toggleSection("startDate")
-            setStartOpen(true)
+            setEndOpen(false);
+            setStartDate(null);
+            toggleSection("startDate");
+            setStartOpen(true);
+            setEndDate(date);
+            return;
         }
-        else {
-            setEndOpen(false)
-            clearSection()
+
+        if (date === null) {
+            setEndDate(null);
+            return;
         }
-        setEndDate(date)
-    }
+
+        setEndOpen(false);
+        clearSection();
+        setEndDate(date);
+    };
+
 
     const handleDepartureSelect = () => {
         toggleSection("arrival")
