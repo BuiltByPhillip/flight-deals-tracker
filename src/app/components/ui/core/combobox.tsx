@@ -27,7 +27,7 @@ interface ComboboxProps {
     buttonWidth: string;
     isActive?: boolean;
     onActivate?: () => void;
-    onSelect?: (value: string) => void;
+    onSelect?: () => void;
     selectedValue: string | null;
     setSelectedValue: (val: string | null) => void;
     onOpenChange: (open: boolean) => void;
@@ -106,7 +106,7 @@ export function Combobox({
                 if (current) {
                     setSelectedValue(current.value);
                     onOpenChange(false);
-                    onSelect?.(current.value);
+                    onSelect?.();
                 }
                 break;
         }
@@ -191,9 +191,11 @@ export function Combobox({
                                             onMouseEnter={() => !isKeyboardNav && setFocusedIndex(vItem.index)}
                                             onMouseLeave={() => !isKeyboardNav && setFocusedIndex(-1)}
                                             onSelect={(val) => {
-                                                setSelectedValue(val === selectedValue ? "" : val);
-                                                onOpenChange(false)
-                                                onSelect?.(val);
+                                                setSelectedValue(val === selectedValue ? null : val);
+                                                if (selectedValue === null) {
+                                                    onOpenChange(false)
+                                                    onSelect?.();
+                                                }
                                             }}
                                         >
                                             {option?.label}

@@ -86,16 +86,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         setEndDate(date)
     }
 
-    const handleDepartureSelect = (airport: string) => {
-        setDepartureAirport(airport)
-        setDepartureOpen(false)
+    const handleDepartureSelect = () => {
         toggleSection("arrival")
         setArrivalOpen(true)
     }
 
-    const handleArrivalSelect = (airport: string) => {
-        setArrivalAirport(airport)
-        setArrivalOpen(false)
+    const handleArrivalSelect = () => {
         toggleSection("startDate")
         setStartOpen(true)
     }
