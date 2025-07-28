@@ -5,25 +5,40 @@ import { cn } from "~/lib/utils";
 import {DecrementButton, IncrementButton, SearchButton} from "~/app/components/ui/feature/action-button";
 import React, {useState} from "react";
 import {useCounter} from "~/app/hooks/useCounter";
-import {useRegisterClass} from "~/app/hooks/useRegisterClass";
 
 interface passengerSelectionPopoverProps {
     isActive: boolean;
     onActivate: () => void;
+    selectedAdults: number;
+    setSelectedAdults: (num: number) => void;
+    selectedTicketClass: string;
+    setSelectedTicketClass: (ticketClass: string) => void;
+    onOpenChange: (open: boolean) => void;
+    isOpen: boolean;
 }
 
-export function PassengerSelectionPopover ({isActive, onActivate}: passengerSelectionPopoverProps) {
+export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange}: passengerSelectionPopoverProps) {
     // Adult Counter
-    const { count, increment, decrement } = useCounter(1, 1);
+    const { count, increment, decrement } = useCounter(
+        1,
+        1,
+        selectedAdults,
+        setSelectedAdults,
+    );
 
     // Flight Class
-    const { flightClass, economy, business, firstClass} = useRegisterClass()
+    const flightClass = selectedTicketClass;
+    const economy = () => setSelectedTicketClass("Economy");
+    const business = () => setSelectedTicketClass("Business");
+    const firstClass = () => setSelectedTicketClass("First Class");
 
     return (
         <div className={cn(
             "relative flex items-center h-full w-full",
         )}>
-            <Popover>
+            <Popover
+                open={isOpen}
+                onOpenChange={onOpenChange}>
                 <PopoverTrigger asChild>
                     <div
                         role="button"

@@ -13,7 +13,6 @@ import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
 import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
-import * as Console from "node:console";
 
 interface SearchBarProps {
     className?: string;
@@ -23,13 +22,15 @@ interface SearchBarProps {
 export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
+
     const [departureAirport, setDepartureAirport] = useState<string | null>(null);
     const [arrivalAirport, setArrivalAirport] = useState<string | null>(null);
-
     const [tripType, setTripType] = useState("return");
     const [company, setCompany] = useState("any");
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
+    const [numAdults, setNumAdults] = useState(1);
+    const [ticketClass, setTicketClass] = useState("Economy");
 
     const [departureOpen, setDepartureOpen] = React.useState(false);
     const [arrivalOpen, setArrivalOpen] = React.useState(false);
@@ -88,8 +89,9 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         }
 
         setEndOpen(false);
-        clearSection();
         setEndDate(date);
+        toggleSection("additions")
+        setAdditionsOpen(true);
     };
 
 
@@ -200,6 +202,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                             <PassengerSelectionPopover
                                 isActive={activeSection === "additions"}
                                 onActivate={() => toggleSection("additions")}
+                                selectedAdults={numAdults}
+                                setSelectedAdults={setNumAdults}
+                                selectedTicketClass={ticketClass}
+                                setSelectedTicketClass={setTicketClass}
+                                onOpenChange={setAdditionsOpen}
+                                isOpen={additionsOpen}
                             />
                         </div>
 

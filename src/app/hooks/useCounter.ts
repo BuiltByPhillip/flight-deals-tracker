@@ -1,13 +1,20 @@
 import {useState} from "react";
 
 
-export function useCounter(initialValue = 0, minimumValue = 1) {
-    const [count, setCount] = useState(initialValue)
+export function useCounter(
+    initialValue = 0,
+    minimumValue = 1,
+    externalCount?: number,
+    setExternalCount?: (n: number) => void) {
+    const [internalCount, setInternalCount] = useState(initialValue)
 
-    const increment = () => setCount((c) => c + 1);
+    const count = externalCount ?? internalCount;
+    const setCount = setExternalCount ?? setInternalCount;
+
+    const increment = () => setCount(count + 1);
     const decrement = () => {
         if (count > minimumValue) {
-            setCount((c) => c - 1);
+            setCount(count - 1);
         }
     }
 
