@@ -23,12 +23,20 @@ interface SearchBarProps {
 export function SearchBar({ className, onSearch }: SearchBarProps){
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
-    const [tripType, setTripType] = useState("return")
-    const [company, setCompany] = useState("any")
+    const [departureAirport, setDepartureAirport] = useState<string | null>(null);
+    const [arrivalAirport, setArrivalAirport] = useState<string | null>(null);
+
+    const [tripType, setTripType] = useState("return");
+    const [company, setCompany] = useState("any");
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
-    const [startOpen, setStartOpen] = React.useState(false)
-    const [endOpen, setEndOpen] = React.useState(false)
+
+    const [departureOpen, setDepartureOpen] = React.useState(false);
+    const [arrivalOpen, setArrivalOpen] = React.useState(false);
+    const [startOpen, setStartOpen] = React.useState(false);
+    const [endOpen, setEndOpen] = React.useState(false);
+    const [additionsOpen, setAdditionsOpen] = React.useState(false);
+
     const {
         activeSection,
         toggleSection,
@@ -62,7 +70,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             toggleSection("endDate")
             setEndOpen(true)
         }
-
     }
 
     const handleEndDateChange = (date: Date | null) => {
@@ -77,8 +84,20 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             clearSection()
         }
         setEndDate(date)
+    }
 
+    const handleDepartureSelect = (airport: string) => {
+        setDepartureAirport(airport)
+        setDepartureOpen(false)
+        toggleSection("arrival")
+        setArrivalOpen(true)
+    }
 
+    const handleArrivalSelect = (airport: string) => {
+        setArrivalAirport(airport)
+        setArrivalOpen(false)
+        toggleSection("startDate")
+        setStartOpen(true)
     }
 
     return (
@@ -104,7 +123,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 buttonWidth="165"
                                 isActive={activeSection === "departure"}
                                 onActivate={() => toggleSection("departure")}
-                                onSelect={clearSection}
+                                onSelect={handleDepartureSelect}
+                                selectedValue={departureAirport}
+                                setSelectedValue={setDepartureAirport}
+                                onOpenChange={setDepartureOpen}
+                                isOpen={departureOpen}
                             />
                         </div>
 
@@ -120,7 +143,11 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 buttonWidth="165"
                                 isActive={activeSection === "arrival"}
                                 onActivate={() => toggleSection("arrival")}
-                                onSelect={clearSection}
+                                onSelect={handleArrivalSelect}
+                                selectedValue={arrivalAirport}
+                                setSelectedValue={setArrivalAirport}
+                                onOpenChange={setArrivalOpen}
+                                isOpen={arrivalOpen}
                             />
                         </div>
 
@@ -172,7 +199,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 onActivate={() => toggleSection("additions")}
                             />
                         </div>
-
 
                     </div>
 
