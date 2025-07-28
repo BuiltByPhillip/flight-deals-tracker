@@ -102,8 +102,13 @@ export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults
             </Popover>
             <div className="absolute right-1 top-1/2 -translate-y-1/2 z-10">
                 <SearchButton
-                    className="group h-12 w-12 hover:w-24"
+                    className={cn(
+                        "group h-12",
+                        isOpen ? "w-24" : "w-12",
+                        !isOpen && "hover:w-24"
+                    )}
                     onClick={onSearchClick}
+                    showLabel={isOpen}
                 />
             </div>
         </div>
