@@ -11,7 +11,7 @@ import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 import { useActiveSection } from "~/app/hooks/useActiveSection";
 import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
-import {PassengerSelectionPopover} from "~/app/components/ui/feature/passenger-selection-popover";
+import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
 import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
 
@@ -207,7 +207,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         {/*Additional information such as amount of travelers and flight class*/}
                         {/* Combined: PassengerPopover with embedded SearchButton */}
                         <div className="relative flex items-center h-full flex-grow">
-                            <PassengerSelectionPopover
+                            <AdditionsSelectionPopover
                                 isActive={activeSection === "additions"}
                                 onActivate={() => toggleSection("additions")}
                                 selectedAdults={numAdults}

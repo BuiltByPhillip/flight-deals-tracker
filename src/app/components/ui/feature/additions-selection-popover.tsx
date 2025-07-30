@@ -11,6 +11,10 @@ interface passengerSelectionPopoverProps {
     onActivate: () => void;
     selectedAdults: number;
     setSelectedAdults: (num: number) => void;
+    selectedChildren: number;
+    setSelectedChildren: (num: number) => void;
+    selectedLayovers: number;
+    setSelectedLayovers: (num: number) => void;
     selectedTicketClass: string;
     setSelectedTicketClass: (ticketClass: string) => void;
     onOpenChange: (open: boolean) => void;
@@ -18,14 +22,41 @@ interface passengerSelectionPopoverProps {
     onSearchClick: () => void;
 }
 
-export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange, onSearchClick}: passengerSelectionPopoverProps) {
-    // Adult Counter
-    const { count, increment, decrement } = useCounter(
+export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedChildren, setSelectedChildren, selectedLayovers, setSelectedLayovers, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange, onSearchClick}: passengerSelectionPopoverProps) {
+    // Adults counter
+    const {
+        count: adultCount,
+        increment: adultIncrement,
+        decrement: adultDecrement,
+    } = useCounter(
         1,
         1,
         selectedAdults,
         setSelectedAdults,
     );
+    // Children counter
+    const {
+        count: childrenCount,
+        increment: childrenIncrement,
+        decrement: childrenDecrement,
+    } = useCounter(
+        0,
+        0,
+        selectedChildren,
+        setSelectedChildren,
+    );
+    // Layover counter
+    const {
+        count: layoverCount,
+        increment: layoverIncrement,
+        decrement: layoverDecrement,
+    } = useCounter(
+        0,
+        0,
+        selectedLayovers,
+        setSelectedLayovers,
+    );
+
 
     // Flight Class
     const flightClass = selectedTicketClass;
@@ -54,7 +85,7 @@ export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults
                                 : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                         )}
                     >
-                        <span className="text-left">{count + " travelers, " + flightClass}</span>
+                        <span className="text-left">{(adultCount + childrenCount) + " travelers, " + flightClass}</span>
                     </div>
                 </PopoverTrigger>
                 <PopoverContent className="w-80">
@@ -64,12 +95,38 @@ export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults
                         </div>
                         <div className="grid gap-2">
                             <div className="grid grid-cols-2 items-center gap-4">
-                                <Label htmlFor="Adults">Adults</Label>
+                                <Label htmlFor="adultCount" className="text-sm font-medium">
+                                    Adults{" "}
+                                    <span className="text-muted-foreground text-xs font-normal">(12 and above)</span>
+                                </Label>
                                 <div className="grid grid-cols-3 gap-2 items-center">
-                                    <DecrementButton onClick={decrement}/>
-                                    <span className="text-center">{count}</span>
-                                    <IncrementButton onClick={increment}/>
+                                    <DecrementButton onClick={adultDecrement}/>
+                                    <span className="text-center">{adultCount}</span>
+                                    <IncrementButton onClick={adultIncrement}/>
                                 </div>
+                            </div>
+                            <div className="grid grid-cols-2 items-center gap-4">
+                                <Label htmlFor="childrenCount" className="text-sm font-medium">
+                                    Children{" "}
+                                    <span className="text-muted-foreground text-xs font-normal">(less than 12)</span>
+                                </Label>
+                                <div className="grid grid-cols-3 gap-2 items-center">
+                                    <DecrementButton onClick={childrenDecrement}/>
+                                    <span className="text-center">{childrenCount}</span>
+                                    <IncrementButton onClick={childrenIncrement}/>
+                                </div>
+                            </div>
+                        </div>
+                        <hr/>
+                        <div className="grid grid-cols-2 items-center gap-4">
+                            <Label htmlFor="layoverCount" className="text-sm font-medium">
+                                Layovers{" "}
+                                <span className="text-muted-foreground text-xs font-normal">(max)</span>
+                            </Label>
+                            <div className="grid grid-cols-3 gap-2 items-center">
+                                <DecrementButton onClick={layoverDecrement}/>
+                                <span className="text-center">{layoverCount}</span>
+                                <IncrementButton onClick={layoverIncrement}/>
                             </div>
                         </div>
                         <hr/>
@@ -94,7 +151,7 @@ export function PassengerSelectionPopover ({isActive, onActivate, selectedAdults
                                     variant={flightClass === "First Class" ? "default" : "outline"}
                                     onClick={firstClass}
                                 >First Class</Button>
-                        </div>
+                            </div>
 
                         </div>
                     </div>
