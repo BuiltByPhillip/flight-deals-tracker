@@ -125,7 +125,7 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                             </Label>
                             <div className="grid grid-cols-3 gap-2 items-center">
                                 <DecrementButton onClick={layoverDecrement}/>
-                                <span className="text-center">{layoverCount}</span>
+                                <span className="text-center">{layoverCount === 0 ? "Direct" : layoverCount}</span>
                                 <IncrementButton onClick={layoverIncrement}/>
                             </div>
                         </div>

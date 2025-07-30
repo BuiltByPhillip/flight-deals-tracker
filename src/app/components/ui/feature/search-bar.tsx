@@ -14,6 +14,8 @@ import { Popover } from "~/app/components/ui/core/popover";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
 import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
+import {api} from "~/trpc/react";
+import {z} from "zod";
 
 interface SearchBarProps {
     className?: string;
@@ -43,6 +45,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [additionsOpen, setAdditionsOpen] = React.useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+    const createFlightTracker = api.flightTrackers.create.useMutation();
+
     const {
         activeSection,
         toggleSection,
@@ -61,6 +65,26 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             setActiveDropdown(null);
         },
     });
+
+    const handleFlightTrackerSubmit = () => {
+        if (!departureAirport || !arrivalAirport || !startDate || !startDate || !endDate || !maxPrice || !numAdults || !numChildren || !numLayovers || !tripType || !ticketClass) {
+            throw new Error("A field has not been filled out in the search bar")
+        }
+
+        createFlightTracker.mutate({
+            flyFrom: departureAirport,
+            flyTo: arrivalAirport,
+            startDate: startDate,
+            endDate: endDate,
+            price: maxPrice,
+            adults: numAdults,
+            children: numChildren,
+            layover: numLayovers,
+            currency: "DKK",
+            tripTypeId: tripType,
+            ticketClassId: ticketClass,
+        })
+    }
 
     const handleMaxPriceSubmit = (price: number) => {
         setMaxPrice(price);

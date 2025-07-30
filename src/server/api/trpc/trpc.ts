@@ -12,6 +12,7 @@ import superjson from "superjson";
 import { ZodError } from "zod";
 import { db } from "~/server/db";
 import { auth } from "~/server/auth"
+import {getAuth} from "@clerk/nextjs/server";
 
 
 /**
@@ -28,9 +29,11 @@ import { auth } from "~/server/auth"
  */
 export const createTRPCContext = async (opts: { headers: Headers }) => {
 	const session = await auth();
+	const userID = session.userId
 
 	return {
 		db,
+		userID,
 		session,
 		...opts,
 	};
