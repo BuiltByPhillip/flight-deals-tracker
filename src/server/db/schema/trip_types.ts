@@ -5,6 +5,6 @@
 import { integer, uuid, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const trip_types = pgTable('trip_types', {
-    id: text('id').primaryKey(),
+    id: integer('id').primaryKey(),
     name: text('name').notNull(),
 })
