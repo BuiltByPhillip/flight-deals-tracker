@@ -16,6 +16,8 @@ import {SearchButton} from "~/app/components/ui/feature/action-button";
 import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
 import {api} from "~/trpc/react";
 import {z} from "zod";
+import {tripTypeNameToId} from "~/server/mappers/tripTypes";
+import type {TripTypeName} from "~/server/types/tripTypes";
 
 interface SearchBarProps {
     className?: string;
@@ -28,14 +30,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
 
     const [departureAirport, setDepartureAirport] = useState<string | null>(null);
     const [arrivalAirport, setArrivalAirport] = useState<string | null>(null);
-    const [tripType, setTripType] = useState("return");
+    const [tripType, setTripType] = useState<TripTypeName>("return");
     const [company, setCompany] = useState("any");
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
     const [numAdults, setNumAdults] = useState(1);
     const [numChildren, setNumChildren] = useState(0);
     const [numLayovers, setNumLayovers] = useState(0);
-    const [ticketClass, setTicketClass] = useState("Economy");
+    const [ticketClass, setTicketClass] = useState(1);
     const [maxPrice, setMaxPrice] = useState<number | null>(null);
 
     const [departureOpen, setDepartureOpen] = React.useState(false);
@@ -74,14 +76,14 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         createFlightTracker.mutate({
             flyFrom: departureAirport,
             flyTo: arrivalAirport,
-            startDate: startDate,
-            endDate: endDate,
+            startDate: startDate.toISOString(),
+            endDate: endDate.toISOString(),
             price: maxPrice,
             adults: numAdults,
             children: numChildren,
             layover: numLayovers,
             currency: "DKK",
-            tripTypeId: tripType,
+            tripTypeId: tripTypeNameToId[tripType],
             ticketClassId: ticketClass,
         })
     }
@@ -252,7 +254,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         <MaxPriceDialog
                             open={isDialogOpen}
                             onOpenChange={setIsDialogOpen}
-                            onSubmit={handleMaxPriceSubmit}
+                            onSubmit={(price) => {
+                                handleMaxPriceSubmit(price)
+                                handleFlightTrackerSubmit()
+                            }}
                         />
                     </div>
 

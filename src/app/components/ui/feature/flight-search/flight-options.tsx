@@ -1,12 +1,13 @@
 "use client"
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/app/components/ui/core/select"
+import type {TripTypeName} from "~/server/types/tripTypes";
 
 type FlightOptionsProps = {
     className: string;
     tripType: string;
     company: string;
-    onTripTypeChange: (value: string) => void;
+    onTripTypeChange: (value: TripTypeName) => void;
     onCompanyChange: (value: string) => void;
 }
 
