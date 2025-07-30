@@ -1,0 +1,56 @@
+// To update the database schema, run the following commands.
+//  1. This will generate the migration: npx drizzle-kit generate
+//  2. This will push the migration to neon: npx drizzle-kit push
+
+import { integer, uuid, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import {users} from "~/server/db/schema/users";
+import {currencies} from "~/server/db/schema/currencies";
+import {ticket_classes} from "~/server/db/schema/ticket_classes";
+import {trip_types} from "~/server/db/schema/trip_types";
+
+export const flight_trackers = pgTable('flight_trackers', {
+    id: uuid('id').primaryKey().defaultRandom(), // Flight tracker ID (UUID)
+    user_id: uuid('user_id')
+        .notNull()
+        .references(() => users.id, { onDelete: "cascade" }),
+    fly_from: text('fly_from').notNull(), // Make a reference here to an IATA code when other table has been created
+    fly_to: text('fly_to').notNull(), // Also make a reference here to an IATA code from another table
+    start_date: timestamp('start_date', { withTimezone: true }).notNull(),
+    end_date: timestamp('end_date', { withTimezone: true }).notNull(),
+    price: integer('price').notNull(),
+    currency: text('currency')
+        .notNull()
+        .references(() => currencies.code, { onDelete: "cascade" }),
+    trip_type_id: integer('trip_type_id')
+        .notNull()
+        .references(() => trip_types.id, { onDelete: "cascade" }),
+    company_id: uuid('company_id'), // Should at some point reference a company table
+    adults: integer('adults').notNull(),
+    children: integer('children').notNull(),
+    ticket_class_id: integer('ticket_class_id')
+        .notNull()
+        .references(() => ticket_classes.id, { onDelete: "cascade" }),
+    expired_at: timestamp('expired_at', { withTimezone:true }),
+    created_at: timestamp('created_at', { withTimezone:true }).defaultNow().notNull(),
+    updated_at: timestamp('updated_at', { withTimezone:true }).defaultNow().notNull(),
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
