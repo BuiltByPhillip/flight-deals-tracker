@@ -93,7 +93,25 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             currency: "DKK",
             tripTypeId: tripTypeNameToId[tripType],
             ticketClassId: ticketClass,
-        })
+        }, {
+            onSuccess: () => {
+                // Reset search bar state
+                setDepartureAirport(null);
+                setArrivalAirport(null);
+                setStartDate(null);
+                setEndDate(null);
+                setNumAdults(1);
+                setNumChildren(0);
+                setNumLayovers(0);
+                setTicketClass(1);
+                setMaxPrice(null);
+                // Optionally: close dropdowns
+                clearSection();
+                setActiveDropdown(null);
+            }
+        });
+
+        // TODO Insert a toast (sonner) so the user knows the operation was successful
     }
 
     const handleMaxPriceSubmit = (price: number) => {
