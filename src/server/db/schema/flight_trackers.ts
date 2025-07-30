@@ -34,7 +34,7 @@ export const flight_trackers = pgTable('flight_trackers', {
     trip_type_id: integer('trip_type_id')
         .notNull()
         .references(() => trip_types.id, { onDelete: "cascade" }),
-    layovers: text('layovers')
+    layovers: integer('layovers')
         .notNull(),
     company_id: uuid('company_id'), // Should at some point reference a company table
     adults: integer('adults')

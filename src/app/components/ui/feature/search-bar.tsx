@@ -31,6 +31,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [endDate, setEndDate] = useState<Date | null>(null);
     const [numAdults, setNumAdults] = useState(1);
+    const [numChildren, setNumChildren] = useState(0);
+    const [numLayovers, setNumLayovers] = useState(0);
     const [ticketClass, setTicketClass] = useState("Economy");
     const [maxPrice, setMaxPrice] = useState<number | null>(null);
 
@@ -212,6 +214,10 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                                 onActivate={() => toggleSection("additions")}
                                 selectedAdults={numAdults}
                                 setSelectedAdults={setNumAdults}
+                                selectedChildren={numChildren}
+                                setSelectedChildren={setNumChildren}
+                                selectedLayovers={numLayovers}
+                                setSelectedLayovers={setNumLayovers}
                                 selectedTicketClass={ticketClass}
                                 setSelectedTicketClass={setTicketClass}
                                 onOpenChange={setAdditionsOpen}
