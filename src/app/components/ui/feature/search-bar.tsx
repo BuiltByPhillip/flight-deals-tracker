@@ -69,9 +69,17 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     });
 
     const handleFlightTrackerSubmit = () => {
-        if (!departureAirport || !arrivalAirport || !startDate || !startDate || !endDate || !maxPrice || !numAdults || !numChildren || !numLayovers || !tripType || !ticketClass) {
-            throw new Error("A field has not been filled out in the search bar")
-        }
+        if (!departureAirport) throw new Error("Missing departureAirport");
+        if (!arrivalAirport) throw new Error("Missing arrivalAirport");
+        if (!startDate) throw new Error("Missing startDate");
+        if (!endDate) throw new Error("Missing endDate");
+        if (maxPrice == null) throw new Error("Missing maxPrice");
+        if (numAdults == null) throw new Error("Missing numAdults");
+        if (numChildren == null) throw new Error("Missing numChildren");
+        if (numLayovers == null) throw new Error("Missing numLayovers");
+        if (!tripType) throw new Error("Missing tripType");
+        if (ticketClass == null) throw new Error("Missing ticketClass");
+
 
         createFlightTracker.mutate({
             flyFrom: departureAirport,
