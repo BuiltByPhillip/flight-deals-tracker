@@ -16,15 +16,13 @@ export function NavigationMenu({ items, isLoggedIn}: NavigationMenuProps) {
     return (
         <nav>
             {items.map((item) => {
-                if (item.requiresAuth && !isLoggedIn) {
-                    return null;
-                }
+                if (item.requiresAuth && !isLoggedIn) return null;
 
                 return (
-                    <Button key={item.href} variant="navMenu">
-                        <a href={item.href}>
+                    <Button key={item.href} variant="navMenu" asChild>
+                        <Link href={item.href}>
                             {item.label}
-                        </a>
+                        </Link>
                     </Button>
                 );
             })}
