@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type {flight_trackers} from "~/server/db/schema/flight_trackers";
 
 export const createFlightTrackerSchema = z.object({
     flyFrom: z.string().min(3), // IATA code
@@ -14,4 +15,9 @@ export const createFlightTrackerSchema = z.object({
     ticketClassId: z.number().int(),
 });
 
+export const flightTrackerDto = createFlightTrackerSchema.extend({
+    id: z.string(),
+})
+
 export type CreateFlightTrackerDto = z.infer<typeof createFlightTrackerSchema>;
+export type FlightTrackerDto = z.infer<typeof flightTrackerDto>

@@ -5,5 +5,7 @@ import { mapDtoToInsert } from "~/server/mappers/flightTrackers";
 
 export async function insertFlightTracker(dto: CreateFlightTrackerDto, userId: string) {
     const data = mapDtoToInsert(dto, userId);
-    await db.insert(flight_trackers).values(data);
+    await db
+        .insert(flight_trackers)
+        .values(data);
 }
