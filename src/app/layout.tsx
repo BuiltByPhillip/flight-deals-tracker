@@ -38,7 +38,7 @@ export default async function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 
-	await api.user.getMe.prefetch()
+	await api.user.getMe();
 
 	return (
 		<ClerkProvider
