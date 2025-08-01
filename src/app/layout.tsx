@@ -8,6 +8,7 @@ import { ThemeProvider } from "~/app/components/ui/core/theme-provider"
 import { TRPCReactProvider } from "~/trpc/react";
 import { Button } from "./components/ui/core/button";
 import { NavigationMenu } from "./components/ui/feature/navigation-menu"
+import { Toaster } from "~/app/components/ui/core/sonner"
 import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
 import { Analytics } from "@vercel/analytics/next"
 import {
@@ -62,7 +63,11 @@ export default function RootLayout({
 					<Analytics/>
 				</TRPCReactProvider>
 			</ThemeProvider>
-
+			<Toaster position="top-center" toastOptions={{
+				style: {
+					marginTop: "50px",
+				}
+			}}/>
 			</body>
 			</html>
 		</ClerkProvider>

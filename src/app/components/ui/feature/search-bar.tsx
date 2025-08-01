@@ -13,6 +13,7 @@ import { useClickOutside } from "~/app/hooks/useClickOutside";
 import { Popover } from "~/app/components/ui/core/popover";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
 import {SearchButton} from "~/app/components/ui/feature/action-button";
+import { toast } from "sonner";
 import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
 import {api} from "~/trpc/react";
 import {z} from "zod";
@@ -81,25 +82,42 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         setOpenDropdown(null);
     };
 
+    const flightTrackerSchema = z.object({
+        flyFrom: z.string({
+            required_error: "Departure airport is required",
+            invalid_type_error: "Departure airport must be a valid airport"
+        }).min(1),
+        flyTo: z.string({
+            required_error: "Arrival airport is required",
+            invalid_type_error: "Arrival airport must be a valid airport"
+        }).min(1, "Arrival airport is required"),
+        startDate: z.string({
+            required_error: "Start date is required",
+            invalid_type_error: "Start date must be a valid date string"
+        }).datetime("Start date must be a valid ISO string"),
+        endDate: z.string({
+            required_error: "End date is required",
+            invalid_type_error: "Ned date must be a valid date string"
+        }).datetime("End date must be a valid ISO string"),
+        price: z.number({
+            required_error: "Price is required",
+            invalid_type_error: "The price MUST be a number"
+        }),
+        adults: z.number().min(1),
+        children: z.number().min(0),
+        layover: z.number().min(0),
+        currency: z.literal("DKK"),
+        tripTypeId: z.number(),
+        ticketClassId: z.number(),
+    });
+
 
     const handleFlightTrackerSubmit = () => {
-        if (!departureAirport) throw new Error("Missing departureAirport");
-        if (!arrivalAirport) throw new Error("Missing arrivalAirport");
-        if (!startDate) throw new Error("Missing startDate");
-        if (!endDate) throw new Error("Missing endDate");
-        if (maxPrice == null) throw new Error("Missing maxPrice");
-        if (numAdults == null) throw new Error("Missing numAdults");
-        if (numChildren == null) throw new Error("Missing numChildren");
-        if (numLayovers == null) throw new Error("Missing numLayovers");
-        if (!tripType) throw new Error("Missing tripType");
-        if (ticketClass == null) throw new Error("Missing ticketClass");
-
-
-        createFlightTracker.mutate({
+        const payload = {
             flyFrom: departureAirport,
             flyTo: arrivalAirport,
-            startDate: startDate.toISOString(),
-            endDate: endDate.toISOString(),
+            startDate: startDate?.toISOString(),
+            endDate: endDate?.toISOString(),
             price: maxPrice,
             adults: numAdults,
             children: numChildren,
@@ -107,11 +125,23 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             currency: "DKK",
             tripTypeId: tripTypeNameToId[tripType],
             ticketClassId: ticketClass,
-        }, {
-            onSuccess: () => resetSearchState()
-        });
+        };
 
-        // TODO Insert a toast (sonner) so the user knows the operation was successful
+        const result = flightTrackerSchema.safeParse(payload);
+        if (!result.success) {
+            const errors = result.error.flatten().fieldErrors;
+            const firstFieldWithError = Object.keys(errors)[0];
+            const key = firstFieldWithError as keyof typeof errors;
+            const firstMessage = errors[key]?.[0];
+
+            toast.error(firstMessage ?? "Missing or invalid input. Please review your selections.");
+
+            return;
+        }
+
+
+        createFlightTracker.mutate(result.data, { onSuccess: resetSearchState });
+        toast("Flight tracker was successfully saved!")
     }
 
     const handleMaxPriceSubmit = (price: number) => {
