@@ -10,8 +10,7 @@ import {
     TableRow,
 } from "~/app/components/ui/core/table"
 import {api} from "~/trpc/react";
-import { useUser, useSignIn } from "@clerk/nextjs";
-import {useEffect} from "react";
+import { useUser } from "@clerk/nextjs";
 
 
 
