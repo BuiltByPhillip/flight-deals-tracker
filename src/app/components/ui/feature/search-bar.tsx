@@ -112,13 +112,13 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     });
 
 
-    const handleFlightTrackerSubmit = () => {
+    const handleFlightTrackerSubmit = (price: number) => {
         const payload = {
             flyFrom: departureAirport,
             flyTo: arrivalAirport,
             startDate: startDate?.toISOString(),
             endDate: endDate?.toISOString(),
-            price: maxPrice,
+            price: price, // We have to add this directly, since the setMaxPrice is async
             adults: numAdults,
             children: numChildren,
             layover: numLayovers,
@@ -143,11 +143,6 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         createFlightTracker.mutate(result.data, { onSuccess: resetSearchState });
         toast("Flight tracker was successfully saved!")
     }
-
-    const handleMaxPriceSubmit = (price: number) => {
-        setMaxPrice(price);
-        setIsDialogOpen(false);
-    };
 
     const handleStartDateChange = (date: Date | null) => {
         const changedDate = startDate !== date
@@ -299,8 +294,8 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                             open={isDialogOpen}
                             onOpenChange={setIsDialogOpen}
                             onSubmit={(price) => {
-                                handleMaxPriceSubmit(price)
-                                handleFlightTrackerSubmit()
+                                setIsDialogOpen(false)
+                                handleFlightTrackerSubmit(price)
                             }}
                         />
                     </div>
