@@ -4,9 +4,6 @@ import { auth } from "@clerk/nextjs/server";
 
 export default async function Home() {
 
-	await api.user.getMe.prefetch()
-
-
 	return (
 		<HydrateClient>
 			<main className="min-h-screen bg-background text-foreground">

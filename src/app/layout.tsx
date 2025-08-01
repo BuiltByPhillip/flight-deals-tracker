@@ -21,6 +21,7 @@ import {
 } from '@clerk/nextjs'
 import {clerkAppearance} from "~/lib/clerkConfig";
 import {Header} from "~/app/components/ui/feature/header";
+import {api} from "~/trpc/server";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
@@ -33,9 +34,11 @@ const geist = Geist({
 	variable: "--font-geist-sans",
 });
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
+
+	await api.user.getMe.prefetch()
 
 	return (
 		<ClerkProvider
