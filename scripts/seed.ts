@@ -16,9 +16,9 @@ await db.insert(trip_types).values([
 ]).onConflictDoNothing();
 
 await db.insert(ticket_classes).values([
-    { id: 1, name: "Economy" },
-    { id: 2, name: "Business" },
-    { id: 3, name: "First Class" },
+    { id: 1, code: "M", name: "Economy" },
+    { id: 2, code: "C",name: "Business" },
+    { id: 3, code: "F",name: "First Class" },
 ]).onConflictDoNothing();
 
 await db.insert(currencies).values([
