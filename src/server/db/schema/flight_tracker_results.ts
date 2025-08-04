@@ -15,6 +15,8 @@ export const flight_tracker_results = pgTable('flight_tracker_results', {
     tracker_id: uuid('tracker_id')
         .notNull()
         .references(() => flight_trackers.id, { onDelete: "cascade" }),
+    kiwi_id: text('kiwi_id')
+        .notNull(),
     fly_from: text('fly_from')
         .notNull()
         .references(() => airports.iata_code, { onDelete: "cascade" }),
@@ -36,7 +38,7 @@ export const flight_tracker_results = pgTable('flight_tracker_results', {
         .references(() => currencies.code, { onDelete: "cascade" }),
     layovers: integer('layovers')
         .notNull(),
-    company_id: uuid('company_id'),
+    company_id: text('company'),
     created_at: timestamp('created_at', { withTimezone:true })
         .defaultNow()
         .notNull(),

@@ -19,27 +19,30 @@ export const syncUserMiddleware = t.middleware(async ({ ctx, next}) => {
     const db = ctx.db // Passing the database from the context
 
     if (!userId) {
-        throw new TRPCError({ code: "UNAUTHORIZED" });
+        return next({ ctx: { ...ctx, dbUser: null } });
     }
+
     const client = await clerkClient();
 
     const clerkUser = await client.users.getUser(userId)
     const userEmail = getUserEmail(clerkUser)
 
     // Check if user exists in Neon
-    const dbUser = await db.query.users.findFirst({
+    let dbUser = await db.query.users.findFirst({
         where: (u, {eq}) => eq(u.id, userId)
     })
 
     // If it does not exist, then we create the user inside our database
     if (!dbUser) {
-        await db.insert(users).values({ id: userId, email: userEmail })
+        const [newUser] = await db.insert(users).values({ id: userId, email: userEmail }).returning()
+        dbUser = newUser;
     }
+
 
     return next({
         ctx: {
             ...ctx,
-            dbUser: dbUser ?? { id: userId, email: userEmail },
+            dbUser,
         }
     })
 })

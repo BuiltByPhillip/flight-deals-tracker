@@ -22,6 +22,7 @@ import {
 import {clerkAppearance} from "~/lib/clerkConfig";
 import {Header} from "~/app/components/ui/feature/header";
 import {api} from "~/trpc/server";
+import {SessionProvider} from "~/app/components/SessionProvider";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
@@ -34,11 +35,7 @@ const geist = Geist({
 	variable: "--font-geist-sans",
 });
 
-export default async function RootLayout({
-	children,
-}: Readonly<{ children: React.ReactNode }>) {
-
-	await api.user.getMe();
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 
 	return (
 		<ClerkProvider
@@ -60,10 +57,13 @@ export default async function RootLayout({
 			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
 			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-				<Header/>
 				<TRPCReactProvider>
-					{children}
-					<Analytics/>
+					<SessionProvider>
+						<Header/>
+						{children}
+						<Analytics/>
+					</SessionProvider>
+
 				</TRPCReactProvider>
 			</ThemeProvider>
 			<Toaster position="top-center" toastOptions={{
