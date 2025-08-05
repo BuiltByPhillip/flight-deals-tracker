@@ -2,7 +2,7 @@
 //  1. This will generate the migration: npx drizzle-kit generate
 //  2. This will push the migration to neon: npx drizzle-kit push
 
-import { integer, uuid, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import {integer, uuid, pgTable, text, timestamp, uniqueIndex} from "drizzle-orm/pg-core";
 import {users} from "~/server/db/schema/users";
 import {flight_trackers} from "~/server/db/schema/flight_trackers";
 import {airports} from "~/server/db/schema/airports";
@@ -43,4 +43,9 @@ export const flight_tracker_results = pgTable('flight_tracker_results', {
         .defaultNow()
         .notNull(),
     sent_alert_at: timestamp('sent_alert_at', { withTimezone:true }),
-})
+    }, (table) => ({
+        trackerKiwiUnique: uniqueIndex(
+            "flight_tracker_results_tracker_kiwi_uniq"
+        ).on(table.tracker_id, table.kiwi_id),
+    })
+);
