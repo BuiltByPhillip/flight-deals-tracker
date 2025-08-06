@@ -7,6 +7,7 @@ import { ticket_classes } from "~/server/db/schema/ticket_classes";
 import { currencies } from "~/server/db/schema/currencies";
 import { airports } from "~/server/db/schema/airports";
 import {filterAirports} from "~/server/api/airports";
+import {memberships} from "~/server/db/schema/memberships";
 
 const filtered = filterAirports();
 
@@ -35,5 +36,10 @@ await db.insert(airports).values(
         iso_country: a.iso_country,
     }))
 ).onConflictDoNothing();
+
+await db.insert(memberships).values([
+    { id: 1, membership: "free" },
+    { id: 2, membership: "premium" },
+]).onConflictDoNothing();
 
 console.log("✅ Seeded airports successfully");

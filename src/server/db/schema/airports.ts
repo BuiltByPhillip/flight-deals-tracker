@@ -5,8 +5,12 @@
 import { integer, uuid, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const airports = pgTable('airports', {
-    iata_code: text('iata_code').primaryKey(),
-    name: text('name').notNull(),
-    municipality: text('municipality').notNull(),
-    iso_country: text('iso_country').notNull(),
+    iata_code: text('iata_code')
+        .primaryKey(),
+    name: text('name')
+        .notNull(),
+    municipality: text('municipality')
+        .notNull(),
+    iso_country: text('iso_country')
+        .notNull(),
 })
