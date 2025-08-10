@@ -10,7 +10,7 @@ export default function HeroClient({ className }: Props) {
     return (
         <section className={`w-full px-4 ${className ?? ""}`}>
             {/* unified container */}
-            <div className="mx-auto w-full max-w-4xl flex flex-col items-center gap-40">
+            <div className="mx-auto w-full max-w-5xl flex flex-col items-center gap-40">
                 {/* Heading */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
@@ -19,10 +19,10 @@ export default function HeroClient({ className }: Props) {
                     className="flex items-center gap-3"
                 >
           <span className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
-            Track. Discover. Fly
+            Track flight prices and
           </span>
                     <RotatingText
-                        texts={["smarter", "cheaper", "further", "faster", "happier"]}
+                        texts={["save money", "travel smarter", "explore more", "spend less", "faster", "see the world"]}
                         mainClassName="inline-flex items-center align-middle
                            px-4 md:px-5 py-2 md:py-3 rounded-xl
                            bg-primary text-primary-foreground shadow-lg
@@ -43,7 +43,7 @@ export default function HeroClient({ className }: Props) {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
-                    className="w-full"
+                    className="w-full flex justify-center"
                 >
                     <SearchBar />
                 </motion.div>
