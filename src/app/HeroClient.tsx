@@ -10,7 +10,7 @@ export default function HeroClient({ className }: Props) {
     return (
         <section className={`w-full px-4 ${className ?? ""}`}>
             {/* unified container */}
-            <div className="mx-auto w-full max-w-5xl flex flex-col items-center gap-40">
+            <div className="mx-auto w-full max-w-7xl flex flex-col items-center gap-40">
                 {/* Heading */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
@@ -18,15 +18,21 @@ export default function HeroClient({ className }: Props) {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="flex items-center gap-3"
                 >
-          <span className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
-            Track flight prices and
-          </span>
+                    <span className="text-5xl sm:text-6xl font-black tracking-tight leading-tight">
+                        Track flight prices and
+                    </span>
                     <RotatingText
-                        texts={["save money", "travel smarter", "explore more", "spend less", "faster", "see the world"]}
+                        texts={[
+                            "save money",
+                            "travel smarter",
+                            "explore more",
+                            "spend less",
+                            "see the world"
+                        ]}
                         mainClassName="inline-flex items-center align-middle
-                           px-4 md:px-5 py-2 md:py-3 rounded-xl
+                           px-5 md:px-6 py-3 md:py-4 rounded-xl
                            bg-primary text-primary-foreground shadow-lg
-                           text-4xl sm:text-5xl tracking-tight leading-tight"
+                           text-5xl sm:text-6xl tracking-tight leading-tight"
                         elementLevelClassName="font-black"
                         staggerFrom="last"
                         initial={{ y: "100%", opacity: 0 }}
