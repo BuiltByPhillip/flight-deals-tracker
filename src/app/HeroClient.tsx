@@ -8,19 +8,30 @@ type Props = { className?: string };
 
 export default function HeroClient({ className }: Props) {
     return (
-        <section className={`w-full px-4 ${className ?? ""}`}>
-            {/* unified container */}
+        <section
+            className={`w-full px-4 ${className ?? ""}`}
+            style={{
+                paddingTop: "clamp(2rem, 8vh, 6rem)", // more space from top
+                paddingBottom: "4rem"
+            }}
+        >
             <div className="mx-auto w-full max-w-7xl flex flex-col items-center gap-40">
                 {/* Heading */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="flex items-center gap-3"
+                    className="flex items-center gap-3 flex-wrap justify-center text-center"
                 >
-                    <span className="text-5xl sm:text-6xl font-black tracking-tight leading-tight">
+                    <span
+                        className="font-black tracking-tight leading-tight"
+                        style={{
+                            fontSize: "clamp(2.5rem, 5vw + 1rem, 4rem)"
+                        }}
+                    >
                         Track flight prices and
                     </span>
+
                     <RotatingText
                         texts={[
                             "save money",
@@ -29,10 +40,11 @@ export default function HeroClient({ className }: Props) {
                             "spend less",
                             "see the world"
                         ]}
-                        mainClassName="inline-flex items-center align-middle
-                           px-5 md:px-6 py-3 md:py-4 rounded-xl
-                           bg-primary text-primary-foreground shadow-lg
-                           text-5xl sm:text-6xl tracking-tight leading-tight"
+                        mainClassName="inline-flex items-center align-middle rounded-xl bg-primary text-primary-foreground shadow-lg font-black tracking-tight leading-tight"
+                        style={{
+                            fontSize: "clamp(2.5rem, 5vw + 1rem, 4rem)",
+                            padding: "0.4em 0.8em"
+                        }}
                         elementLevelClassName="font-black"
                         staggerFrom="last"
                         initial={{ y: "100%", opacity: 0 }}

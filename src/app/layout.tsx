@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 			}}>
 			<html lang="en" className={`${geist.variable}`} suppressHydrationWarning>
 			<body>
-			<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+			<ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem disableTransitionOnChange>
 				<TRPCReactProvider>
 					<SessionProvider>
 						<Header/>
