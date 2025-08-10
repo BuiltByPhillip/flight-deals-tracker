@@ -38,8 +38,10 @@ await db.insert(airports).values(
 ).onConflictDoNothing();
 
 await db.insert(memberships).values([
+    { id: 0, membership: "admin" },
     { id: 1, membership: "free" },
     { id: 2, membership: "premium" },
+    { id: 3, membership: "vip" },
 ]).onConflictDoNothing();
 
 console.log("✅ Seeded airports successfully");
