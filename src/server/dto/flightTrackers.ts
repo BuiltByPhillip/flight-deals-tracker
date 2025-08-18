@@ -7,11 +7,11 @@ export const createFlightTrackerSchema = z.object({
     startDate: z.string().datetime(),
     endDate: z.string().datetime(),
     price: z.number().int(),
-    adults: z.number().int().min(1),
-    children: z.number().int().min(0),
-    layover: z.number().int().min(0),
     currency: z.string().length(3), // e.g. DKK
     tripTypeId: z.number().int(),
+    layover: z.number().int().min(0),
+    adults: z.number().int().min(1),
+    children: z.number().int().min(0),
     ticketClassId: z.number().int(),
 });
 
