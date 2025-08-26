@@ -10,15 +10,14 @@ import { FlightOptions } from "~/app/components/ui/feature/flight-search/flight-
 import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants"
 import { useActiveSection } from "~/app/hooks/useActiveSection";
 import { useClickOutside } from "~/app/hooks/useClickOutside";
-import { Popover } from "~/app/components/ui/core/popover";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
-import {SearchButton} from "~/app/components/ui/feature/action-button";
 import { toast } from "sonner";
 import {MaxPriceDialog} from "~/app/components/ui/feature/max-price-dialog";
 import {api} from "~/trpc/react";
 import {z} from "zod";
 import {tripTypeNameToId} from "~/server/mappers/tripTypes";
 import type {TripTypeName} from "~/server/types/tripTypes";
+import {useUser} from "@clerk/nextjs";
 
 interface SearchBarProps {
     className?: string;
@@ -27,6 +26,8 @@ interface SearchBarProps {
 
 export function SearchBar({ className, onSearch }: SearchBarProps){
     type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
+
+    const { isSignedIn } = useUser();
 
     const [activeDropdown, setActiveDropdown] = React.useState<string | null>(null);
     const searchBarRef = React.useRef<HTMLDivElement>(null);
@@ -97,7 +98,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         }).datetime("Start date must be a valid ISO string"),
         endDate: z.string({
             required_error: "End date is required",
-            invalid_type_error: "Ned date must be a valid date string"
+            invalid_type_error: "End date must be a valid date string"
         }).datetime("End date must be a valid ISO string"),
         price: z.number({
             required_error: "Price is required",
@@ -128,6 +129,12 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         };
 
         const result = flightTrackerSchema.safeParse(payload);
+
+        if (!isSignedIn) {
+            toast.error("You have to be logged in to submit a flight tracker!");
+            return;
+        }
+
         if (!result.success) {
             const errors = result.error.flatten().fieldErrors;
             const firstFieldWithError = Object.keys(errors)[0];
