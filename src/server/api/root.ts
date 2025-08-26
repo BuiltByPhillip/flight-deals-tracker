@@ -1,7 +1,7 @@
 import { userRouter } from "~/server/api/routers/user";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc/trpc";
-import {airportRouter} from "~/server/api/routers/airports";
-import {flightTrackersRouter} from "~/server/api/routers/flightTrackers";
+import { airportRouter } from "~/server/api/routers/airports";
+import { flightTrackersRouter } from "~/server/api/routers/flightTrackers";
 
 /**
  * This is the primary router for your server.

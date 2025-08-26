@@ -6,6 +6,8 @@ import {api} from '~/trpc/react';
 import type {InferSelectModel} from 'drizzle-orm';
 import { users } from '~/server/db/schema/users';
 import { useRouter } from 'next/navigation';
+import {useAuth} from "@clerk/nextjs";
+import {useQueryClient} from "@tanstack/react-query";
 
 // InferModel<'select'> gives you the shape coming back from your select queries
 type DbUser = InferSelectModel<typeof users>;
@@ -16,14 +18,25 @@ export function useSession() {
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-    const router = useRouter();
+    const { isLoaded, isSignedIn, userId } = useAuth();
+    const qc = useQueryClient()
+
     const { data: user, isLoading, error } = api.user.getMe.useQuery(undefined, {
-        staleTime: Infinity,   // never refetch during this browser session
-        retry: false,          // don’t retry on UNAUTHORIZED
+        enabled: isLoaded && isSignedIn,
+        staleTime: Infinity,   // Cache for this browser session
+        retry: false,
+        refetchOnWindowFocus: false,
     });
 
+    // On sign-out, clear cached user and let context fall back to null.
+    useEffect(() => {
+        if (isLoaded && !isSignedIn) {
+            qc.removeQueries({ queryKey: [['user', 'getMe']] }); // wipe cached user
+        }
+    }, [isLoaded, isSignedIn, qc]);
+
     return (
-        <SessionContext.Provider value={user ?? null}>
+        <SessionContext.Provider value={isSignedIn ? user ?? null : null}>
             {children}
         </SessionContext.Provider>
     );

@@ -23,7 +23,7 @@ export function Header() {
             <a href="/public" className="flex items-center space-x-2">
                 <Image
                     src="/LogoBlack.svg"
-                    alt={`${WEBSITE_NAME}DealsByPhil logo (lightmode)`}
+                    alt={`${WEBSITE_NAME} logo (lightmode)`}
                     width={40}
                     height={40}
                     className="block dark:hidden"
