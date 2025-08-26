@@ -4,21 +4,23 @@ import { db } from "~/server/db";
 import { short_links } from "~/server/db/schema/short_links";
 import { eq } from "drizzle-orm";
 
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
-    const { slug } = params;
+export async function GET(
+    _req: Request,
+    ctx: { params: Promise<{ slug: string }> }   // <- params is a Promise
+) {
+    const { slug } = await ctx.params;            // <- await it
 
-    // look up the slug in your DB
     const rows = await db
         .select({ url: short_links.original_url })
         .from(short_links)
         .where(eq(short_links.slug, slug))
         .limit(1);
 
-    if (rows.length === 0) {
-        // slug not found → fallback (404 or redirect home)
-        return NextResponse.redirect(new URL("/", req.url), 302);
+    const row = rows[0];
+    if (!row) {
+        // fallback if slug not found
+        return NextResponse.redirect(new URL("/", _req.url), 302);
     }
 
-    // redirect to the original URL
-    return NextResponse.redirect(rows[0]!.url, 302);
+    return NextResponse.redirect(row.url, 302);
 }
