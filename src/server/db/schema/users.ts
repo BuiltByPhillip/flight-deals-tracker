@@ -10,7 +10,7 @@ export const users = pgTable('users', {
         .primaryKey(),  // Clerk user ID (UUID)
     email: text('email')
         .notNull(),
-    countryCode: text('countryCode'),
+    countryCode: text('country_code'),
     phoneNumber: text('phone_number'),
     membershipId: integer('membership_id')
         .notNull()
