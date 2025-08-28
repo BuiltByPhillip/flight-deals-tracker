@@ -36,23 +36,26 @@ export function FlightOptions({
                     <SelectItem value="one-way">One way</SelectItem>
                 </SelectContent>
             </Select>
+            {/*Flight Company - Temporarily hidden until we make it work*/}
+            <div className="hidden">
+                <Select
+                    value={company}
+                    onValueChange={onCompanyChange}
+                >
+                    <SelectTrigger className="w-37">
+                        <SelectValue placeholder="Companies" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="any">Any company</SelectItem>
+                        <SelectItem value="sas">SAS</SelectItem>
+                        <SelectItem value="lufthansa">Lufthansa</SelectItem>
+                        <SelectItem value="dat">DAT</SelectItem>
+                        <SelectItem value="airfrance">Air France</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
 
-            {/*Flight Company*/}
-            <Select
-                value={company}
-                onValueChange={onCompanyChange}
-            >
-                <SelectTrigger className="w-37">
-                    <SelectValue placeholder="Companies" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="any">Any company</SelectItem>
-                    <SelectItem value="sas">SAS</SelectItem>
-                    <SelectItem value="lufthansa">Lufthansa</SelectItem>
-                    <SelectItem value="dat">DAT</SelectItem>
-                    <SelectItem value="airfrance">Air France</SelectItem>
-                </SelectContent>
-            </Select>
+
         </div>
     );
 }
