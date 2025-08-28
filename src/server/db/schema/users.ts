@@ -8,6 +8,8 @@ import {memberships} from "~/server/db/schema/memberships";
 export const users = pgTable('users', {
     id: text('id')
         .primaryKey(),  // Clerk user ID (UUID)
+    firstName: text('first_name'),
+    lastName: text('last_name'),
     email: text('email')
         .notNull(),
     countryCode: text('country_code'),

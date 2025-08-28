@@ -29,7 +29,7 @@ export function MaxPriceDialog({
                 <DialogHeader>
                     <DialogTitle>Set your max budget</DialogTitle>
                     <DialogDescription>
-                        What is the maximum (per person) price you’re willing to pay for the flight?
+                        What is the maximum total price you’re willing to pay for the flight?
                     </DialogDescription>
                 </DialogHeader>
 
