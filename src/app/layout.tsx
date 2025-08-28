@@ -1,13 +1,10 @@
 import "~/styles/globals.css";
-import Image from "next/image";
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "~/app/components/ui/core/theme-provider"
 
 import { TRPCReactProvider } from "~/trpc/react";
-import { Button } from "./components/ui/core/button";
-import { NavigationMenu } from "./components/ui/feature/navigation-menu"
 import { Toaster } from "~/app/components/ui/core/sonner"
 import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
 import { Analytics } from "@vercel/analytics/next"
@@ -40,6 +37,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 	return (
 		<ClerkProvider
 			appearance={clerkAppearance}
+			publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
 			localization={{
 				signIn: {
 					start: {
