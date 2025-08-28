@@ -42,8 +42,8 @@ export default function AlertsPage() {
                     <TableRow>
                         <TableHead className="w-[100px]">Departure Airport</TableHead>
                         <TableHead className="w-[100px]">Arrival Airport</TableHead>
-                        <TableHead className="w-[100px]">Start date</TableHead>
-                        <TableHead className="w-[100px]">End date</TableHead>
+                        <TableHead className="w-[100px]">Departure date</TableHead>
+                        <TableHead className="w-[100px]">Return date</TableHead>
                         <TableHead className="w-[100px] text-center">Passengers</TableHead>
                         <TableHead className="w-[100px] text-center">Layovers</TableHead>
                         <TableHead className="w-[100px]">Max amount</TableHead>
