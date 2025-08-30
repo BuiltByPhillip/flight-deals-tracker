@@ -36,7 +36,7 @@ export const syncUserMiddleware = t.middleware(async ({ ctx, next}) => {
 
     // If it does not exist, then we create the user inside our database
     if (!dbUser) {
-        const [newUser] = await db.insert(users).values({ id: userId, email: userEmail }).returning()
+        const [newUser] = await db.insert(users).values({ id: userId, email: userEmail, firstName: userFirstName, lastName: userLastname }).returning()
         dbUser = newUser;
     }
 
