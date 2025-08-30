@@ -26,14 +26,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         staleTime: Infinity,   // Cache for this browser session
         retry: false,
         refetchOnWindowFocus: false,
+        gcTime: 0,
     });
-
-    // On sign-out, clear cached user and let context fall back to null.
-    useEffect(() => {
-        if (isLoaded && !isSignedIn) {
-            qc.removeQueries({ queryKey: [['user', 'getMe']] }); // wipe cached user
-        }
-    }, [isLoaded, isSignedIn, qc]);
 
     return (
         <SessionContext.Provider value={isSignedIn ? user ?? null : null}>
