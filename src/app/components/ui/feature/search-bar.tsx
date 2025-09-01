@@ -113,7 +113,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
     });
 
 
-    const handleFlightTrackerSubmit = (price: number) => {
+    const handleFlightTrackerSubmit = (price: number, currency: string) => {
         const payload = {
             flyFrom: departureAirport,
             flyTo: arrivalAirport,
@@ -123,7 +123,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
             adults: numAdults,
             children: numChildren,
             layover: numLayovers,
-            currency: "DKK",
+            currency: currency,
             tripTypeId: tripTypeNameToId[tripType],
             ticketClassId: ticketClass,
         };
@@ -300,9 +300,9 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
                         <MaxPriceDialog
                             open={isDialogOpen}
                             onOpenChange={setIsDialogOpen}
-                            onSubmit={(price) => {
+                            onSubmit={(price, currency) => {
                                 setIsDialogOpen(false)
-                                handleFlightTrackerSubmit(price)
+                                handleFlightTrackerSubmit(price, currency)
                             }}
                         />
                     </div>

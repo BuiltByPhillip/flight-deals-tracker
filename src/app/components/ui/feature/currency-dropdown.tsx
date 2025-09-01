@@ -13,14 +13,13 @@ interface CurrencyDropdownProps {
 
 export function CurrencyDropdown({value, onChange,}: CurrencyDropdownProps) {
     const currencies = ["DKK", "EUR", "USD", "GBP"];
-    const [currency, setCurrency] = useState("DKK");
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="border rounded-md dark:bg-input/30 cursor-pointer hover:bg-background w-18">{currency}</DropdownMenuTrigger>
+            <DropdownMenuTrigger className="border rounded-md dark:bg-input/30 cursor-pointer hover:bg-background w-full">{value}</DropdownMenuTrigger>
             <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)]">
                 {currencies.map(currency => (
-                    <DropdownMenuItem key={currency} className="justify-center" onSelect={() => (setCurrency(currency))}>{currency}</DropdownMenuItem>
+                    <DropdownMenuItem key={currency} className="justify-center" onSelect={() => (onChange(currency))}>{currency}</DropdownMenuItem>
                 ))}
             </DropdownMenuContent>
         </DropdownMenu>

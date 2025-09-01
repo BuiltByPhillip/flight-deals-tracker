@@ -21,10 +21,10 @@ export function MaxPriceDialog({
                                }: {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    onSubmit: (price: number) => void;
+    onSubmit: (price: number, currency: string) => void;
 }) {
     const [price, setPrice] = useState("");
-    const [currency, setCurrency] = useState("")
+    const [currency, setCurrency] = useState("DKK")
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -47,7 +47,8 @@ export function MaxPriceDialog({
                             className="col-span-3"
                         />
                         <CurrencyDropdown
-
+                            value={currency}
+                            onChange={setCurrency}
                         />
                     </div>
                 </div>
@@ -56,7 +57,7 @@ export function MaxPriceDialog({
                     <DialogFooter>
                         <DialogClose asChild>
                             <Button
-                                onClick={() => onSubmit(Number(price))}
+                                onClick={() => onSubmit(Number(price), currency)}
                                 disabled={!price}
                                 type="button"
                             >
