@@ -19,7 +19,6 @@ export function useSession() {
 
 export function SessionProvider({ children }: { children: ReactNode }) {
     const { isLoaded, isSignedIn, userId } = useAuth();
-    const qc = useQueryClient()
 
     const { data: user, isLoading, error } = api.user.getMe.useQuery(undefined, {
         enabled: isLoaded && isSignedIn,
