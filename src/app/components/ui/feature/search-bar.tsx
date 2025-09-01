@@ -107,7 +107,7 @@ export function SearchBar({ className, onSearch }: SearchBarProps){
         adults: z.number().min(1),
         children: z.number().min(0),
         layover: z.number().min(0),
-        currency: z.literal("DKK"),
+        currency: z.string().min(3).max(3),
         tripTypeId: z.number(),
         ticketClassId: z.number(),
     });
