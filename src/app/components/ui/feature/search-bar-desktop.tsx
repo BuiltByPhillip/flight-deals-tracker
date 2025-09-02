@@ -24,7 +24,7 @@ interface SearchBarProps {
     onSearch?: (query: SearchParams) => void;
 }
 
-export function SearchBar({ className, onSearch }: SearchBarProps){
+export function SearchBarDesktop({ className, onSearch }: SearchBarProps){
     type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
 
     const { isSignedIn } = useUser();
