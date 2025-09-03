@@ -4,6 +4,7 @@ import {WEBSITE_NAME} from "~/lib/constants";
 import {TextScramble} from "~/app/components/ui/effects/text-scramble";
 import {NavigationMenu} from "~/app/components/ui/feature/navigation-menu";
 import {Button} from "~/app/components/ui/core/button";
+import { Menu } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -22,43 +23,48 @@ export function HeaderMobile() {
     ];
 
     return (
-        <header className="relative items-center flex justify-between px-4 py-2">
-            <div className="bg-card w-9/10 rounded-2xl">
+        <header className="relative flex item-center justify-center py-2">
+            <div className="flex justify-between bg-card w-[95%] rounded-2xl py-2 px-2">
                 <a href="/public" className="flex items-center space-x-2">
                     <Image
                         src="/LogoBlack.svg"
                         alt={`${WEBSITE_NAME} logo (lightmode)`}
-                        width={40}
-                        height={40}
+                        width={30}
+                        height={30}
                         className="block dark:hidden"
                     />
                     <Image
                         src="/LogoWhite.svg"
                         alt={`${WEBSITE_NAME} logo (darkmode)`}
-                        width={40}
-                        height={40}
+                        width={30}
+                        height={30}
                         className="hidden dark:block"
                     />
-                    <TextScramble className="font-geist-mono text-xl uppercase">{WEBSITE_NAME}</TextScramble>
+                    <TextScramble className="font-geist-mono font-semibold text-base uppercase">{WEBSITE_NAME}</TextScramble>
                 </a>
+                <div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="icon">
+                                <Menu />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem>Home</DropdownMenuItem>
+                            <DropdownMenuItem>Flight Alerts</DropdownMenuItem>
+                            <DropdownMenuItem>About</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
 
-                <DropdownMenu>
-                    <DropdownMenuTrigger>Open</DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem>Profile</DropdownMenuItem>
-                        <DropdownMenuItem>Billing</DropdownMenuItem>
-                        <DropdownMenuItem>Team</DropdownMenuItem>
-                        <DropdownMenuItem>Subscription</DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
 
-                <div className="absolute left-1/2 transform -translate-x-1/2">
+                <div className="absolute left-1/2 transform -translate-x-1/2 hidden">
                     <NavigationMenu items={navItems} isLoggedIn={isSignedIn || false}/>
                 </div>
 
-                <div className="flex space-x-4">
+                <div className="flex space-x-4 hidden">
                     <SignedOut>
                         <SignInButton mode="modal">
                             <Button variant="default">Login</Button>
