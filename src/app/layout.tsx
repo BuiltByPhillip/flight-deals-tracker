@@ -17,7 +17,7 @@ import {
 	UserButton, useUser,
 } from '@clerk/nextjs'
 import {clerkAppearance} from "~/lib/clerkConfig";
-import {Header} from "~/app/components/ui/feature/header";
+import {HeaderDesktop} from "~/app/components/ui/feature/header-desktop";
 import {api} from "~/trpc/server";
 import {SessionProvider} from "~/app/components/SessionProvider";
 
@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 			<ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem disableTransitionOnChange>
 				<TRPCReactProvider>
 					<SessionProvider>
-						<Header/>
+						<HeaderDesktop/>
 						{children}
 						<Analytics/>
 					</SessionProvider>
