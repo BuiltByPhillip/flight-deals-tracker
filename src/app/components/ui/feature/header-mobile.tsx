@@ -7,11 +7,9 @@ import {Button} from "~/app/components/ui/core/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+    DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+    DropdownMenuTrigger
+} from "~/app/components/ui/core/dropdown-menu";
 
 
 export function HeaderMobile() {
@@ -25,7 +23,7 @@ export function HeaderMobile() {
 
     return (
         <header className="relative items-center flex justify-between px-4 py-2">
-            <div className="bg-card w-full rounded-2xl">
+            <div className="bg-card w-9/10 rounded-2xl">
                 <a href="/public" className="flex items-center space-x-2">
                     <Image
                         src="/LogoBlack.svg"

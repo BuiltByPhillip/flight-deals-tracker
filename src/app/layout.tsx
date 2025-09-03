@@ -20,6 +20,8 @@ import {clerkAppearance} from "~/lib/clerkConfig";
 import {HeaderDesktop} from "~/app/components/ui/feature/header-desktop";
 import {api} from "~/trpc/server";
 import {SessionProvider} from "~/app/components/SessionProvider";
+import {useIsMobile} from "~/app/hooks/useIsMobile";
+import {RootClientLayout} from "~/app/RootClientLayout";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
@@ -57,8 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 			<ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem disableTransitionOnChange>
 				<TRPCReactProvider>
 					<SessionProvider>
-						<HeaderDesktop/>
-						{children}
+						<RootClientLayout>{children}</RootClientLayout>
 						<Analytics/>
 					</SessionProvider>
 

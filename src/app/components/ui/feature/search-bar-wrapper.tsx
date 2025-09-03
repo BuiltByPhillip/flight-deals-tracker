@@ -1,26 +1,12 @@
 "use client"
 
-import { useMediaQuery } from "usehooks-ts";
 import {SearchBarDesktop} from "~/app/components/ui/feature/search-bar-desktop";
 import {SearchBarMobile} from "~/app/components/ui/feature/search-bar-mobile";
-
-import { useEffect, useState } from "react";
-
-function useMediaQuerySSR(query: string) {
-    const [matches, setMatches] = useState<boolean | null>(null); // null during SSR
-
-    useEffect(() => {
-        const mql = window.matchMedia(query);
-        const onChange = (e: MediaQueryListEvent) => setMatches(e.matches);
-        setMatches(mql.matches);                     // set initial value on mount
-        mql.addEventListener("change", onChange);
-        return () => mql.removeEventListener("change", onChange);
-    }, [query]);
-
-    return matches;
-}
+import {useIsMobile} from "~/app/hooks/useIsMobile";
 
 export function SearchBarWrapper() {
-    const isMobile = useMediaQuerySSR("(max-width: 768px)")
+    const isMobile = useIsMobile()
+
+    if (isMobile === null) return null;
     return isMobile ? <SearchBarMobile/> : <SearchBarDesktop/>
 }
