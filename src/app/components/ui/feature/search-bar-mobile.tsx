@@ -23,7 +23,7 @@ export function SearchBarMobile() {
 
           {/* Bottom Section */}
           <div className="flex justify-center w-full pb-4">
-              <Button variant="searchIcon" className="w-9/10 bg-green-500">Search</Button>
+              <Button variant="searchIcon" className="w-[95%] bg-green-500">Search</Button>
           </div>
       </div>
     );
