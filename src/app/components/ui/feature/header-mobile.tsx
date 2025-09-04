@@ -24,7 +24,7 @@ export function HeaderMobile() {
 
     return (
         <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
-            <div className="flex items-center justify-between bg-card w-full rounded-2xl px-2 py-2 sm:py-3">
+            <div className="flex items-center justify-between bg-card w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3">
                 <a href="/public" className="flex items-center gap-2">
                     <Image
                         src="/LogoBlack.svg"

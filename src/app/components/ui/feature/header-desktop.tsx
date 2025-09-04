@@ -19,8 +19,8 @@ export function HeaderDesktop() {
     ];
 
     return (
-        <header className="relative items-center flex justify-between px-4 py-2">
-            <div className="bg-card w-full rounded-2xl">
+        <header className="w-full px-4 py-3 lg:px-8 lg:py-4">
+            <div className="flex items-center justify-between bg-card w-full rounded-2xl py-4 px-4">
                 <a href="/public" className="flex items-center space-x-2">
                     <Image
                         src="/LogoBlack.svg"
@@ -46,10 +46,10 @@ export function HeaderDesktop() {
                 <div className="flex space-x-4">
                     <SignedOut>
                         <SignInButton mode="modal">
-                            <Button variant="default">Login</Button>
+                            <Button variant="outline">Login</Button>
                         </SignInButton>
                         <SignUpButton mode="modal">
-                            <Button variant="outline">Create login</Button>
+                            <Button variant="default">Create login</Button>
                         </SignUpButton>
                     </SignedOut>
                     <SignedIn>
