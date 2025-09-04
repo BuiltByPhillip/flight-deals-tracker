@@ -43,7 +43,7 @@ export function HeaderDesktop() {
                     <NavigationMenu items={navItems} isLoggedIn={isSignedIn || false}/>
                 </div>
 
-                <div className="flex space-x-4">
+                <div className="flex gap-2">
                     <SignedOut>
                         <SignInButton mode="modal">
                             <Button variant="outline">Login</Button>

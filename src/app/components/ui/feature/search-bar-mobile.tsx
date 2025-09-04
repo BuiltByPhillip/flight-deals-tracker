@@ -6,7 +6,7 @@ import {Button} from "~/app/components/ui/core/button";
 export function SearchBarMobile() {
 
     return (
-      <div className="flex flex-col justify-center items-center bg-card rounded-3xl w-[95%] h-100">
+      <div className="flex flex-col justify-center items-center bg-card rounded-3xl mx-4 h-100">
           {/* Top section*/}
           <div className="w-full h-full pl-8">
               <div className="py-4">Departure</div>
@@ -23,7 +23,7 @@ export function SearchBarMobile() {
 
           {/* Bottom Section */}
           <div className="flex justify-center w-full pb-4">
-              <Button variant="searchIcon" className="w-[95%] bg-green-500">Search</Button>
+              <Button variant="searchIcon" className="w-full mx-10 bg-brand">Search</Button>
           </div>
       </div>
     );

@@ -40,7 +40,7 @@ export function HeaderMobile() {
                         height={30}
                         className="hidden dark:block"
                     />
-                    <TextScramble className="font-geist-mono font-medium text-base uppercase">{WEBSITE_NAME}</TextScramble>
+                    <TextScramble className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</TextScramble>
                 </a>
                 <div>
                     <DropdownMenu>
