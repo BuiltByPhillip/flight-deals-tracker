@@ -23,9 +23,9 @@ export function HeaderMobile() {
     ];
 
     return (
-        <header className="relative flex item-center justify-center py-2">
-            <div className="flex justify-between bg-card w-[95%] rounded-2xl py-2 px-2">
-                <a href="/public" className="flex items-center space-x-2">
+        <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex items-center justify-between bg-card w-full rounded-2xl px-2 py-2 sm:py-3">
+                <a href="/public" className="flex items-center gap-2">
                     <Image
                         src="/LogoBlack.svg"
                         alt={`${WEBSITE_NAME} logo (lightmode)`}
