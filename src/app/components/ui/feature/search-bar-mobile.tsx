@@ -7,7 +7,7 @@ export function SearchBarMobile() {
 
     return (
         <div className="w-full px-4">
-            <div className="flex flex-col justify-center items-center bg-card rounded-3xl h-100">
+            <div className="flex flex-col justify-center items-center bg-card rounded-3xl h-[400px]">
                 {/* Top section*/}
                 <div className="w-full h-full pl-8">
                     <div className="py-4">Departure</div>
