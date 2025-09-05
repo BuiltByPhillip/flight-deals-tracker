@@ -26,7 +26,11 @@ export function TripTypeSelector({s}: TripTypeSelectorProps) {
                 One Way
             </div>
             <div
-                className="text-center cursor-pointer rounded-full hover:bg-primary hover:text-primary-foreground px-4 py-2"
+                className={cn(
+                    "text-center cursor-pointer rounded-full px-4 py-2",
+                    s.tripType === "return"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card")}
                 onClick={(e) => {
                     s.setTripType("return")
                 }}
