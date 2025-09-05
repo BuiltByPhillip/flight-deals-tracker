@@ -12,7 +12,7 @@ export function HeroSection() {
         </h1>
 
         {/* Subtext */}
-        <div className="mt-2 px-2 text-sm text-muted-foreground">
+        <div className="mt-2 px-2 text-sm sm:text-md lg:text-lg text-muted-foreground">
             <p>
                 Set your target price and we'll notify you when flights drop below <br/> your budget.
                 Never overpay for flights again!
