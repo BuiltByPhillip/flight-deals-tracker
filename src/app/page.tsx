@@ -7,8 +7,8 @@ import {HeroSection} from "~/app/components/ui/feature/hero-section";
 export default async function Home() {
 	return (
 		<HydrateClient>
-			<main className="min-h-screen bg-background text-foreground">
-				<div className="min-h-screen flex justify-center">
+			<main className="min-h-screen bg-foreground text-foreground">
+				<div className="flex justify-center">
 					<HeroSection/>
 				</div>
 
