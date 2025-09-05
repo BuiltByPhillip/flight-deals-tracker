@@ -20,7 +20,7 @@ export function TripTypeSelector({ s }: Props) {
             <div className="grid grid-cols-2 mx-auto mt-10 bg-card rounded-full overflow-hidden w-fit sm:w-55 lg:w-70">
                 {/* One Way */}
                 <button
-                    className="relative px-4 py-2 text-center"
+                    className="relative px-4 py-2 text-center hover:cursor-pointer"
                     onClick={() => s.setTripType("one-way")}
                 >
                     {s.tripType === "one-way" && pill}
@@ -38,7 +38,7 @@ export function TripTypeSelector({ s }: Props) {
 
                 {/* Return */}
                 <button
-                    className="relative px-4 py-2 text-center"
+                    className="relative px-4 py-2 text-center hover:cursor-pointer"
                     onClick={() => s.setTripType("return")}
                 >
                     {s.tripType === "return" && pill}
