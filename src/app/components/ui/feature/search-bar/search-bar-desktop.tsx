@@ -13,8 +13,12 @@ import { useSearchBarState } from "./state";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
 
-export function SearchBarDesktop() {
-    const s = useSearchBarState();
+interface SearchBarDesktopProps {
+    s: ReturnType<typeof useSearchBarState>
+}
+
+
+export function SearchBarDesktop({s}: SearchBarDesktopProps) {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
 
@@ -59,7 +63,7 @@ export function SearchBarDesktop() {
         <div className="w-full flex flex-col items-center max-w-4xl">
             <div className="w-full">
                 <FlightOptions
-                    className="self-start pl-4"
+                    className="self-start pl-4 hidden"
                     tripType={s.tripType}
                     company={s.company}
                     onTripTypeChange={s.setTripType}
@@ -68,15 +72,14 @@ export function SearchBarDesktop() {
 
                 <div ref={s.searchBarRef}>
                     <div className={cn(
-                        "flex h-14 items-center rounded-full bg-primary border-input",
-                        s.activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-primary"
+                        "flex h-14 items-center rounded-full border-input",
+                        s.activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-card"
                     )}>
                         {/* Departure */}
                         <div className="flex h-full">
                             <Combobox
                                 searchInputText="Select Airport"
                                 heading="Departure"
-                                buttonWidth="165"
                                 isActive={s.activeSection === "departure"}
                                 onActivate={() => s.toggleSection("departure")}
                                 onSelect={() => advanceToSection("arrival")}
@@ -94,7 +97,6 @@ export function SearchBarDesktop() {
                             <Combobox
                                 searchInputText="Select Airport"
                                 heading="Arrival"
-                                buttonWidth="165"
                                 isActive={s.activeSection === "arrival"}
                                 onActivate={() => s.toggleSection("arrival")}
                                 onSelect={() => advanceToSection("startDate")}

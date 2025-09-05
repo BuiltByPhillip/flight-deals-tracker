@@ -2,15 +2,28 @@
 
 
 import {Button} from "~/app/components/ui/core/button";
+import {Combobox} from "~/app/components/ui/core/combobox";
+import {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
 
-export function SearchBarMobile() {
+interface SearchBarMobileProps {
+    s: ReturnType<typeof useSearchBarState>
+}
+
+export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     return (
         <div className="w-full px-4">
             <div className="flex flex-col justify-center items-center bg-card rounded-3xl h-[400px]">
                 {/* Top section*/}
                 <div className="w-full h-full pl-8">
-                    <div className="py-4">Departure</div>
+                    <div className="py-4">
+                        <Combobox
+                            searchInputText={"Select Airport"}
+                            heading={"Departure"}
+                            selectedValue={s.departureAirport}
+                            setSelectedValue={s.setDepartureAirport}
+                        />
+                    </div>
                     <div className="py-4">Arrival</div>
                     <div className="grid grid-cols-2 gap-4 py-4">
                         <div className="grid col-span-1">Start Date</div>

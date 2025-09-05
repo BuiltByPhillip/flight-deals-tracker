@@ -1,8 +1,13 @@
+"use client"
+
 import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
 import {TripTypeSelector} from "~/app/components/ui/feature/trip-type-selector";
+import {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
 
 
 export function HeroSection() {
+    const s = useSearchBarState();
+
     return (
     <section className="text-center">
         {/* Headline */}
@@ -19,11 +24,11 @@ export function HeroSection() {
             </p>
         </div>
         {/* Trip type (One Way/return) */}
-        <TripTypeSelector/>
+        <TripTypeSelector s={s}/>
 
         {/* Search bar */}
         <div className="mt-4">
-            <SearchBarWrapper/>
+            <SearchBarWrapper s={s}/>
         </div>
 
     </section>

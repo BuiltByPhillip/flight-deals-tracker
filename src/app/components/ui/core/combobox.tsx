@@ -24,20 +24,18 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 interface ComboboxProps {
     searchInputText: string;
     heading: string;
-    buttonWidth: string;
     isActive?: boolean;
     onActivate?: () => void;
     onSelect?: () => void;
     selectedValue: string | null;
     setSelectedValue: (val: string | null) => void;
-    onOpenChange: (open: boolean) => void;
-    isOpen: boolean;
+    onOpenChange?: (open: boolean) => void;
+    isOpen?: boolean;
 }
 
 export function Combobox({
                              searchInputText,
                              heading,
-                             buttonWidth,
                              isActive,
                              onActivate,
                              onSelect,
@@ -105,7 +103,9 @@ export function Combobox({
                 const current = filteredOptions[focusedIndex];
                 if (current) {
                     setSelectedValue(current.value);
-                    onOpenChange(false);
+                    if (onOpenChange) {
+                        onOpenChange(false);
+                    }
                     onSelect?.();
                 }
                 break;
@@ -118,7 +118,9 @@ export function Combobox({
             setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
             setFocusedIndex(0);
             requestAnimationFrame(() => virtualizer.measure());
-            onOpenChange(true); // 🔁 ensure parent stays synced
+            if (onOpenChange) {
+                onOpenChange(true);
+            } // 🔁 ensure parent stays synced
         }
     }, [isOpen, airports]);
 
@@ -134,9 +136,8 @@ export function Combobox({
                     variant="searchBar"
                     size="default"
                     aria-expanded={isOpen}
-                    style={{ width: `${buttonWidth}px` }}
                     className={cn(
-                        `flex flex-col items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6 justify-between`,
+                        `flex flex-col w-full items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6 justify-between`,
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
@@ -196,7 +197,9 @@ export function Combobox({
                                                 setSelectedValue(isDeselect ? null : val);
 
                                                 if (!isDeselect) {
-                                                    onOpenChange(false);
+                                                    if (onOpenChange) {
+                                                        onOpenChange(false);
+                                                    }
                                                     onSelect?.();
                                                 }
                                             }}
