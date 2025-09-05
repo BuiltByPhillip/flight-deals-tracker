@@ -9,7 +9,7 @@ export function HeroSection() {
     const s = useSearchBarState();
 
     return (
-    <section className="w-full text-center rounded-bl-2xl rounded-br-2xl bg-background pb-10">
+    <section className="w-full text-center rounded-bl-2xl rounded-br-2xl bg-background pb-10 lg:pb-20">
         {/* Headline */}
         <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl mt-12">
             Track Flight Prices
