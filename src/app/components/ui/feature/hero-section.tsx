@@ -1,4 +1,5 @@
 import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
+import {TripTypeSelector} from "~/app/components/ui/feature/trip-type-selector";
 
 
 export function HeroSection() {
@@ -17,9 +18,14 @@ export function HeroSection() {
                 Never overpay for flights again!
             </p>
         </div>
+        {/* Trip type (One Way/return) */}
+        <TripTypeSelector/>
 
         {/* Search bar */}
-        <SearchBarWrapper/>
+        <div className="mt-4">
+            <SearchBarWrapper/>
+        </div>
+
     </section>
     );
 
