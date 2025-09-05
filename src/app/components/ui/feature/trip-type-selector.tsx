@@ -1,42 +1,59 @@
-"use client"
+"use client";
 
-import type {TripTypeName} from "~/server/types/tripTypes";
-import {cn} from "~/lib/utils";
-import type {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
+import { LayoutGroup, motion } from "framer-motion";
+import { cn } from "~/lib/utils";
+import type { useSearchBarState } from "~/app/components/ui/feature/search-bar/state";
 
-type TripTypeSelectorProps = {
-    s: ReturnType<typeof useSearchBarState>
-};
+type Props = { s: ReturnType<typeof useSearchBarState> };
 
-
-export function TripTypeSelector({s}: TripTypeSelectorProps) {
+export function TripTypeSelector({ s }: Props) {
+    const pill = (
+        <motion.span
+            layoutId="triptype-pill"
+            className="absolute inset-0 rounded-full bg-primary"
+            transition={{ type: "spring", stiffness: 500, damping: 32 }}
+        />
+    );
 
     return (
-        <div className="grid grid-cols-2 bg-card rounded-full max-w-sm mx-33 mt-10 overflow-hidden">
-            <div
-                className={cn(
-                    "text-center cursor-pointer px-4 py-2 rounded-full",
-                    s.tripType === "one-way"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card")}
-                onClick={() => {
-                    s.setTripType("one-way")
-                }}
-            >
-                One Way
+        <LayoutGroup>
+            <div className="grid grid-cols-2 max-w-sm mx-auto mt-10 bg-card rounded-full overflow-hidden">
+                {/* One Way */}
+                <button
+                    className="relative px-4 py-2 text-center"
+                    onClick={() => s.setTripType("one-way")}
+                >
+                    {s.tripType === "one-way" && pill}
+                    <span
+                        className={cn(
+                            "relative z-10 transition-colors",
+                            s.tripType === "one-way"
+                                ? "text-primary-foreground"
+                                : "text-muted-foreground"
+                        )}
+                    >
+            One Way
+          </span>
+                </button>
+
+                {/* Return */}
+                <button
+                    className="relative px-4 py-2 text-center"
+                    onClick={() => s.setTripType("return")}
+                >
+                    {s.tripType === "return" && pill}
+                    <span
+                        className={cn(
+                            "relative z-10 transition-colors",
+                            s.tripType === "return"
+                                ? "text-primary-foreground"
+                                : "text-muted-foreground"
+                        )}
+                    >
+            Return
+          </span>
+                </button>
             </div>
-            <div
-                className={cn(
-                    "text-center cursor-pointer rounded-full px-4 py-2",
-                    s.tripType === "return"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card")}
-                onClick={() => {
-                    s.setTripType("return")
-                }}
-            >
-                Return
-            </div>
-        </div>
+        </LayoutGroup>
     );
 }
