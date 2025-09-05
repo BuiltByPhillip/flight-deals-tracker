@@ -17,7 +17,7 @@ import {
 	UserButton, useUser,
 } from '@clerk/nextjs'
 import {clerkAppearance} from "~/lib/clerkConfig";
-import {HeaderDesktop} from "~/app/components/ui/feature/header-desktop";
+import {HeaderDesktop} from "~/app/components/ui/feature/header/header-desktop";
 import {api} from "~/trpc/server";
 import {SessionProvider} from "~/app/components/SessionProvider";
 import {useIsMobile} from "~/app/hooks/useIsMobile";

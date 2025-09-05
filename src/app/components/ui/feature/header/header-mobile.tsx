@@ -45,8 +45,8 @@ export function HeaderMobile() {
                 <div>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="icon" className="bg-card">
-                                <Menu className="text-foreground"/>
+                            <Button variant="icon" className="bg-card [&>svg]:!w-6 [&>svg]:!h-6">
+                                <Menu className="text-foreground" size={50}/>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>

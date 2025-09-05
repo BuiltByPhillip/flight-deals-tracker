@@ -2,8 +2,8 @@
 "use client";
 
 import { useIsMobile } from "~/app/hooks/useIsMobile";
-import { HeaderDesktop } from "~/app/components/ui/feature/header-desktop";
-import { HeaderMobile } from "~/app/components/ui/feature/header-mobile"; // example
+import { HeaderDesktop } from "~/app/components/ui/feature/header/header-desktop";
+import { HeaderMobile } from "~/app/components/ui/feature/header/header-mobile"; // example
 
 export function RootClientLayout({ children }: { children: React.ReactNode }) {
     const isMobile = useIsMobile();
