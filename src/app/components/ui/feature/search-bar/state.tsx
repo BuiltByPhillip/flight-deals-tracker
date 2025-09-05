@@ -1,0 +1,115 @@
+"use client";
+
+import { useState, useRef, useCallback } from "react";
+import { z } from "zod";
+import { useUser } from "@clerk/nextjs";
+import { toast } from "sonner";
+import { api } from "~/trpc/react";
+import { tripTypeNameToId } from "~/server/mappers/tripTypes";
+import type { TripTypeName } from "~/server/types/tripTypes";
+import { useActiveSection } from "~/app/hooks/useActiveSection";
+
+export const flightTrackerSchema = z.object({
+    flyFrom: z.string().min(1),
+    flyTo: z.string().min(1),
+    startDate: z.string().datetime(),
+    endDate: z.string().datetime(),
+    price: z.number(),
+    adults: z.number().min(1),
+    children: z.number().min(0),
+    layover: z.number().min(0),
+    currency: z.string().min(3).max(3),
+    tripTypeId: z.number(),
+    ticketClassId: z.number(),
+});
+
+export function useSearchBarState() {
+    const { isSignedIn } = useUser();
+    const createFlightTracker = api.flightTrackers.create.useMutation();
+
+    const [departureAirport, setDepartureAirport] = useState<string | null>(null);
+    const [arrivalAirport, setArrivalAirport] = useState<string | null>(null);
+    const [tripType, setTripType] = useState<TripTypeName>("return");
+    const [company, setCompany] = useState("any");
+    const [startDate, setStartDate] = useState<Date | null>(null);
+    const [endDate, setEndDate] = useState<Date | null>(null);
+    const [numAdults, setNumAdults] = useState(1);
+    const [numChildren, setNumChildren] = useState(0);
+    const [numLayovers, setNumLayovers] = useState(0);
+    const [ticketClass, setTicketClass] = useState(1);
+
+    const searchBarRef = useRef<HTMLDivElement>(null);
+    const { activeSection, toggleSection, clearSection } = useActiveSection();
+
+    const resetSearchState = useCallback(() => {
+        setDepartureAirport(null);
+        setArrivalAirport(null);
+        setStartDate(null);
+        setEndDate(null);
+        setNumAdults(1);
+        setNumChildren(0);
+        setNumLayovers(0);
+        setTicketClass(1);
+        clearSection();
+    }, [clearSection]);
+
+    const handleFlightTrackerSubmit = (price: number, currency: string, onSuccess?: () => void) => {
+        if (!isSignedIn) {
+            toast.error("You have to be logged in to submit a flight tracker!");
+            return;
+        }
+
+        const payload = {
+            flyFrom: departureAirport,
+            flyTo: arrivalAirport,
+            startDate: startDate?.toISOString(),
+            endDate: endDate?.toISOString(),
+            price,
+            adults: numAdults,
+            children: numChildren,
+            layover: numLayovers,
+            currency,
+            tripTypeId: tripTypeNameToId[tripType],
+            ticketClassId: ticketClass,
+        };
+
+        const result = flightTrackerSchema.safeParse(payload);
+        if (!result.success) {
+            const errors = result.error.flatten().fieldErrors;
+            const firstKey = Object.keys(errors)[0] as keyof typeof errors | undefined;
+            const firstMessage = firstKey ? errors[firstKey]?.[0] : undefined;
+            toast.error(firstMessage ?? "Missing or invalid input. Please review your selections.");
+            return;
+        }
+
+        createFlightTracker.mutate(result.data, {
+            onSuccess: () => {
+                resetSearchState();
+                toast("Flight tracker was successfully saved!");
+                onSuccess?.();
+            },
+        });
+    };
+
+    return {
+        // state
+        departureAirport, setDepartureAirport,
+        arrivalAirport, setArrivalAirport,
+        tripType, setTripType,
+        company, setCompany,
+        startDate, setStartDate,
+        endDate, setEndDate,
+        numAdults, setNumAdults,
+        numChildren, setNumChildren,
+        numLayovers, setNumLayovers,
+        ticketClass, setTicketClass,
+
+        // refs & flow
+        searchBarRef,
+        activeSection, toggleSection, clearSection,
+
+        // actions
+        resetSearchState,
+        handleFlightTrackerSubmit,
+    };
+}

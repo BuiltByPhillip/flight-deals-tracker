@@ -1,7 +1,7 @@
 // app/page.tsx (server or client)
 import { HydrateClient } from "~/trpc/server";
-import { SearchBarDesktop } from "~/app/components/ui/feature/search-bar-desktop";
-import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar-wrapper";
+import { SearchBarDesktop } from "~/app/components/ui/feature/search-bar/search-bar-desktop";
+import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
 import {HeroSection} from "~/app/components/ui/feature/hero-section";
 
 export default async function Home() {

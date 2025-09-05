@@ -1,4 +1,4 @@
-import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar-wrapper";
+import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
 
 
 export function HeroSection() {
@@ -14,7 +14,7 @@ export function HeroSection() {
         <div className="mt-2 px-2 text-sm text-muted-foreground">
             <p>
                 Set your target price and we'll notify you when flights drop below your budget.
-                Never overpay for flights again.
+                Never overpay for flights again!
             </p>
         </div>
         {/* Search bar */}
