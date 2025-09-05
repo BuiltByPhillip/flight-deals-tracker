@@ -31,7 +31,7 @@ export function TripTypeSelector({s}: TripTypeSelectorProps) {
                     s.tripType === "return"
                     ? "bg-primary text-primary-foreground"
                     : "bg-card")}
-                onClick={(e) => {
+                onClick={() => {
                     s.setTripType("return")
                 }}
             >
