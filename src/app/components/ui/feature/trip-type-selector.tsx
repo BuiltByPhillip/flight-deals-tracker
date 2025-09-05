@@ -17,7 +17,7 @@ export function TripTypeSelector({ s }: Props) {
 
     return (
         <LayoutGroup>
-            <div className="grid grid-cols-2 max-w-xs mx-30 mt-10 bg-card rounded-full overflow-hidden">
+            <div className="grid grid-cols-2 mx-auto mt-10 bg-card rounded-full overflow-hidden w-fit sm:w-55 lg:w-70">
                 {/* One Way */}
                 <button
                     className="relative px-4 py-2 text-center"

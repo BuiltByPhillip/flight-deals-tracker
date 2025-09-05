@@ -23,6 +23,7 @@ export function HeroSection() {
                 Never overpay for flights again!
             </p>
         </div>
+
         {/* Trip type (One Way/return) */}
         <TripTypeSelector s={s}/>
 
