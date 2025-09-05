@@ -15,8 +15,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
         <div className="w-full px-4">
             <div className="flex flex-col justify-center items-center bg-card rounded-3xl h-[400px]">
                 {/* Top section*/}
-                <div className="w-full h-full pl-8">
-                    <div className="py-4">
+                <div className="w-full h-full">
+                    <div className="w-full">
                         <Combobox
                             searchInputText={"Select Airport"}
                             heading={"Departure"}
@@ -24,7 +24,14 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             setSelectedValue={s.setDepartureAirport}
                         />
                     </div>
-                    <div className="py-4">Arrival</div>
+                    <div className="w-full">
+                        <Combobox
+                            searchInputText={"Select Airport"}
+                            heading={"Arrival"}
+                            selectedValue={s.arrivalAirport}
+                            setSelectedValue={s.setArrivalAirport}
+                        />
+                    </div>
                     <div className="grid grid-cols-2 gap-4 py-4">
                         <div className="grid col-span-1">Start Date</div>
                         <div className="grid col-span-1">End Date</div>
