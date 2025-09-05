@@ -137,16 +137,22 @@ export function Combobox({
                     size="default"
                     aria-expanded={isOpen}
                     className={cn(
-                        `flex flex-col w-full items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6 justify-between`,
+                        `flex flex-col w-full items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6`,
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    <span className="text-sm text-primary-foreground">{heading}</span>
-                    {selectedValue
-                        ? airports?.find((a) => a.value === selectedValue)?.label
-                        : searchInputText}
+                    <span className="text-xs text-muted-foreground">{heading}</span>
+                    {selectedValue ? (
+                        <span className="text-foreground">
+                            {airports?.find((a) => a.value === selectedValue)?.label}
+                        </span>
+                        ) : (
+                        <span className="text-muted-foreground">
+                            {searchInputText}
+                        </span>
+                        )}
                 </Button>
             </PopoverTrigger>
             <PopoverContent forceMount className="w-[200px] p-0 !border-none">
