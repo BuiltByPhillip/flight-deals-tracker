@@ -28,7 +28,7 @@ export function HeroSection() {
         <TripTypeSelector s={s}/>
 
         {/* Search bar */}
-        <div className="flex mt-4 justify-center">
+        <div className="lg:flex mt-4 lg:justify-center">
             <SearchBarWrapper s={s}/>
         </div>
 
