@@ -20,6 +20,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
             <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px]">
                 {/* Top section*/}
                 <div className="w-full h-full mt-2">
+
+                    {/* Departure input */}
                     <div className="w-full">
                         <Combobox
                             searchInputText={"Select Airport"}
@@ -31,6 +33,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     <HorizontalSeparator/>
 
+                    {/* Arrival input */}
                     <div className="w-full">
                         <Combobox
                             searchInputText={"Select Airport"}
@@ -42,7 +45,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     <HorizontalSeparator/>
 
+                    {/* Travel dates row */}
                     <div className="grid grid-cols-[1fr_auto_1fr]">
+                        {/* Start Date input */}
                         <div className="grid col-span-1">
                             <DatePicker
                                 heading={"Start"}
@@ -54,9 +59,10 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                         <VerticalSeparator className="my-2"/>
 
+                        {/* Return Date input */}
                         <div className="grid col-span-1">
                             <DatePicker
-                                heading={"End"}
+                                heading={"Return"}
                                 selectedDate={s.endDate}
                                 onDateChange={s.handleEndDateChange}
                                 monthRender={s.endDate}

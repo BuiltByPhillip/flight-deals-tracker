@@ -111,10 +111,10 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
 
                         <VerticalSeparator />
 
-                        {/* End date */}
+                        {/* Return date */}
                         <div className="flex h-full">
                             <DatePicker
-                                heading="End"
+                                heading="Return"
                                 isActive={s.activeSection === "endDate"}
                                 onActivate={() => s.toggleSection("endDate")}
                                 selectedDate={s.endDate}
