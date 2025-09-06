@@ -19,6 +19,7 @@ import {
     SheetTitle,
     SheetTrigger
 } from "~/app/components/ui/core/sheet";
+import { DialogTitle } from "../../core/dialog";
 
 
 export function HeaderMobile() {
@@ -58,34 +59,34 @@ export function HeaderMobile() {
                             </Button>
                         </SheetTrigger>
                         <SheetContent className="w-[400px] sm:w-[540px]">
+                            <DialogTitle title={WEBSITE_NAME}></DialogTitle>
                             <SheetHeader>
-                                <SheetTitle>Are you absolutely sure?</SheetTitle>
-                                <SheetDescription>
-                                    This action cannot be undone. This will permanently delete your account
-                                    and remove your data from our servers.
-                                </SheetDescription>
+                                <div className="grid grid-cols-1 gap-4 px-7">
+                                    <SignedOut>
+                                        <SignInButton mode="modal">
+                                            <Button
+                                                variant="outline"
+                                                className="col-span-1 rounded-full py-5"
+                                            >
+                                                Login
+                                            </Button>
+                                        </SignInButton>
+                                        <SignUpButton mode="modal">
+                                            <Button
+                                                variant="default"
+                                                className="col-span-1 rounded-full py-5"
+                                            >
+                                                Create login
+                                            </Button>
+                                        </SignUpButton>
+                                    </SignedOut>
+                                    <SignedIn>
+                                        <UserButton/>
+                                    </SignedIn>
+                                </div>
                             </SheetHeader>
                         </SheetContent>
                     </Sheet>
-                </div>
-
-
-                <div className="absolute left-1/2 transform -translate-x-1/2 hidden">
-                    <NavigationMenu items={navItems} isLoggedIn={isSignedIn || false}/>
-                </div>
-
-                <div className="flex space-x-4 hidden">
-                    <SignedOut>
-                        <SignInButton mode="modal">
-                            <Button variant="default">Login</Button>
-                        </SignInButton>
-                        <SignUpButton mode="modal">
-                            <Button variant="outline">Create login</Button>
-                        </SignUpButton>
-                    </SignedOut>
-                    <SignedIn>
-                        <UserButton/>
-                    </SignedIn>
                 </div>
 
             </div>
