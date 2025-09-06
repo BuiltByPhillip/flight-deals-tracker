@@ -25,7 +25,16 @@ interface DatePickerProps {
     monthRender?: Date | null;
 }
 
-export function DatePicker({heading, selectedDate, onDateChange, onOpenChange, isOpen, minDate, isActive, onActivate, monthRender}: DatePickerProps) {
+export function DatePicker({
+                               heading,
+                               selectedDate,
+                               onDateChange,
+                               onOpenChange,
+                               isOpen,
+                               minDate,
+                               isActive,
+                               onActivate,
+                               monthRender}: DatePickerProps) {
 
 
     if (!minDate) {
@@ -46,7 +55,7 @@ export function DatePicker({heading, selectedDate, onDateChange, onOpenChange, i
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    <span className="text-sm text-primary-foreground">{heading}</span>
+                    <span className="text-sm text-muted-foreground">{heading}</span>
                     {selectedDate ? format(selectedDate, "dd MMMM") : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>

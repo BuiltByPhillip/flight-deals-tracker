@@ -7,8 +7,8 @@ import React, {useState} from "react";
 import {useCounter} from "~/app/hooks/useCounter";
 
 interface passengerSelectionPopoverProps {
-    isActive: boolean;
-    onActivate: () => void;
+    isActive?: boolean;
+    onActivate?: () => void;
     selectedAdults: number;
     setSelectedAdults: (num: number) => void;
     selectedChildren: number;
@@ -17,9 +17,9 @@ interface passengerSelectionPopoverProps {
     setSelectedLayovers: (num: number) => void;
     selectedTicketClass: number;
     setSelectedTicketClass: (ticketClassID: number) => void;
-    onOpenChange: (open: boolean) => void;
-    isOpen: boolean;
-    onSearchClick: () => void;
+    onOpenChange?: (open: boolean) => void;
+    isOpen?: boolean;
+    onSearchClick?: () => void;
 }
 
 export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults, setSelectedAdults, selectedChildren, setSelectedChildren, selectedLayovers, setSelectedLayovers, selectedTicketClass, setSelectedTicketClass, isOpen, onOpenChange, onSearchClick}: passengerSelectionPopoverProps) {
@@ -162,7 +162,7 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                     </div>
                 </PopoverContent>
             </Popover>
-            <div className="absolute right-1 top-1/2 -translate-y-1/2 z-10">
+            <div className="absolute right-1 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
                 <SearchButton
                     className={cn(
                         "group h-12",
