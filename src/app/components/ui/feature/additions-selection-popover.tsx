@@ -84,13 +84,13 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                         className={cn(
                             buttonVariants({ variant: "searchBar"}),
                             "cursor-pointer flex flex-col pl-6 h-full w-full bg-transparent items-start justify-start justify-center",
-                            "rounded-full transition-colors",
+                            "transition-colors",
                             isActive
                                 ? "bg-primary shadow-md"
                                 : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                         )}
                     >
-                        <span className="text-left">{(adultCount + childrenCount) + " travelers, " + ticketClassOptions.find(t => t.id === flightClassID)?.name}</span>
+                        <span className="text-left text-primary">{(adultCount + childrenCount) + " travelers, " + ticketClassOptions.find(t => t.id === flightClassID)?.name}</span>
                     </div>
                 </PopoverTrigger>
                 <PopoverContent className="w-80">

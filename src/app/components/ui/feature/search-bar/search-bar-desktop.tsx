@@ -57,7 +57,7 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
                         s.activeSection ? "duration-300 ease-in-out bg-[var(--muted-searchbar)]" : "bg-card"
                     )}>
                         {/* Departure */}
-                        <div className="flex h-full">
+                        <div className="flex h-full pl-6">
                             <Combobox
                                 searchInputText="Select Airport"
                                 heading="Departure"

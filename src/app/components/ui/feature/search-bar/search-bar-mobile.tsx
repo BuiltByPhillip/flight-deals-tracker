@@ -22,7 +22,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                 <div className="w-full h-full mt-2">
 
                     {/* Departure input */}
-                    <div className="w-full">
+                    <div className="mx-3">
                         <Combobox
                             searchInputText={"Select Airport"}
                             heading={"Departure"}
@@ -34,7 +34,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <HorizontalSeparator/>
 
                     {/* Arrival input */}
-                    <div className="w-full">
+                    <div className="mx-3">
                         <Combobox
                             searchInputText={"Select Airport"}
                             heading={"Arrival"}
@@ -46,7 +46,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <HorizontalSeparator/>
 
                     {/* Travel dates row */}
-                    <div className="grid grid-cols-[1fr_auto_1fr]">
+                    <div className="grid grid-cols-[1fr_auto_1fr] mx-3">
                         {/* Start Date input */}
                         <div className="grid col-span-1">
                             <DatePicker
@@ -72,7 +72,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     <HorizontalSeparator/>
 
-                    <div className="grid grid-cols-[1fr_auto_1fr]">
+                    {/* Additions and price row */}
+                    <div className="grid grid-cols-[1fr_auto_1fr] mx-2">
                         <div className="grid col-span-1">
                             <AdditionsSelectionPopover
                                 selectedAdults={s.numAdults}

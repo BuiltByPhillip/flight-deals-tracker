@@ -137,7 +137,7 @@ export function Combobox({
                     size="default"
                     aria-expanded={isOpen}
                     className={cn(
-                        `flex flex-col w-full items-start gap-0.3 h-full ${SEARCH_BAR_START_LEFT_PADDING} pr-6`,
+                        `flex flex-col w-full items-start gap-0.3 h-full pr-6`,
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
