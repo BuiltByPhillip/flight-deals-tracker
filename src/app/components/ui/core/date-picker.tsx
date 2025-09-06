@@ -17,8 +17,8 @@ interface DatePickerProps {
     heading: string;
     selectedDate: Date | null;
     onDateChange: (date: Date | null) => void;
-    onOpenChange: (open: boolean) => void;
-    isOpen: boolean;
+    onOpenChange?: (open: boolean) => void;
+    isOpen?: boolean;
     minDate?: Date | null;
     isActive?: boolean;
     onActivate?: () => void;

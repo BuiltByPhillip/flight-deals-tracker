@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { cn } from "~/lib/utils";
 import { Combobox } from "~/app/components/ui/core/combobox";
 import { DatePicker } from "~/app/components/ui/core/date-picker";
-import { VerticalSeparator } from "~/app/components/ui/feature/vertical-separator";
+import { VerticalSeparator } from "~/app/components/ui/feature/seperator/vertical-separator";
 import { FlightOptions } from "~/app/components/ui/feature/flight-search/flight-options";
 import { AdditionsSelectionPopover } from "~/app/components/ui/feature/additions-selection-popover";
 import { MaxPriceDialog } from "~/app/components/ui/feature/max-price-dialog";
@@ -23,7 +23,7 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
     const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
 
     const advanceToSection = (section: SectionName) => {
-        s.toggleSection(section);
+        if (s.activeSection !== section) s.toggleSection(section);
         setOpenDropdown(section);
     };
 
@@ -39,25 +39,6 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
             setOpenDropdown(null);
         },
     });
-
-    const handleStartDateChange = (date: Date | null) => {
-        const changedDate = s.startDate !== date;
-        if (s.endDate && date && s.endDate < date) s.setEndDate(null);
-        s.setStartDate(date);
-        if (changedDate && date) advanceToSection("endDate");
-    };
-
-    const handleEndDateChange = (date: Date | null) => {
-        if (date && s.startDate && date < s.startDate) {
-            s.setStartDate(null);
-            advanceToSection("startDate");
-            s.setEndDate(date);
-            return;
-        }
-        if (!date) return s.setEndDate(null);
-        s.setEndDate(date);
-        advanceToSection("additions");
-    };
 
     return (
         <div className="w-full flex flex-col items-center max-w-4xl">
@@ -116,7 +97,12 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
                                 isActive={s.activeSection === "startDate"}
                                 onActivate={() => s.toggleSection("startDate")}
                                 selectedDate={s.startDate}
-                                onDateChange={handleStartDateChange}
+                                onDateChange={(date) => {
+                                    const changedDate = s.startDate !== date;
+                                    if (s.endDate && date && s.endDate < date) s.setEndDate(null);
+                                    s.setStartDate(date);
+                                    if (changedDate && date) advanceToSection("endDate");
+                                }}
                                 onOpenChange={(open) => setOpenDropdown(open ? "startDate" : null)}
                                 isOpen={openDropdown === "startDate"}
                                 monthRender={s.startDate}
@@ -132,7 +118,18 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
                                 isActive={s.activeSection === "endDate"}
                                 onActivate={() => s.toggleSection("endDate")}
                                 selectedDate={s.endDate}
-                                onDateChange={handleEndDateChange}
+                                onDateChange={(date) => {
+                                    if (date && s.startDate && date < s.startDate) {
+                                        s.setStartDate(null);
+                                        s.toggleSection("startDate");
+                                        advanceToSection("startDate");
+                                        s.setEndDate(date);
+                                        return;
+                                    }
+                                    if (!date) return s.setEndDate(null);
+                                    s.setEndDate(date);
+                                    advanceToSection("additions");
+                                }}
                                 onOpenChange={(open) => setOpenDropdown(open ? "endDate" : null)}
                                 isOpen={openDropdown === "endDate"}
                                 monthRender={s.endDate ?? s.startDate}

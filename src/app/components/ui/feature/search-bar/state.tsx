@@ -41,6 +41,21 @@ export function useSearchBarState() {
     const searchBarRef = useRef<HTMLDivElement>(null);
     const { activeSection, toggleSection, clearSection } = useActiveSection();
 
+    function handleStartDateChange (date: Date | null) {
+        if (endDate && date && endDate < date) setEndDate(null);
+        setStartDate(date);
+    };
+
+    function handleEndDateChange(date: Date | null) {
+        if (date && startDate && date < startDate) {
+            setStartDate(null);
+            setEndDate(date);
+            return;
+        }
+        if (!date) return setEndDate(null);
+        setEndDate(date);
+    };
+
     const resetSearchState = useCallback(() => {
         setDepartureAirport(null);
         setArrivalAirport(null);
@@ -109,6 +124,8 @@ export function useSearchBarState() {
         activeSection, toggleSection, clearSection,
 
         // actions
+        handleStartDateChange,
+        handleEndDateChange,
         resetSearchState,
         handleFlightTrackerSubmit,
     };

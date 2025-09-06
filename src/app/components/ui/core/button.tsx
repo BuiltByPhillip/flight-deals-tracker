@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow-xs hover:bg-primary/70",
         searchBar:
-          "bg-primary text-primary-foreground shadow-none rounded-full data-[empty=true]:text-muted-foreground",
+          "bg-primary text-primary-foreground shadow-none data-[empty=true]:text-muted-foreground",
         icon:
           "bg-primary text-primary-foreground shadow-none rounded-full",
         searchIcon:

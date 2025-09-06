@@ -4,6 +4,8 @@
 import {Button} from "~/app/components/ui/core/button";
 import {Combobox} from "~/app/components/ui/core/combobox";
 import {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
+import {HorizontalSeparator} from "~/app/components/ui/feature/seperator/horizontal-separator";
+import {DatePicker} from "~/app/components/ui/core/date-picker";
 
 interface SearchBarMobileProps {
     s: ReturnType<typeof useSearchBarState>
@@ -12,10 +14,10 @@ interface SearchBarMobileProps {
 export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     return (
-        <div className="w-full px-4">
-            <div className="flex flex-col justify-center items-center bg-card rounded-3xl h-[400px]">
+        <div className="w-full mx-auto px-4 max-w-md">
+            <div className="flex flex-col bg-card rounded-3xl min-h-[400px]">
                 {/* Top section*/}
-                <div className="w-full h-full">
+                <div className="w-full h-full py-1 mt-2">
                     <div className="w-full">
                         <Combobox
                             searchInputText={"Select Airport"}
@@ -24,6 +26,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             setSelectedValue={s.setDepartureAirport}
                         />
                     </div>
+
+                    <HorizontalSeparator/>
+
                     <div className="w-full">
                         <Combobox
                             searchInputText={"Select Airport"}
@@ -32,9 +37,24 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             setSelectedValue={s.setArrivalAirport}
                         />
                     </div>
+
+                    <HorizontalSeparator/>
+
                     <div className="grid grid-cols-2 gap-4 py-4">
-                        <div className="grid col-span-1">Start Date</div>
-                        <div className="grid col-span-1">End Date</div>
+                        <div className="grid col-span-1">
+                            <DatePicker
+                                heading={"Start"}
+                                selectedDate={s.startDate}
+                                onDateChange={s.handleStartDateChange}
+                                monthRender={s.startDate}/>
+                        </div>
+                        <div className="grid col-span-1">
+                            <DatePicker
+                                heading={"End"}
+                                selectedDate={s.endDate}
+                                onDateChange={s.handleEndDateChange}
+                                monthRender={s.endDate}/>
+                        </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4 py-4">
                         <div className="grid col-span-1">Target Price</div>
@@ -43,7 +63,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                 </div>
 
                 {/* Bottom Section */}
-                <div className="flex justify-center w-full pb-4">
+                <div className="flex justify-center w-full pb-4 px-4">
                     <Button variant="searchIcon" className="w-full mx-10 bg-brand">Search</Button>
                 </div>
             </div>
