@@ -11,6 +11,14 @@ import {
     DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
     DropdownMenuTrigger
 } from "~/app/components/ui/core/dropdown-menu";
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger
+} from "~/app/components/ui/core/sheet";
 
 
 export function HeaderMobile() {
@@ -43,20 +51,22 @@ export function HeaderMobile() {
                     <TextScramble className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</TextScramble>
                 </a>
                 <div>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
+                    <Sheet>
+                        <SheetTrigger asChild>
                             <Button variant="icon" className="bg-card [&>svg]:!w-6 [&>svg]:!h-6">
                                 <Menu className="text-foreground" size={50}/>
                             </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem>Home</DropdownMenuItem>
-                            <DropdownMenuItem>Flight Alerts</DropdownMenuItem>
-                            <DropdownMenuItem>About</DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                        </SheetTrigger>
+                        <SheetContent className="w-[400px] sm:w-[540px]">
+                            <SheetHeader>
+                                <SheetTitle>Are you absolutely sure?</SheetTitle>
+                                <SheetDescription>
+                                    This action cannot be undone. This will permanently delete your account
+                                    and remove your data from our servers.
+                                </SheetDescription>
+                            </SheetHeader>
+                        </SheetContent>
+                    </Sheet>
                 </div>
 
 

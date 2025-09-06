@@ -73,7 +73,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <HorizontalSeparator/>
 
                     {/* Additions and price row */}
-                    <div className="grid grid-cols-[1fr_auto_1fr] mx-2">
+                    <div className="grid grid-cols-[1fr_auto_1fr] mx-3">
                         <div className="grid col-span-1">
                             <AdditionsSelectionPopover
                                 selectedAdults={s.numAdults}
@@ -98,7 +98,12 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                 {/* Bottom Section */}
                 <div className="flex justify-center w-full pb-4 px-4">
-                    <Button variant="searchIcon" className="w-full mx-10 bg-brand">Search</Button>
+                    <Button
+                        variant="searchIcon"
+                        className="w-full bg-brand py-5"
+                    >
+                        Search
+                    </Button>
                 </div>
             </div>
         </div>

@@ -49,7 +49,7 @@ export function DatePicker({
                     variant="searchBar"
                     data-empty={!selectedDate}
                     className={cn(
-                        "flex flex-col gap-0.3 pl-6 pr-6 h-full items-start justify-start justify-center min-w-[121px]",
+                        "flex flex-col gap-0.3 pr-6 h-full items-start justify-start justify-center min-w-[121px]",
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
