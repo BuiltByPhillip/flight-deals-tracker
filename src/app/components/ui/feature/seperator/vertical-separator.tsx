@@ -6,6 +6,6 @@ type VerticalSeparatorProps = {
 
 export function VerticalSeparator ({ className = "" }: VerticalSeparatorProps) {
     return (
-        <div className={`h-7 border-l border-gray-200 mx-1 transition-opacity duration-200 ${className}`} />
+        <div className={`border-l border-muted mx-1 transition-opacity duration-200 ${className}`} />
     )
 }

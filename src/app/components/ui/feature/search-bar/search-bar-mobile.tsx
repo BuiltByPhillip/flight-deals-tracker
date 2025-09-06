@@ -7,6 +7,7 @@ import {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
 import {HorizontalSeparator} from "~/app/components/ui/feature/seperator/horizontal-separator";
 import {DatePicker} from "~/app/components/ui/core/date-picker";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
+import {VerticalSeparator} from "~/app/components/ui/feature/seperator/vertical-separator";
 
 interface SearchBarMobileProps {
     s: ReturnType<typeof useSearchBarState>
@@ -41,7 +42,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     <HorizontalSeparator/>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-[1fr_auto_1fr]">
                         <div className="grid col-span-1">
                             <DatePicker
                                 heading={"Start"}
@@ -50,6 +51,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 monthRender={s.startDate}
                             />
                         </div>
+
+                        <VerticalSeparator className="my-2"/>
+
                         <div className="grid col-span-1">
                             <DatePicker
                                 heading={"End"}
@@ -59,7 +63,10 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             />
                         </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 py-4">
+
+                    <HorizontalSeparator/>
+
+                    <div className="grid grid-cols-[1fr_auto_1fr]">
                         <div className="grid col-span-1">
                             <AdditionsSelectionPopover
                                 selectedAdults={s.numAdults}
@@ -72,8 +79,14 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 setSelectedTicketClass={s.setTicketClass}
                             />
                         </div>
+
+                        <VerticalSeparator className="my-2"/>
+
                         <div className="grid col-span-1">Target Price</div>
                     </div>
+
+                    <HorizontalSeparator/>
+
                 </div>
 
                 {/* Bottom Section */}
