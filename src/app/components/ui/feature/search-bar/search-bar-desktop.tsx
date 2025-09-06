@@ -159,6 +159,7 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
 
                         <MaxPriceDialog
                             open={isDialogOpen}
+                            s={s}
                             onOpenChange={setIsDialogOpen}
                             onSubmit={(price, currency) => {
                                 setIsDialogOpen(false);

@@ -37,6 +37,8 @@ export function useSearchBarState() {
     const [numChildren, setNumChildren] = useState(0);
     const [numLayovers, setNumLayovers] = useState(0);
     const [ticketClass, setTicketClass] = useState(1);
+    const [price, setPrice] = useState("");
+    const [currency, setCurrency] = useState("DKK")
 
     const searchBarRef = useRef<HTMLDivElement>(null);
     const { activeSection, toggleSection, clearSection } = useActiveSection();
@@ -118,6 +120,8 @@ export function useSearchBarState() {
         numChildren, setNumChildren,
         numLayovers, setNumLayovers,
         ticketClass, setTicketClass,
+        price, setPrice,
+        currency, setCurrency,
 
         // refs & flow
         searchBarRef,

@@ -13,18 +13,19 @@ import { Input } from "~/app/components/ui/core/input";
 import { useState } from "react";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuTrigger} from "~/app/components/ui/core/dropdown-menu";
 import {CurrencyDropdown} from "~/app/components/ui/feature/currency-dropdown";
+import {useSearchBarState} from "~/app/components/ui/feature/search-bar/state";
 
 export function MaxPriceDialog({
                                    open,
                                    onOpenChange,
                                    onSubmit,
+                                    s,
                                }: {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onSubmit: (price: number, currency: string) => void;
+    s: ReturnType<typeof useSearchBarState>
 }) {
-    const [price, setPrice] = useState("");
-    const [currency, setCurrency] = useState("DKK")
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -41,14 +42,14 @@ export function MaxPriceDialog({
                         <Input
                             type="number"
                             min={0}
-                            value={price}
-                            onChange={(e) => setPrice(e.target.value)}
+                            value={s.price}
+                            onChange={(e) => s.setPrice(e.target.value)}
                             placeholder="E.g. 1200"
                             className="col-span-3"
                         />
                         <CurrencyDropdown
-                            value={currency}
-                            onChange={setCurrency}
+                            value={s.currency}
+                            onChange={s.setCurrency}
                         />
                     </div>
                 </div>
@@ -57,8 +58,8 @@ export function MaxPriceDialog({
                     <DialogFooter>
                         <DialogClose asChild>
                             <Button
-                                onClick={() => onSubmit(Number(price), currency)}
-                                disabled={!price}
+                                onClick={() => onSubmit(Number(s.price), s.currency)}
+                                disabled={!s.price}
                                 type="button"
                             >
                                 Confirm

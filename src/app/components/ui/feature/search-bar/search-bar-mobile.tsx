@@ -8,6 +8,7 @@ import {HorizontalSeparator} from "~/app/components/ui/feature/seperator/horizon
 import {DatePicker} from "~/app/components/ui/core/date-picker";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
 import {VerticalSeparator} from "~/app/components/ui/feature/seperator/vertical-separator";
+import {Input} from "~/app/components/ui/feature/input";
 
 interface SearchBarMobileProps {
     s: ReturnType<typeof useSearchBarState>
@@ -89,7 +90,16 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                         <VerticalSeparator className="my-2"/>
 
-                        <div className="grid col-span-1">Target Price</div>
+                        <div className="grid col-span-1">
+                            <Input
+                                type="number"
+                                min={0}
+                                value={s.price}
+                                onChange={(e) => s.setPrice(e.target.value)}
+                                placeholder="Max price per person"
+                                className="col-span-3"
+                            />
+                        </div>
                     </div>
 
                     <HorizontalSeparator/>

@@ -49,13 +49,13 @@ export function DatePicker({
                     variant="searchBar"
                     data-empty={!selectedDate}
                     className={cn(
-                        "flex flex-col gap-0.3 pr-6 h-full items-start justify-start justify-center min-w-[121px]",
+                        "flex flex-col gap-0.3 pr-6 h-full items-start rounded-2xl justify-start justify-center min-w-[121px]",
                         isActive
                             ? "bg-primary shadow-md rounded-full"
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    <span className="text-sm text-muted-foreground">{heading}</span>
+                    <span className="text-xs text-muted-foreground">{heading}</span>
                     {selectedDate ? format(selectedDate, "dd MMMM") : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>
