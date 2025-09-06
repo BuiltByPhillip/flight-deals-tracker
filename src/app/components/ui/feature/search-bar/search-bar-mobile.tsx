@@ -15,8 +15,8 @@ interface SearchBarMobileProps {
 export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     return (
-        <div className="w-full mx-auto px-4 max-w-md">
-            <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px]">
+        <div className="w-full mx-auto px-4 min-w-sm max-w-md md:min-w-md md:max-w-lg lg:min-w-lg lg:max-w-xl">
+            <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px]">
                 {/* Top section*/}
                 <div className="w-full h-full mt-2">
                     <div className="w-full">
