@@ -9,6 +9,7 @@ import {DatePicker} from "~/app/components/ui/core/date-picker";
 import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-selection-popover";
 import {VerticalSeparator} from "~/app/components/ui/feature/seperator/vertical-separator";
 import {Input} from "~/app/components/ui/feature/input";
+import {CurrencyDropdown} from "~/app/components/ui/feature/currency-dropdown";
 
 interface SearchBarMobileProps {
     s: ReturnType<typeof useSearchBarState>
@@ -75,7 +76,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     {/* Additions and price row */}
                     <div className="grid grid-cols-[1fr_auto_1fr] mx-3">
-                        <div className="grid col-span-1">
+                        <div className="col-span-1">
                             <AdditionsSelectionPopover
                                 selectedAdults={s.numAdults}
                                 setSelectedAdults={s.setNumAdults}
@@ -90,15 +91,23 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                         <VerticalSeparator className="my-2"/>
 
-                        <div className="grid col-span-1">
-                            <Input
-                                type="number"
-                                min={0}
-                                value={s.price}
-                                onChange={(e) => s.setPrice(e.target.value)}
-                                placeholder="Max price per person"
-                                className="col-span-3"
-                            />
+                        <div className="flex items-center col-span-1">
+                            <div className="relative w-full">
+                                <Input
+                                    type="number"
+                                    min={0}
+                                    value={s.price}
+                                    onChange={(e) => s.setPrice(e.target.value)}
+                                    placeholder="Max price per person"
+                                    className="w-full py-4" // give padding on the right so text doesn't overlap dropdown
+                                />
+                                <div className="absolute inset-y-0 right-2 flex items-center">
+                                    <CurrencyDropdown
+                                        value={s.currency}
+                                        onChange={s.setCurrency}
+                                    />
+                                </div>
+                            </div>
                         </div>
                     </div>
 

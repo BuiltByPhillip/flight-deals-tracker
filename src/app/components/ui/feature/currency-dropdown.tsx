@@ -16,7 +16,7 @@ export function CurrencyDropdown({value, onChange,}: CurrencyDropdownProps) {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="border rounded-md dark:bg-input/30 cursor-pointer hover:bg-background w-full">{value}</DropdownMenuTrigger>
+            <DropdownMenuTrigger className="border-none rounded-md bg-card cursor-pointer w-full">{value}</DropdownMenuTrigger>
             <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)]">
                 {currencies.map(currency => (
                     <DropdownMenuItem key={currency} className="justify-center" onSelect={() => (onChange(currency))}>{currency}</DropdownMenuItem>
