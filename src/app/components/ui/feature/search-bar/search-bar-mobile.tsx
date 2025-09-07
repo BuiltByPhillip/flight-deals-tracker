@@ -10,12 +10,16 @@ import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-s
 import {VerticalSeparator} from "~/app/components/ui/feature/seperator/vertical-separator";
 import {Input} from "~/app/components/ui/feature/input";
 import {CurrencyDropdown} from "~/app/components/ui/feature/currency-dropdown";
+import {useState} from "react";
+
+type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
 
 interface SearchBarMobileProps {
     s: ReturnType<typeof useSearchBarState>
 }
 
 export function SearchBarMobile({s}: SearchBarMobileProps) {
+    const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
 
     return (
         <div className="w-full mx-auto px-4 min-w-sm max-w-md md:min-w-md md:max-w-lg lg:min-w-lg lg:max-w-xl">
@@ -30,6 +34,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             heading={"Departure"}
                             selectedValue={s.departureAirport}
                             setSelectedValue={s.setDepartureAirport}
+                            onOpenChange={(open) => setOpenDropdown(open ? "departure" : null)}
+                            isOpen={openDropdown === "departure"}
                         />
                     </div>
 
@@ -42,6 +48,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             heading={"Arrival"}
                             selectedValue={s.arrivalAirport}
                             setSelectedValue={s.setArrivalAirport}
+                            onOpenChange={(open) => setOpenDropdown(open ? "arrival" : null)}
+                            isOpen={openDropdown === "arrival"}
                         />
                     </div>
 

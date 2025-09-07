@@ -29,8 +29,8 @@ interface ComboboxProps {
     onSelect?: () => void;
     selectedValue: string | null;
     setSelectedValue: (val: string | null) => void;
-    onOpenChange?: (open: boolean) => void;
-    isOpen?: boolean;
+    onOpenChange: (open: boolean) => void;
+    isOpen: boolean;
 }
 
 export function Combobox({

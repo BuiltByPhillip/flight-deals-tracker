@@ -56,7 +56,7 @@ export function DatePicker({
                     )}
                 >
                     <span className="text-xs text-muted-foreground">{heading}</span>
-                    {selectedDate ? format(selectedDate, "dd MMMM") : <span>Pick a date</span>}
+                    {selectedDate ? <span className="text-secondary-foreground">{format(selectedDate, "dd MMMM yyyy")}</span> : <span>Pick a date</span>}
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
