@@ -55,8 +55,15 @@ export function DatePicker({
                             : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                     )}
                 >
-                    <span className="text-xs text-muted-foreground">{heading}</span>
-                    {selectedDate ? <span className="text-secondary-foreground">{format(selectedDate, "dd MMMM yyyy")}</span> : <span>Pick a date</span>}
+                    <div className="flex justify-between w-full items-center">
+                        <div className="flex flex-col text-left">
+                            <span className="text-xs text-muted-foreground">{heading}</span>
+                            {selectedDate ? <span className="text-secondary-foreground">{format(selectedDate, "dd MMMM yyyy")}</span> : <span>Pick a date</span>}
+                        </div>
+                        <div>
+                            {selectedDate ? null : <div><CalendarIcon/></div>}
+                        </div>
+                    </div>
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
