@@ -23,12 +23,12 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     return (
         <div className="w-full mx-auto px-4 min-w-sm max-w-md md:min-w-md md:max-w-lg lg:min-w-lg lg:max-w-xl xl:min-w-xl xl:max-w-2xl">
-            <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px]">
+            <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px] [--sb-field-h:52px] sm:[--sb-field-h:56px] md:[--sb-field-h:60px] lg:[--sb-field-h:64px] xl:[--sb-field-h:68px]">
                 {/* Top section*/}
                 <div className="w-full h-full mt-2">
 
                     {/* Departure input */}
-                    <div className="mx-3">
+                    <div className="mx-3 h-[var(--sb-field-h)]">
                         <Combobox
                             searchInputText={"Select Airport"}
                             heading={"Departure"}
@@ -43,7 +43,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <HorizontalSeparator/>
 
                     {/* Arrival input */}
-                    <div className="mx-3">
+                    <div className="mx-3 h-[var(--sb-field-h)]">
                         <Combobox
                             searchInputText={"Select Airport"}
                             heading={"Arrival"}
@@ -60,7 +60,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     {/* Travel dates row */}
                     <div className="grid grid-cols-[1fr_auto_1fr] mx-3">
                         {/* Start Date input */}
-                        <div className="grid col-span-1">
+                        <div className="grid col-span-1 h-[var(--sb-field-h)]">
                             <DatePicker
                                 heading={"Start"}
                                 selectedDate={s.startDate}
@@ -72,7 +72,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                         <VerticalSeparator className="my-2"/>
 
                         {/* Return Date input */}
-                        <div className="grid col-span-1">
+                        <div className="grid col-span-1 h-[var(--sb-field-h)]">
                             <DatePicker
                                 heading={"Return"}
                                 selectedDate={s.endDate}
@@ -86,7 +86,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                     {/* Additions and price row */}
                     <div className="grid grid-cols-[1fr_auto_1fr] mx-3">
-                        <div className="col-span-1">
+                        <div className="col-span-1 h-[var(--sb-field-h)]">
                             <AdditionsSelectionPopover
                                 selectedAdults={s.numAdults}
                                 setSelectedAdults={s.setNumAdults}
@@ -102,7 +102,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                         <VerticalSeparator className="my-2"/>
 
                         <div className="flex items-center col-span-1">
-                            <div className="relative w-full">
+                            <div className="relative w-full h-[var(--sb-field-h)]">
                                 <Input
                                     type="number"
                                     min={0}
@@ -120,8 +120,6 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             </div>
                         </div>
                     </div>
-
-                    <HorizontalSeparator/>
 
                 </div>
 
