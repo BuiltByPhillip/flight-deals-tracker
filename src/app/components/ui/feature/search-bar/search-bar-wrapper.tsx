@@ -12,8 +12,8 @@ export function SearchBarWrapper({s}: SearchBarWrapperProps) {
 
     return (
         <div>
-            <div className="xl:hidden"><SearchBarMobile s={s}/></div>
-            <div className="hidden xl:block"><SearchBarDesktop s={s}/></div>
+            <div><SearchBarMobile s={s}/></div>
+            {/*<div className="hidden xl:block"><SearchBarDesktop s={s}/></div>*/}
         </div>
 
     );

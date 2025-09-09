@@ -6,8 +6,9 @@ export const airportRouter = createTRPCRouter({
     getFiltered: publicProcedure.query(() => {
         const airports = filterAirports();
         return airports.map((airport) => ({
-            value: airport.iata_code.toUpperCase(),
-            label: `${airport.municipality} (${airport.iata_code})`,
+            iata: airport.iata_code.toUpperCase(),
+            municipality: airport.municipality,
+            name: airport.name,
         }));
     }),
 });

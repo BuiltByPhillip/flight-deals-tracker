@@ -44,7 +44,7 @@ export function Combobox({
                              onOpenChange,
                              isOpen,
                          }: ComboboxProps) {
-    const [filteredOptions, setFilteredOptions] = React.useState<{ value: string; label: string }[]>([]);
+    const [filteredOptions, setFilteredOptions] = React.useState<{ iata: string; municipality: string; name: string; }[]>([]);
     const [focusedIndex, setFocusedIndex] = React.useState(0);
     const [isKeyboardNav, setIsKeyboardNav] = React.useState(false);
 
@@ -53,7 +53,7 @@ export function Combobox({
     // When data loads, set full list
     React.useEffect(() => {
         if (airports) {
-            setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
+            setFilteredOptions(airports.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
         }
     }, [airports]);
 
@@ -70,10 +70,11 @@ export function Combobox({
     const handleSearch = (input: string) => {
         setIsKeyboardNav(false);
         if (!airports) return;
+        // TODO Get back to this, to make sure we are searching in a good way
         const filtered = airports.filter((a) =>
-            `${a.label} ${a.value}`.toLowerCase().includes(input.toLowerCase())
+            `${a.name} ${a.iata}`.toLowerCase().includes(input.toLowerCase())
         );
-        setFilteredOptions(filtered.map((a) => ({ value: a.value, label: a.label })));
+        setFilteredOptions(filtered.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
     };
 
     const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -102,7 +103,7 @@ export function Combobox({
                 event.preventDefault();
                 const current = filteredOptions[focusedIndex];
                 if (current) {
-                    setSelectedValue(current.value);
+                    setSelectedValue(current.iata);
                     if (onOpenChange) {
                         onOpenChange(false);
                     }
@@ -115,7 +116,7 @@ export function Combobox({
     // This is necessary for the list to work. And we have to use: useEffect since we are controlling the open/close state from the parent component
     React.useEffect(() => {
         if (isOpen && airports) {
-            setFilteredOptions(airports.map((a) => ({ value: a.value, label: a.label })));
+            setFilteredOptions(airports.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
             setFocusedIndex(0);
             requestAnimationFrame(() => virtualizer.measure());
             if (onOpenChange) {
@@ -145,9 +146,20 @@ export function Combobox({
                 >
                     <span className="text-xs text-muted-foreground">{heading}</span>
                     {selectedValue ? (
-                        <span className="text-foreground">
-                            {airports?.find((a) => a.value === selectedValue)?.label}
-                        </span>
+                        <div className="grid grid-cols-1 w-full">
+                            <div className="flex justify-between">
+                                <span className="text-foreground">
+                                    {airports?.find((a) => a.iata === selectedValue)?.municipality}
+                                </span>
+                                <span className="text-foreground">
+                                    {airports?.find((a) => a.iata === selectedValue)?.iata}
+                                </span>
+                            </div>
+
+                            <span className="flex text-muted-foreground">
+                                {airports?.find((a) => a.iata === selectedValue)?.name}
+                            </span>
+                        </div>
                         ) : (
                         <span className="text-muted-foreground">
                             {searchInputText}
@@ -182,8 +194,8 @@ export function Combobox({
                                     const option = filteredOptions[vItem.index];
                                     return (
                                         <CommandItem
-                                            key={option?.value}
-                                            value={option?.value}
+                                            key={option?.iata}
+                                            value={option?.iata}
                                             className={cn(
                                                 "absolute top-0 left-0 w-full",
                                                 focusedIndex === vItem.index && "bg-accent text-accent-foreground",
@@ -210,11 +222,11 @@ export function Combobox({
                                                 }
                                             }}
                                         >
-                                            {option?.label}
+                                            {option?.name}
                                             <Check
                                                 className={cn(
                                                     "ml-auto",
-                                                    selectedValue === option?.value ? "opacity-100" : "opacity-0"
+                                                    selectedValue === option?.iata ? "opacity-100" : "opacity-0"
                                                 )}
                                             />
                                         </CommandItem>
