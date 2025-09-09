@@ -23,7 +23,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     return (
         <div className="w-full mx-auto px-4 min-w-sm max-w-md md:min-w-md md:max-w-lg lg:min-w-lg lg:max-w-xl xl:min-w-xl xl:max-w-2xl">
-            <div className="flex flex-col bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px] [--sb-field-h:52px] sm:[--sb-field-h:56px] md:[--sb-field-h:60px] lg:[--sb-field-h:64px] xl:[--sb-field-h:68px]">
+            <div className="flex flex-col justify-between bg-card py-1 rounded-3xl min-h-[400px] md:min-h-[450px] [--sb-field-h:64px] lg:[--sb-field-h:68px] xl:[--sb-field-h:72px]">
                 {/* Top section*/}
                 <div className="w-full h-full mt-2">
 
@@ -109,7 +109,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                     min={0}
                                     value={s.price}
                                     onChange={(e) => s.setPrice(e.target.value)}
-                                    placeholder="Max price per person"
+                                    placeholder="Price per person"
                                     className="w-full h-full pr-16"  // ← important: h-full (and room for the currency)
                                 />
                                 <div className="absolute inset-y-0 right-6 flex items-center">
@@ -122,7 +122,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                 </div>
 
                 {/* Bottom Section */}
-                <div className="flex justify-center w-full pb-4 px-4">
+                <div className="flex justify-center w-full pb-4 px-4 my-2">
                     <Button
                         variant="searchIcon"
                         className="w-full bg-brand py-5"
