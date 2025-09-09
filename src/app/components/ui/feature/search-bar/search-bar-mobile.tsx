@@ -36,6 +36,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             setSelectedValue={s.setDepartureAirport}
                             onOpenChange={(open) => setOpenDropdown(open ? "departure" : null)}
                             isOpen={openDropdown === "departure"}
+                            isDeparture={true}
                         />
                     </div>
 
@@ -50,6 +51,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             setSelectedValue={s.setArrivalAirport}
                             onOpenChange={(open) => setOpenDropdown(open ? "arrival" : null)}
                             isOpen={openDropdown === "arrival"}
+                            isDeparture={false}
                         />
                     </div>
 

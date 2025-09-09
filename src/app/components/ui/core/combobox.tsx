@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown } from "lucide-react";
+import {Check, ChevronsUpDown, PlaneLanding, PlaneTakeoff} from "lucide-react";
 import { SEARCH_BAR_START_LEFT_PADDING } from "~/lib/constants";
 import { cn } from "~/lib/utils";
 import { Button } from "./button";
@@ -31,6 +31,7 @@ interface ComboboxProps {
     setSelectedValue: (val: string | null) => void;
     onOpenChange: (open: boolean) => void;
     isOpen: boolean;
+    isDeparture: boolean;
 }
 
 export function Combobox({
@@ -43,6 +44,7 @@ export function Combobox({
                              setSelectedValue,
                              onOpenChange,
                              isOpen,
+                             isDeparture,
                          }: ComboboxProps) {
     const [filteredOptions, setFilteredOptions] = React.useState<{ iata: string; municipality: string; name: string; }[]>([]);
     const [focusedIndex, setFocusedIndex] = React.useState(0);
@@ -157,6 +159,12 @@ export function Combobox({
                             </div>
 
                             <span className="flex text-muted-foreground">
+                                { isDeparture ? (
+                                    <PlaneTakeoff className="mr-1"/>
+                                ) : (
+                                    <PlaneLanding className="mr-1"/>
+                                )}
+
                                 {airports?.find((a) => a.iata === selectedValue)?.name}
                             </span>
                         </div>
