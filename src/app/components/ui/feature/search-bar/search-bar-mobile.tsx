@@ -101,21 +101,19 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                         <VerticalSeparator className="my-2"/>
 
-                        <div className="flex items-center col-span-1">
-                            <div className="relative w-full h-[var(--sb-field-h)]">
+                        {/* Price input row – right column */}
+                        <div className="col-span-1 h-[var(--sb-field-h)] flex items-stretch">
+                            <div className="relative w-full h-full">
                                 <Input
                                     type="number"
                                     min={0}
                                     value={s.price}
                                     onChange={(e) => s.setPrice(e.target.value)}
                                     placeholder="Max price per person"
-                                    className="w-full py-4" // give padding on the right so text doesn't overlap dropdown
+                                    className="w-full h-full pr-16"  // ← important: h-full (and room for the currency)
                                 />
-                                <div className="absolute inset-y-0 right-2 flex items-center">
-                                    <CurrencyDropdown
-                                        value={s.currency}
-                                        onChange={s.setCurrency}
-                                    />
+                                <div className="absolute inset-y-0 right-6 flex items-center">
+                                    <CurrencyDropdown value={s.currency} onChange={s.setCurrency} />
                                 </div>
                             </div>
                         </div>
