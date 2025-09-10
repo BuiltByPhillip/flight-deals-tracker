@@ -136,13 +136,13 @@ export function ExpandableCardDemo() {
                         className="p-4 flex flex-col  hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-xl cursor-pointer"
                     >
                         <div className="flex gap-4 flex-col w-full">
-                            <motion.div layoutId={`image-${card.title}-${id}`} className="relative">
+                            <motion.div layoutId={`image-${card.title}-${id}`} className="relative rounded-2xl overflow-hidden">
                                 <img
                                     width={100}
                                     height={100}
                                     src={card.src}
                                     alt={card.title}
-                                    className="h-70 w-full rounded-lg object-cover object-top"
+                                    className="h-70 w-full object-cover object-top"
                                 />
                                 <div className="w-full h-30 absolute bottom-0 backdrop-blur-md mask-to-t"/>
                             </motion.div>
