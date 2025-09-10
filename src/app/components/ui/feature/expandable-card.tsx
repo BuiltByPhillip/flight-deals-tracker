@@ -45,7 +45,7 @@ export function ExpandableCard() {
             </AnimatePresence>
             <AnimatePresence>
                 {active && typeof active === "object" ? (
-                    <div className="fixed inset-0  grid place-items-center z-[100]">
+                    <div className="fixed inset-0 grid place-items-center z-[100]">
                         <motion.button
                             key={`button-${active.title}-${id}`}
                             layout
@@ -69,7 +69,7 @@ export function ExpandableCard() {
                         <motion.div
                             layoutId={`card-${active.title}-${id}`}
                             ref={ref}
-                            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%]  flex flex-col bg-white dark:bg-neutral-900 sm:rounded-3xl overflow-hidden"
+                            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-white dark:bg-neutral-900 sm:rounded-3xl overflow-hidden"
                         >
                             <motion.div layoutId={`image-${active.title}-${id}`}>
                                 <img
@@ -128,17 +128,17 @@ export function ExpandableCard() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul className="w-full mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-strech gap-10">
+            <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-10">
                 {cards.map((card, index) => (
                     <motion.div
                         layoutId={`card-${card.title}-${id}`}
                         key={card.title}
                         onClick={() => setActive(card)}
-                        className="flex flex-col rounded-xl cursor-pointer"
+                        className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
                     >
                         <div className="flex flex-col w-full h-full overflow-hidden">
                             <motion.div layoutId={`image-${card.title}-${id}`}
-                                        className="relative rounded-2xl overflow-hidden h-90 w-full">
+                                        className="relative rounded-2xl overflow-hidden h-full w-full">
                                 <img
                                     src={card.src}
                                     alt={card.title}
