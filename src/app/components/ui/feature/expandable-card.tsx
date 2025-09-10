@@ -127,7 +127,7 @@ export function ExpandableCardDemo() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul className="max-w-2xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-start gap-4">
+            <ul className="w-full mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-start gap-4">
                 {cards.map((card, index) => (
                     <motion.div
                         layoutId={`card-${card.title}-${id}`}
