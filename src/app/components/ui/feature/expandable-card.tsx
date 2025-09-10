@@ -128,7 +128,7 @@ export function ExpandableCard() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-10">
+            <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
                 {cards.map((card, index) => (
                     <motion.div
                         layoutId={`card-${card.title}-${id}`}
