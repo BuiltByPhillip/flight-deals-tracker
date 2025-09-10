@@ -8,7 +8,7 @@ import { VerticalSeparator } from "~/app/components/ui/feature/seperator/vertica
 import { FlightOptions } from "~/app/components/ui/feature/flight-search/flight-options";
 import { AdditionsSelectionPopover } from "~/app/components/ui/feature/additions-selection-popover";
 import { MaxPriceDialog } from "~/app/components/ui/feature/max-price-dialog";
-import { useClickOutside } from "~/app/hooks/useOutsideClick";
+import { useOutsideClick } from "~/app/hooks/useOutsideClick";
 import { useSearchBarState } from "./state";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
@@ -26,19 +26,6 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
         if (s.activeSection !== section) s.toggleSection(section);
         setOpenDropdown(section);
     };
-
-    useClickOutside({
-        ref: s.searchBarRef,
-        ignoreSelectors: [
-            '[data-radix-popper-content-wrapper]',
-            '[data-radix-select-content]',
-            '[data-radix-popover-content]',
-        ],
-        onClickOutside: () => {
-            s.clearSection();
-            setOpenDropdown(null);
-        },
-    });
 
     return (
         <div className="w-full flex flex-col items-center max-w-4xl">
