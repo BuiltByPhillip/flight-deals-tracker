@@ -26,8 +26,9 @@ export const syncUserMiddleware = t.middleware(async ({ ctx, next}) => {
 
     const clerkUser = await client.users.getUser(userId)
     const userEmail = getUserEmail(clerkUser)
-    const userFirstName = clerkUser.firstName
-    const userLastname = clerkUser.lastName
+
+    const userFirstName = clerkUser?.firstName
+    const userLastname = clerkUser?.lastName
 
     // Check if user exists in Neon
     let dbUser = await db.query.users.findFirst({
