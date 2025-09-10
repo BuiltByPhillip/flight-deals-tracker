@@ -238,7 +238,7 @@ const cards = [
     {
         description: "Lana Del Rey",
         title: "Summertime Sadness",
-        src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=2388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        src: "https://images.unsplash.com/photo-1557409518-691ebcd96038?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
         ctaText: "Visit",
         ctaLink: "https://ui.aceternity.com/templates",
         content: () => {
@@ -261,7 +261,7 @@ const cards = [
     {
         description: "Babbu Maan",
         title: "Mitran Di Chhatri",
-        src: "https://images.unsplash.com/photo-1506383631675-0b110111327b?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        src: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
         ctaText: "Visit",
         ctaLink: "https://ui.aceternity.com/templates",
         content: () => {

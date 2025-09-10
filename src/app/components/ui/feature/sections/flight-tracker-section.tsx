@@ -13,7 +13,7 @@ export function FlightTrackerSection() {
                     See All
                 </Button>
             </div>
-            <div className="pt-4">
+            <div className="pt-4 px-4">
                 <ExpandableCard/>
             </div>
         </div>
