@@ -1,5 +1,5 @@
 import {Button} from "~/app/components/ui/core/button";
-import {ExpandableCardDemo} from "~/app/components/ui/feature/expandable-card";
+import {ExpandableCard} from "~/app/components/ui/feature/expandable-card";
 
 
 export function FlightTrackerSection() {
@@ -13,8 +13,8 @@ export function FlightTrackerSection() {
                     See All
                 </Button>
             </div>
-            <div>
-                <ExpandableCardDemo/>
+            <div className="pt-4">
+                <ExpandableCard/>
             </div>
         </div>
 

@@ -3,8 +3,9 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useOutsideClick } from "~/app/hooks/useOutsideClick";
+import {PlaneLanding, PlaneTakeoff} from "lucide-react";
 
-export function ExpandableCardDemo() {
+export function ExpandableCard() {
     const [active, setActive] = useState<(typeof cards)[number] | boolean | null>(
         null
     );
@@ -127,39 +128,71 @@ export function ExpandableCardDemo() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul className="w-full mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-start gap-4">
+            <ul className="w-full mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-strech gap-10">
                 {cards.map((card, index) => (
                     <motion.div
                         layoutId={`card-${card.title}-${id}`}
                         key={card.title}
                         onClick={() => setActive(card)}
-                        className="p-4 flex flex-col  hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-xl cursor-pointer"
+                        className="flex flex-col rounded-xl cursor-pointer"
                     >
-                        <div className="flex gap-4 flex-col w-full">
-                            <motion.div layoutId={`image-${card.title}-${id}`} className="relative rounded-2xl overflow-hidden">
+                        <div className="flex flex-col w-full h-full overflow-hidden">
+                            <motion.div layoutId={`image-${card.title}-${id}`}
+                                        className="relative rounded-2xl overflow-hidden h-90 w-full">
                                 <img
-                                    width={100}
-                                    height={100}
                                     src={card.src}
                                     alt={card.title}
-                                    className="h-70 w-full object-cover object-top"
+                                    className="h-full w-full object-cover object-top"
                                 />
-                                <div className="w-full h-30 absolute bottom-0 backdrop-blur-md mask-to-t"/>
+                                {/* Overlay Container */}
+                                <div className="absolute bottom-0 w-full h-34">
+
+                                    {/* Blur Background */}
+                                    <div className="w-full h-full absolute inset-0 backdrop-blur-md mask-to-t"/>
+
+
+                                    {/* Text Content */}
+                                    <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
+                                        {/* Left text content */}
+                                        <div className="flex flex-col">
+                                            <div className="flex">
+                                                <h3 className="font-bold pr-2">
+                                                    CPH
+                                                </h3>
+                                                <PlaneTakeoff/>
+                                            </div>
+
+                                            <span className="text-xs">
+                                                Copenhagen
+                                            </span>
+
+                                            <span className="text-muted-foreground text-xs">
+                                                September 19, 2025
+                                            </span>
+                                        </div>
+
+                                        {/* Right text content */}
+                                        <div className="flex flex-col text-right">
+                                            <div className="flex justify-end">
+                                                <PlaneLanding/>
+                                                <h3 className="font-bold pl-2">
+                                                    JFK
+                                                </h3>
+                                            </div>
+
+                                            <span className="text-xs">
+                                                New York
+                                            </span>
+
+                                            <span className="text-muted-foreground text-xs">
+                                                September 19, 2025
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
                             </motion.div>
-                            <div className="flex justify-center items-center flex-col">
-                                <motion.h3
-                                    layoutId={`title-${card.title}-${id}`}
-                                    className="font-medium text-neutral-800 dark:text-neutral-200 text-center md:text-left text-base"
-                                >
-                                    {card.title}
-                                </motion.h3>
-                                <motion.p
-                                    layoutId={`description-${card.description}-${id}`}
-                                    className="text-neutral-600 dark:text-neutral-400 text-center md:text-left text-base"
-                                >
-                                    {card.description}
-                                </motion.p>
-                            </div>
                         </div>
                     </motion.div>
                 ))}
