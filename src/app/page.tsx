@@ -8,7 +8,7 @@ import {FlightTrackerSection} from "~/app/components/ui/feature/sections/flight-
 export default async function Home() {
 	return (
 		<HydrateClient>
-			<main className="min-h-screen bg-foreground text-foreground">
+			<main className="min-h-screen bg-foreground text-foreground scroll-smooth">
                 <HeroSection/>
                 <FlightTrackerSection/>
 			</main>

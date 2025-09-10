@@ -68,7 +68,7 @@ export function ExpandableCardDemo() {
                         <motion.div
                             layoutId={`card-${active.title}-${id}`}
                             ref={ref}
-                            className="w-full max-w-[500px]  h-full md:h-fit md:max-h-[90%]  flex flex-col bg-white dark:bg-neutral-900 sm:rounded-3xl overflow-hidden"
+                            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%]  flex flex-col bg-white dark:bg-neutral-900 sm:rounded-3xl overflow-hidden"
                         >
                             <motion.div layoutId={`image-${active.title}-${id}`}>
                                 <img
@@ -135,15 +135,16 @@ export function ExpandableCardDemo() {
                         onClick={() => setActive(card)}
                         className="p-4 flex flex-col  hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-xl cursor-pointer"
                     >
-                        <div className="flex gap-4 flex-col  w-full">
-                            <motion.div layoutId={`image-${card.title}-${id}`}>
+                        <div className="flex gap-4 flex-col w-full">
+                            <motion.div layoutId={`image-${card.title}-${id}`} className="relative">
                                 <img
                                     width={100}
                                     height={100}
                                     src={card.src}
                                     alt={card.title}
-                                    className="h-60 w-full  rounded-lg object-cover object-top"
+                                    className="h-70 w-full rounded-lg object-cover object-top"
                                 />
+                                <div className="w-full h-30 absolute bottom-0 backdrop-blur-md mask-to-t"/>
                             </motion.div>
                             <div className="flex justify-center items-center flex-col">
                                 <motion.h3
