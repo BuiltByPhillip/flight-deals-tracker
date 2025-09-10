@@ -8,7 +8,7 @@ import { VerticalSeparator } from "~/app/components/ui/feature/seperator/vertica
 import { FlightOptions } from "~/app/components/ui/feature/flight-search/flight-options";
 import { AdditionsSelectionPopover } from "~/app/components/ui/feature/additions-selection-popover";
 import { MaxPriceDialog } from "~/app/components/ui/feature/max-price-dialog";
-import { useClickOutside } from "~/app/hooks/useClickOutside";
+import { useClickOutside } from "~/app/hooks/useOutsideClick";
 import { useSearchBarState } from "./state";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";

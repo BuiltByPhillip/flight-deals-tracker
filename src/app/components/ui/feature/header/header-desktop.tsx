@@ -19,7 +19,7 @@ export function HeaderDesktop() {
     ];
 
     return (
-        <header className="w-full px-4 py-3 lg:px-8 lg:py-4">
+        <header className="w-full px-4 py-3 lg:px-32 lg:py-4">
             <div className="flex items-center justify-between bg-card w-full rounded-2xl py-4 px-4">
                 <a href="/public" className="flex items-center space-x-2">
                     <Image
