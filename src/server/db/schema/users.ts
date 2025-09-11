@@ -18,6 +18,7 @@ export const users = pgTable('users', {
         .notNull()
         .references(() => memberships.id)
         .default(1),
+    bannedAt: timestamp('banned_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
         .defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })

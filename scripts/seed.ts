@@ -8,7 +8,12 @@ import { currencies } from "~/server/db/schema/currencies";
 import { airports } from "~/server/db/schema/airports";
 import {filterAirports} from "~/server/api/airports";
 import {memberships} from "~/server/db/schema/memberships";
+import {destination_images} from "~/server/db/schema/destination_images";
+import {loadCountries} from "~/server/api/countries";
+import {countries} from "~/server/db/schema/countries";
+import {municipalities} from "~/server/db/schema/municipalities";
 
+const countryData = loadCountries();
 const filtered = filterAirports();
 
 await db.insert(trip_types).values([
@@ -28,12 +33,30 @@ await db.insert(currencies).values([
     { code: "EUR", name: "Euro"},
 ]).onConflictDoNothing();
 
+await db.insert(countries).values(
+    countryData.map((c) => ({
+        isoCode: c.Code,
+        name: c.Name,
+    }))
+).onConflictDoNothing();
+
+const insertedMunicipalities = await db.insert(municipalities).values(
+    filtered.map((a) => ({
+        name: a.municipality,
+        isoCountry: a.iso_country,
+    }))
+).returning({ id: municipalities.id, name: municipalities.name, iso: municipalities.isoCountry });
+
+const muniMap = new Map<string, number>();
+insertedMunicipalities.forEach(m => {
+    muniMap.set(`${m.name}|${m.iso}`, m.id);
+});
+
 await db.insert(airports).values(
     filtered.map((a) => ({
-        iata_code: a.iata_code,
+        iataCode: a.iata_code,
         name: a.name,
-        municipality: a.municipality,
-        iso_country: a.iso_country,
+        municipalityId: muniMap.get(`${a.municipality}|${a.iso_country}`)!,
     }))
 ).onConflictDoNothing();
 
@@ -43,5 +66,9 @@ await db.insert(memberships).values([
     { id: 2, membership: "premium" },
     { id: 3, membership: "vip" },
 ]).onConflictDoNothing();
+
+await db.insert(destination_images).values([
+    { municipalityId: muniMap.get(`${a.municipality}|${a.iso_country}`)!, url: ,}
+])
 
 console.log("✅ Seeded airports successfully");
