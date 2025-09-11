@@ -4,9 +4,17 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useOutsideClick } from "~/app/hooks/useOutsideClick";
 import {PlaneLanding, PlaneTakeoff} from "lucide-react";
+import {api} from "~/trpc/react";
+import {useUser} from "@clerk/nextjs";
+import type {FlightTrackerDTO} from "~/server/dto/flightTrackers";
 
 export function ExpandableCard() {
-    const [active, setActive] = useState<(typeof cards)[number] | boolean | null>(
+    const { isSignedIn } = useUser();
+
+    const { data: trackers } = api.flightTrackers.getAll.useQuery(undefined, {
+        enabled: isSignedIn, // prevent query from running until signed in
+    });
+    const [active, setActive] = useState<FlightTrackerDTO | null>(
         null
     );
     const id = useId();
@@ -15,7 +23,7 @@ export function ExpandableCard() {
     useEffect(() => {
         function onKeyDown(event: KeyboardEvent) {
             if (event.key === "Escape") {
-                setActive(false);
+                setActive(null);
             }
         }
 
@@ -47,7 +55,7 @@ export function ExpandableCard() {
                 {active && typeof active === "object" ? (
                     <div className="fixed inset-0 grid place-items-center z-[100]">
                         <motion.button
-                            key={`button-${active.title}-${id}`}
+                            key={`button-${active.id}-${id}`}
                             layout
                             initial={{
                                 opacity: 0,
@@ -67,11 +75,11 @@ export function ExpandableCard() {
                             <CloseIcon />
                         </motion.button>
                         <motion.div
-                            layoutId={`card-${active.title}-${id}`}
+                            layoutId={`card-${active.id}-${id}`}
                             ref={ref}
                             className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-white dark:bg-neutral-900 sm:rounded-3xl overflow-hidden"
                         >
-                            <motion.div layoutId={`image-${active.title}-${id}`}>
+                            <motion.div layoutId={`image-${active.id}-${id}`}>
                                 <img
                                     width={200}
                                     height={200}
@@ -85,10 +93,10 @@ export function ExpandableCard() {
                                 <div className="flex justify-between items-start p-4">
                                     <div className="">
                                         <motion.h3
-                                            layoutId={`title-${active.title}-${id}`}
+                                            layoutId={`title-${active.id}-${id}`}
                                             className="font-medium text-neutral-700 dark:text-neutral-200 text-base"
                                         >
-                                            {active.title}
+                                            {active.id}
                                         </motion.h3>
                                         <motion.p
                                             layoutId={`description-${active.description}-${id}`}
@@ -129,15 +137,15 @@ export function ExpandableCard() {
                 ) : null}
             </AnimatePresence>
             <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
-                {cards.map((card, index) => (
+                {trackers?.map((tracker, index) => (
                     <motion.div
-                        layoutId={`card-${card.title}-${id}`}
-                        key={card.title}
-                        onClick={() => setActive(card)}
+                        layoutId={`card-${tracker.id}-${id}`}
+                        key={tracker.id}
+                        onClick={() => setActive(tracker)}
                         className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
                     >
                         <div className="flex flex-col w-full h-full overflow-hidden">
-                            <motion.div layoutId={`image-${card.title}-${id}`}
+                            <motion.div layoutId={`image-${tracker.id}-${id}`}
                                         className="relative rounded-2xl overflow-hidden h-full w-full">
                                 <img
                                     src={card.src}
@@ -157,7 +165,7 @@ export function ExpandableCard() {
                                         <div className="flex flex-col">
                                             <div className="flex">
                                                 <h3 className="font-bold pr-2">
-                                                    CPH
+                                                    {tracker.flyFrom}
                                                 </h3>
                                                 <PlaneTakeoff/>
                                             </div>
@@ -167,7 +175,7 @@ export function ExpandableCard() {
                                             </span>
 
                                             <span className="text-muted-foreground text-xs">
-                                                September 19, 2025
+                                                {tracker.startDate}
                                             </span>
                                         </div>
 
@@ -176,7 +184,7 @@ export function ExpandableCard() {
                                             <div className="flex justify-end">
                                                 <PlaneLanding/>
                                                 <h3 className="font-bold pl-2">
-                                                    JFK
+                                                    {tracker.flyTo}
                                                 </h3>
                                             </div>
 
@@ -185,7 +193,7 @@ export function ExpandableCard() {
                                             </span>
 
                                             <span className="text-muted-foreground text-xs">
-                                                September 19, 2025
+                                                {tracker.endDate}
                                             </span>
                                         </div>
 
