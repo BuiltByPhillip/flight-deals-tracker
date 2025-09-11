@@ -12,13 +12,17 @@ export const users = pgTable('users', {
     lastName: text('last_name'),
     email: text('email')
         .notNull(),
+    emailVerified: timestamp('email_verified', { withTimezone: true }),
     countryCode: text('country_code'),
     phoneNumber: text('phone_number'),
+    phoneVerified: timestamp('phone_verified', { withTimezone: true }),
     membershipId: integer('membership_id')
         .notNull()
         .references(() => memberships.id)
         .default(1),
     bannedAt: timestamp('banned_at', { withTimezone: true }),
+    lastLoginAt: timestamp('last_login_at', { withTimezone: true })
+        .defaultNow(),
     createdAt: timestamp('created_at', { withTimezone: true })
         .defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })
