@@ -63,8 +63,18 @@ await db.insert(memberships).values([
     { id: 3, membership: "vip" },
 ]).onConflictDoNothing();
 
-await db.insert(destination_images).values(
+await db.insert(destination_images).values([
     { municipalityName: "New York", isoCountry: "US", url: "https://images.unsplash.com/photo-1516893842880-5d8aada7ac05?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Tokyo", isoCountry: "JP", url: "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Paris", isoCountry: "FR", url: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Rome", isoCountry: "IT", url: "https://plus.unsplash.com/premium_photo-1675975706513-9daba0ec12a8?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "London", isoCountry: "UK", url: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?q=80&w=1365&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Nuuk", isoCountry: "GL", url: "https://images.unsplash.com/photo-1566150783936-23096928b65b?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Copenhagen", isoCountry: "DK", url: "https://images.unsplash.com/photo-1561560392-39ff98f2d54c?q=80&w=989&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    { municipalityName: "Berlin", isoCountry: "DE", url: "https://images.unsplash.com/photo-1526571921637-50f912df64d5?q=80&w=1336&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+
+
+    ]
 ).onConflictDoNothing();
 
 console.log("✅ Seeded airports successfully");
