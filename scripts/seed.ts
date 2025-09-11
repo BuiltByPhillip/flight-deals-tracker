@@ -40,17 +40,12 @@ await db.insert(countries).values(
     }))
 ).onConflictDoNothing();
 
-const insertedMunicipalities = await db.insert(municipalities).values(
+await db.insert(municipalities).values(
     filtered.map((a) => ({
         name: a.municipality,
         isoCountry: a.iso_country,
     }))
-).returning({ id: municipalities.id, name: municipalities.name, iso: municipalities.isoCountry });
-
-const muniMap = new Map<string, number>();
-insertedMunicipalities.forEach(m => {
-    muniMap.set(`${m.name}|${m.iso}`, m.id);
-});
+);
 
 await db.insert(airports).values(
     filtered.map((a) => ({
