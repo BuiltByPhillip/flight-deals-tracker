@@ -51,7 +51,8 @@ await db.insert(airports).values(
     filtered.map((a) => ({
         iataCode: a.iata_code,
         name: a.name,
-        municipalityId: muniMap.get(`${a.municipality}|${a.iso_country}`)!,
+        municipalityName: a.municipality,
+        isoCountry: a.iso_country,
     }))
 ).onConflictDoNothing();
 
@@ -62,8 +63,8 @@ await db.insert(memberships).values([
     { id: 3, membership: "vip" },
 ]).onConflictDoNothing();
 
-await db.insert(destination_images).values([
-    { municipalityId: muniMap.get(`${a.municipality}|${a.iso_country}`)!, url: ,}
-])
+await db.insert(destination_images).values(
+    { municipalityName: "New York", isoCountry: "US", url: "https://images.unsplash.com/photo-1516893842880-5d8aada7ac05?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+).onConflictDoNothing();
 
 console.log("✅ Seeded airports successfully");

@@ -8,7 +8,7 @@ import {municipalities} from "~/server/db/schema/municipalities";
 export const destination_images = pgTable('destination_images', {
     id: serial("id")
         .primaryKey(),
-    municipalityName: integer('municipality_name')
+    municipalityName: text('municipality_name')
         .notNull(),
     isoCountry: text("iso_country")
         .notNull(),
