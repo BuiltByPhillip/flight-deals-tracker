@@ -2,7 +2,7 @@ import {createTRPCRouter, publicProcedure} from "~/server/api/trpc/trpc";
 import {
     type CreateFlightTrackerDto,
     createFlightTrackerSchema,
-    type FlightTrackerDto
+    type FlightTrackerDTO
 } from "~/server/dto/flightTrackers";
 import {insertFlightTracker} from "~/server/services/flighttrackers/insert";
 import {TRPCError} from "@trpc/server";
@@ -19,7 +19,7 @@ export const flightTrackersRouter = createTRPCRouter({
             return { success: true }
         }),
     getAll: publicProcedure
-        .query(async ({ ctx }): Promise<FlightTrackerDto[]> => {
+        .query(async ({ ctx }): Promise<FlightTrackerDTO[]> => {
             if (!ctx.userID) throw new TRPCError({ code: "UNAUTHORIZED" })
 
             return await getFlightTrackersForUser(ctx.userID)

@@ -9,15 +9,20 @@ export const createFlightTrackerSchema = z.object({
     price: z.number().int(),
     currency: z.string().length(3), // e.g. DKK
     tripTypeId: z.number().int(),
-    layover: z.number().int().min(0),
+    layovers: z.number().int().min(0),
     adults: z.number().int().min(1),
     children: z.number().int().min(0),
     ticketClassId: z.number().int(),
 });
 
-export const flightTrackerDto = createFlightTrackerSchema.extend({
+export const FlightTrackerDTO = createFlightTrackerSchema.extend({
     id: z.string(),
+    userId: z.string(),
+    companyId: z.number().int(),
+    expiredAt: z.date().nullable(),
+    createdAt: z.date(),
+    updatedAt: z.date(),
 })
 
 export type CreateFlightTrackerDto = z.infer<typeof createFlightTrackerSchema>;
-export type FlightTrackerDto = z.infer<typeof flightTrackerDto>
+export type FlightTrackerDTO = z.infer<typeof FlightTrackerDTO>

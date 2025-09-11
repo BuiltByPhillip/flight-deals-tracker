@@ -57,7 +57,7 @@ export default function AlertsPage() {
                             <TableCell>{new Date(tracker.startDate).toLocaleDateString()}</TableCell>
                             <TableCell>{new Date(tracker.endDate).toLocaleDateString()}</TableCell>
                             <TableCell className="text-center">{tracker.adults + tracker.children}</TableCell>
-                            <TableCell className="text-center">{tracker.layover}</TableCell>
+                            <TableCell className="text-center">{tracker.layovers}</TableCell>
                             <TableCell>{currencyFormatter.format(tracker.price)} {tracker.currency}</TableCell>
                         </TableRow>
                     ))}
