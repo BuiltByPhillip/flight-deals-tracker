@@ -9,6 +9,9 @@ import {municipalities} from "~/server/db/schema/municipalities";
 import {airports} from "~/server/db/schema/airports";
 import type {AirportDTO} from "~/server/dto/airports";
 import {toAirportDTO} from "~/server/mappers/airports";
+import type {DestinationImageDTO} from "~/server/dto/destination_images";
+import {destination_images} from "~/server/db/schema/destination_images";
+import {toDestinationImageDTO} from "~/server/mappers/destination_images";
 
 
 export async function getFlightTrackersForUser(userID: string) : Promise<FlightTrackerDTO[]> {
@@ -34,4 +37,10 @@ export async function getAirports(): Promise<AirportDTO[]> {
         .from(airports);
 
     return rows.map(toAirportDTO);
+}
+
+export async function getDestinationImages(): Promise<DestinationImageDTO[]> {
+    const rows = await db.select().from(destination_images)
+
+    return rows.map(toDestinationImageDTO);
 }

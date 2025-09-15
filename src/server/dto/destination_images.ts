@@ -1,7 +1,7 @@
 import {z} from "zod";
 
 export const DestinationImageDTO = z.object({
-    id: z.string(),
+    id: z.number(),
     municipalityName: z.string(),
     isoCountry: z.string().length(2),
     url: z.string(),

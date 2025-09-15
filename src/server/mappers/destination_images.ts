@@ -2,17 +2,17 @@ import type {DestinationImageDTO} from "~/server/dto/destination_images";
 
 
 export function toDestinationImageDTO(row: {
-    id: string;
+    id: number;
     municipalityName: string;
     isoCountry: string;
     url: string;
-    createdAt: string;
+    createdAt: Date;
 }): DestinationImageDTO {
     return {
         id: row.id,
         municipalityName: row.municipalityName,
         isoCountry: row.isoCountry,
         url: row.url,
-        createdAt: row.createdAt,
+        createdAt: row.createdAt.toISOString(),
     }
 }
