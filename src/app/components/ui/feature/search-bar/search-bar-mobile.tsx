@@ -126,6 +126,13 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <Button
                         variant="searchIcon"
                         className="w-full bg-brand py-5"
+                        onClick={() => {
+                            const priceNum = parseFloat(s.price) || 0;
+                            s.handleFlightTrackerSubmit(priceNum, s.currency, () => {
+                                // Optional: Reset form or show success message
+                                setOpenDropdown(null);
+                            });
+                        }}
                     >
                         Search
                     </Button>

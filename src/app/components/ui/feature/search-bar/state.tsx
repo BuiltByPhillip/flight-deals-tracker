@@ -105,6 +105,9 @@ export function useSearchBarState() {
                 toast("Flight tracker was successfully saved!");
                 onSuccess?.();
             },
+            onError: (error) => {
+                toast.error(`Failed to save flight tracker: ${error.message}`);
+            },
         });
     };
 
