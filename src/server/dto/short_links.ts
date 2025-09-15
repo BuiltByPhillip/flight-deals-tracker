@@ -2,10 +2,10 @@ import {z} from "zod";
 
 
 export const ShortLinksDTO = z.object({
-    id: z.string(),
     slug: z.string(),
     originalUrl: z.string(),
     flightTrackerID: z.string(),
+    clickedAt: z.string().nullable(),
     createdAt: z.string(),
 });
 

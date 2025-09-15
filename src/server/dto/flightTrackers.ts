@@ -12,7 +12,7 @@ export const createFlightTrackerSchema = z.object({
     layovers: z.number().int().min(0),
     adults: z.number().int().min(1),
     children: z.number().int().min(0),
-    ticketClassId: z.number().int(),
+    ticketClassCode: z.string(),
 });
 
 export const FlightTrackerDTO = createFlightTrackerSchema.extend({

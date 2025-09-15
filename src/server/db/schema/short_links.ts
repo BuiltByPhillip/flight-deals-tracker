@@ -6,11 +6,8 @@ import { pgTable, text, timestamp, uuid, serial } from "drizzle-orm/pg-core";
 import { flight_tracker_results } from "~/server/db/schema/flight_tracker_results";
 
 export const short_links = pgTable('short_links', {
-    id: serial('id')
-        .primaryKey(),
     slug: text('slug')
-        .notNull()
-        .unique(),
+        .primaryKey(),
     original_url: text('original_url').
         notNull(),
     flight_tracker_results_id: uuid('flight_tracker_results_id')
@@ -18,5 +15,6 @@ export const short_links = pgTable('short_links', {
         .references(() => flight_tracker_results.id, { onDelete: "cascade" }),
     clicked_at: timestamp('clicked_at', { withTimezone: true }),
     created_at: timestamp('created_at', { withTimezone: true })
+        .notNull()
         .defaultNow(),
 });

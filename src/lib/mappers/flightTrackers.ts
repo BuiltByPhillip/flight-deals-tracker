@@ -4,6 +4,7 @@ import type {DestinationImageDTO} from "~/server/dto/destination_images";
 import type {ShortLinksDTO} from "~/server/dto/short_links";
 
 type Card = {
+    id: string;
     flyFrom: string;
     flyTo: string;
     startDate: string;
@@ -24,6 +25,7 @@ export function dtoToCard(
     shortLinkDTO: ShortLinksDTO,
 ): Card {
     return {
+        id: flightDTO.id,
         flyFrom: flightDTO.flyFrom,
         flyTo: flightDTO.flyTo,
         startDate: flightDTO.startDate,
@@ -33,6 +35,6 @@ export function dtoToCard(
         srcImage: destinationImageDTO.url,
         price: flightDTO.price,
         currency: flightDTO.currency,
-        flightLink: `https://flightmafia.com/${shortLinkDTO.slug}`,
+        flightLink: shortLinkDTO.slug ? `https://flightmafia.com/${shortLinkDTO.slug}` : null,
     };
 }

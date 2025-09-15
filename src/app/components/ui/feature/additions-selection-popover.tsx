@@ -15,8 +15,8 @@ interface passengerSelectionPopoverProps {
     setSelectedChildren: (num: number) => void;
     selectedLayovers: number;
     setSelectedLayovers: (num: number) => void;
-    selectedTicketClass: number;
-    setSelectedTicketClass: (ticketClassID: number) => void;
+    selectedTicketClass: string;
+    setSelectedTicketClass: (ticketClassCode: string) => void;
     onOpenChange?: (open: boolean) => void;
     isOpen?: boolean;
     onSearchClick?: () => void;
@@ -60,14 +60,14 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
 
     // Flight Class
     const ticketClassOptions = [
-        { id: 1, name: "Economy" },
-        { id: 2, name: "Business" },
-        { id: 3, name: "First Class" },
+        { code: "M", name: "Economy" },
+        { code: "C", name: "Business" },
+        { code: "F", name: "First Class" },
     ];
-    const flightClassID = selectedTicketClass;
-    const economy = () => setSelectedTicketClass(1);
-    const business = () => setSelectedTicketClass(2);
-    const firstClass = () => setSelectedTicketClass(3);
+    const flightClassCode = selectedTicketClass;
+    const economy = () => setSelectedTicketClass("M");
+    const business = () => setSelectedTicketClass("C");
+    const firstClass = () => setSelectedTicketClass("F");
 
     return (
         <div className={cn(
@@ -90,7 +90,7 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                                 : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                         )}
                     >
-                        <span className="text-left text-primary">{(adultCount + childrenCount) + " travelers, " + ticketClassOptions.find(t => t.id === flightClassID)?.name}</span>
+                        <span className="text-left text-primary">{(adultCount + childrenCount) + " travelers, " + ticketClassOptions.find(t => t.code === flightClassCode)?.name}</span>
                     </div>
                 </PopoverTrigger>
                 <PopoverContent className="w-80">
@@ -141,19 +141,19 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                         <div className="grid gap-2">
                             <div className="w-full">
                                 <Button
-                                    variant={flightClassID === 1 ? "default" : "outline"}
+                                    variant={flightClassCode === "M" ? "default" : "outline"}
                                     onClick={economy}
                                     className="w-full"
                                 >Economy</Button>
                             </div>
                             <div className="grid grid-cols-2 gap-2">
                                 <Button
-                                    variant={flightClassID === 2 ? "default" : "outline"}
+                                    variant={flightClassCode === "C" ? "default" : "outline"}
                                     onClick={business}
                                 >Business</Button>
 
                                 <Button
-                                    variant={flightClassID === 3 ? "default" : "outline"}
+                                    variant={flightClassCode === "F" ? "default" : "outline"}
                                     onClick={firstClass}
                                 >First Class</Button>
                             </div>

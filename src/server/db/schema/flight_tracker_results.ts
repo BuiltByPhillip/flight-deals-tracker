@@ -19,10 +19,10 @@ export const flight_tracker_results = pgTable('flight_tracker_results', {
         .notNull(),
     fly_from: text('fly_from')
         .notNull()
-        .references(() => airports.iata_code, { onDelete: "cascade" }),
+        .references(() => airports.iataCode, { onDelete: "cascade" }),
     fly_to: text('fly_to')
         .notNull()
-        .references(() => airports.iata_code, { onDelete: "cascade" }),
+        .references(() => airports.iataCode, { onDelete: "cascade" }),
     local_outbound_start_date: timestamp('local_outbound_start_date', { withTimezone: true })
         .notNull(),
     local_outbound_end_date: timestamp('local_outbound_end_date', { withTimezone: true })

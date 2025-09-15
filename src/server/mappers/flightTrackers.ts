@@ -18,7 +18,7 @@ export function mapDtoToInsert(
         layovers: dto.layovers,
         currency: dto.currency,
         trip_type_id: dto.tripTypeId,
-        ticket_class_id: dto.ticketClassId,
+        ticket_class_code: dto.ticketClassCode,
     };
 }
 
@@ -36,7 +36,7 @@ export function toFlightTrackerDTO(row: {
     company_id: number | null;
     adults: number;
     children: number;
-    ticket_class_id: number;
+    ticket_class_code: string;
     expired_at: Date | null;
     created_at: Date;
     updated_at: Date;
@@ -55,7 +55,7 @@ export function toFlightTrackerDTO(row: {
         companyId: row.layovers,
         adults: row.adults,
         children: row.children,
-        ticketClassId: row.ticket_class_id,
+        ticketClassCode: row.ticket_class_code,
         expiredAt: row.expired_at,
         createdAt: row.created_at,
         updatedAt: row.updated_at,

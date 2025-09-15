@@ -4,21 +4,15 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useOutsideClick } from "~/app/hooks/useOutsideClick";
 import {PlaneLanding, PlaneTakeoff} from "lucide-react";
-import {api} from "~/trpc/react";
 import {useUser} from "@clerk/nextjs";
-import type {FlightTrackerDTO} from "~/server/dto/flightTrackers";
-import {dtoToCard} from "~/lib/mappers/flightTrackers";
+import type {Card} from "~/server/dto/card";
 import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 
 export function ExpandableCard() {
     const { isSignedIn } = useUser();
     const { cards, isLoading } = useFlightTrackerCards();
 
-
-    const { data: trackers } = api.flightTrackers.getAll.useQuery(undefined, {
-        enabled: isSignedIn, // prevent query from running until signed in
-    });
-    const [active, setActive] = useState<FlightTrackerDTO | null>(
+    const [active, setActive] = useState<Card | null>(
         null
     );
     const id = useId();
@@ -87,8 +81,8 @@ export function ExpandableCard() {
                                 <img
                                     width={200}
                                     height={200}
-                                    src={active.src}
-                                    alt={active.title}
+                                    src={active.srcImage}
+                                    alt={`${active.departureMunicipality} to ${active.destinationMunicipality}`}
                                     className="w-full h-80 lg:h-80 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-top"
                                 />
                             </motion.div>
@@ -100,27 +94,29 @@ export function ExpandableCard() {
                                             layoutId={`title-${active.id}-${id}`}
                                             className="font-medium text-neutral-700 dark:text-neutral-200 text-base"
                                         >
-                                            {active.id}
+                                            {active.departureMunicipality} → {active.destinationMunicipality}
                                         </motion.h3>
                                         <motion.p
-                                            layoutId={`description-${active.description}-${id}`}
+                                            layoutId={`description-${active.id}-${id}`}
                                             className="text-neutral-600 dark:text-neutral-400 text-base"
                                         >
-                                            {active.description}
+                                            {active.flyFrom} to {active.flyTo} • {active.price} {active.currency}
                                         </motion.p>
                                     </div>
 
-                                    <motion.a
-                                        layout
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        href={active.ctaLink}
-                                        target="_blank"
-                                        className="px-4 py-3 text-sm rounded-full font-bold bg-green-500 text-white"
-                                    >
-                                        {active.ctaText}
-                                    </motion.a>
+                                    {active.flightLink && (
+                                        <motion.a
+                                            layout
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            href={active.flightLink}
+                                            target="_blank"
+                                            className="px-4 py-3 text-sm rounded-full font-bold bg-green-500 text-white"
+                                        >
+                                            Book Flight
+                                        </motion.a>
+                                    )}
                                 </div>
                                 <div className="pt-4 relative px-4">
                                     <motion.div
@@ -130,9 +126,12 @@ export function ExpandableCard() {
                                         exit={{ opacity: 0 }}
                                         className="text-neutral-600 text-xs md:text-sm lg:text-base h-40 md:h-fit pb-10 flex flex-col items-start gap-4 overflow-auto dark:text-neutral-400 [mask:linear-gradient(to_bottom,white,white,transparent)] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
                                     >
-                                        {typeof active.content === "function"
-                                            ? active.content()
-                                            : active.content}
+                                        <div className="flex flex-col gap-2">
+                                            <p><strong>Departure:</strong> {new Date(active.startDate).toLocaleDateString()}</p>
+                                            <p><strong>Return:</strong> {new Date(active.endDate).toLocaleDateString()}</p>
+                                            <p><strong>Route:</strong> {active.flyFrom} → {active.flyTo}</p>
+                                            <p><strong>Price:</strong> {active.price} {active.currency}</p>
+                                        </div>
                                     </motion.div>
                                 </div>
                             </div>
@@ -140,75 +139,79 @@ export function ExpandableCard() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
-                {trackers?.map((tracker, index) => (
-                    <motion.div
-                        layoutId={`card-${tracker.id}-${id}`}
-                        key={tracker.id}
-                        onClick={() => setActive(tracker)}
-                        className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
-                    >
-                        <div className="flex flex-col w-full h-full overflow-hidden">
-                            <motion.div layoutId={`image-${tracker.id}-${id}`}
-                                        className="relative rounded-2xl overflow-hidden h-full w-full">
-                                <img
-                                    src={tracker.src}
-                                    alt={tracker.title}
-                                    className="h-full w-full object-cover object-top"
-                                />
-                                {/* Overlay Container */}
-                                <div className="absolute bottom-0 w-full h-34">
+            {isLoading ? (
+                <div className="text-center py-10">Loading your flight trackers...</div>
+            ) : (
+                <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
+                    {cards?.map((card) => (
+                        <motion.div
+                            layoutId={`card-${card.id}-${id}`}
+                            key={card.id}
+                            onClick={() => setActive(card)}
+                            className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
+                        >
+                            <div className="flex flex-col w-full h-full overflow-hidden">
+                                <motion.div layoutId={`image-${card.id}-${id}`}
+                                            className="relative rounded-2xl overflow-hidden h-full w-full">
+                                    <img
+                                        src={card.srcImage}
+                                        alt={`${card.departureMunicipality} to ${card.destinationMunicipality}`}
+                                        className="h-full w-full object-cover object-top"
+                                    />
+                                    {/* Overlay Container */}
+                                    <div className="absolute bottom-0 w-full h-34">
 
-                                    {/* Blur Background */}
-                                    <div className="w-full h-full absolute inset-0 backdrop-blur-md mask-to-t"/>
+                                        {/* Blur Background */}
+                                        <div className="w-full h-full absolute inset-0 backdrop-blur-md mask-to-t"/>
 
 
-                                    {/* Text Content */}
-                                    <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
-                                        {/* Left text content */}
-                                        <div className="flex flex-col">
-                                            <div className="flex">
-                                                <h3 className="font-bold pr-2">
-                                                    {tracker.flyFrom}
-                                                </h3>
-                                                <PlaneTakeoff/>
+                                        {/* Text Content */}
+                                        <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
+                                            {/* Left text content */}
+                                            <div className="flex flex-col">
+                                                <div className="flex">
+                                                    <h3 className="font-bold pr-2">
+                                                        {card.flyFrom}
+                                                    </h3>
+                                                    <PlaneTakeoff/>
+                                                </div>
+
+                                                <span className="text-xs">
+                                                    {card.departureMunicipality}
+                                                </span>
+
+                                                <span className="text-muted-foreground text-xs">
+                                                    {new Date(card.startDate).toLocaleDateString()}
+                                                </span>
                                             </div>
 
-                                            <span className="text-xs">
-                                                Copenhagen
-                                            </span>
+                                            {/* Right text content */}
+                                            <div className="flex flex-col text-right">
+                                                <div className="flex justify-end">
+                                                    <PlaneLanding/>
+                                                    <h3 className="font-bold pl-2">
+                                                        {card.flyTo}
+                                                    </h3>
+                                                </div>
 
-                                            <span className="text-muted-foreground text-xs">
-                                                {tracker.startDate}
-                                            </span>
-                                        </div>
+                                                <span className="text-xs">
+                                                    {card.destinationMunicipality}
+                                                </span>
 
-                                        {/* Right text content */}
-                                        <div className="flex flex-col text-right">
-                                            <div className="flex justify-end">
-                                                <PlaneLanding/>
-                                                <h3 className="font-bold pl-2">
-                                                    {tracker.flyTo}
-                                                </h3>
+                                                <span className="text-muted-foreground text-xs">
+                                                    {new Date(card.endDate).toLocaleDateString()}
+                                                </span>
                                             </div>
 
-                                            <span className="text-xs">
-                                                New York
-                                            </span>
-
-                                            <span className="text-muted-foreground text-xs">
-                                                {tracker.endDate}
-                                            </span>
                                         </div>
-
                                     </div>
-                                </div>
 
-                            </motion.div>
-                        </div>
-                    </motion.div>
-                ))}
-            </ul>
+                                </motion.div>
+                            </div>
+                        </motion.div>
+                    ))}
+                </ul>
+            )}
         </>
     );
 }

@@ -17,10 +17,10 @@ export const flightTrackerSchema = z.object({
     price: z.number(),
     adults: z.number().min(1),
     children: z.number().min(0),
-    layover: z.number().min(0),
+    layovers: z.number().min(0),
     currency: z.string().min(3).max(3),
     tripTypeId: z.number(),
-    ticketClassId: z.number(),
+    ticketClassCode: z.string(),
 });
 
 export function useSearchBarState() {
@@ -36,7 +36,7 @@ export function useSearchBarState() {
     const [numAdults, setNumAdults] = useState(1);
     const [numChildren, setNumChildren] = useState(0);
     const [numLayovers, setNumLayovers] = useState(0);
-    const [ticketClass, setTicketClass] = useState(1);
+    const [ticketClass, setTicketClass] = useState("M");
     const [price, setPrice] = useState("");
     const [currency, setCurrency] = useState("DKK")
 
@@ -66,7 +66,7 @@ export function useSearchBarState() {
         setNumAdults(1);
         setNumChildren(0);
         setNumLayovers(0);
-        setTicketClass(1);
+        setTicketClass("M");
         clearSection();
     }, [clearSection]);
 
@@ -84,10 +84,10 @@ export function useSearchBarState() {
             price,
             adults: numAdults,
             children: numChildren,
-            layover: numLayovers,
+            layovers: numLayovers,
             currency,
             tripTypeId: tripTypeNameToId[tripType],
-            ticketClassId: ticketClass,
+            ticketClassCode: ticketClass,
         };
 
         const result = flightTrackerSchema.safeParse(payload);

@@ -1,10 +1,9 @@
 import { api } from "~/trpc/react";
-import { dtoToCard } from "~/lib/mappers/flightTrackers";
 
 export function useFlightTrackerCards() {
-    const { data, isLoading, error } = api.flightTrackers.getAll.useQuery();
+    const { data, isLoading, error } = api.flightTrackers.getCards.useQuery();
     return {
-        cards: data?.map(dtoToCard) ?? [],
+        cards: data ?? [],
         isLoading,
         error,
     };

@@ -18,10 +18,10 @@ export const flight_trackers = pgTable('flight_trackers', {
         .references(() => users.id, { onDelete: "cascade" }),
     fly_from: text('fly_from')
         .notNull()
-        .references(() => airports.iata_code, { onDelete: "cascade" }),
+        .references(() => airports.iataCode, { onDelete: "cascade" }),
     fly_to: text('fly_to')
         .notNull()
-        .references(() => airports.iata_code, { onDelete: "cascade" }),
+        .references(() => airports.iataCode, { onDelete: "cascade" }),
     start_date: timestamp('start_date', { withTimezone: true })
         .notNull(),
     end_date: timestamp('end_date', { withTimezone: true })
@@ -41,9 +41,9 @@ export const flight_trackers = pgTable('flight_trackers', {
         .notNull(),
     children: integer('children')
         .notNull(),
-    ticket_class_id: integer('ticket_class_id')
+    ticket_class_code: text('ticket_class_code')
         .notNull()
-        .references(() => ticket_classes.id, { onDelete: "cascade" }),
+        .references(() => ticket_classes.code, { onDelete: "cascade" }),
     expired_at: timestamp('expired_at', { withTimezone:true }),
     created_at: timestamp('created_at', { withTimezone:true })
         .defaultNow()
