@@ -24,5 +24,4 @@ export const flightTrackersRouter = createTRPCRouter({
 
             return await getFlightTrackersForUser(ctx.userID)
         })
-
 });
