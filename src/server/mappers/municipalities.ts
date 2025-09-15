@@ -1,9 +1,9 @@
-import type {MunicipalityDTO} from "~/server/dto/municipality";
+import type {MunicipalityDTO} from "~/server/dto/municipalities";
 
 
 export function toMunicipalityDTO(row: {
     name: string,
-    isoCountry: string;
+    isoCountry: string,
 }): MunicipalityDTO {
     return {
         name: row.name,
