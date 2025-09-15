@@ -1,4 +1,6 @@
 import type {FlightTrackerDTO} from "~/server/dto/flightTrackers";
+import type {MunicipalityDTO} from "~/server/dto/municipalities";
+import type {DestinationImageDTO} from "~/server/dto/destination_images";
 
 type Card = {
     flyFrom: string;
@@ -13,15 +15,20 @@ type Card = {
     flightLink: string | null;
 };
 
-export function dtoToCard(flightDTO: FlightTrackerDTO): Card {
+export function dtoToCard(
+    flightDTO: FlightTrackerDTO,
+    departureMunicipalityDTO: MunicipalityDTO,
+    destinationMunicipalityDTO: MunicipalityDTO,
+    destinationImageDTO: DestinationImageDTO
+): Card {
     return {
         flyFrom: flightDTO.flyFrom,
         flyTo: flightDTO.flyTo,
         startDate: flightDTO.startDate,
         endDate: flightDTO.endDate,
-        departureMunicipality: "x", // TODO: Pull the municipality
-        destinationMunicipality: "x", // TODO: Pull the municipality
-        srcImage: "x", // TODO: pull from destination_images if available
+        departureMunicipality: departureMunicipalityDTO.name,
+        destinationMunicipality: destinationMunicipalityDTO.name,
+        srcImage: destinationImageDTO.url,
         price: flightDTO.price,
         currency: flightDTO.currency,
         flightLink: `/flight-tracker/${flightDTO.id}`,
