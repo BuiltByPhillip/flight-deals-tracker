@@ -1,6 +1,7 @@
 import type {FlightTrackerDTO} from "~/server/dto/flightTrackers";
 import type {MunicipalityDTO} from "~/server/dto/municipalities";
 import type {DestinationImageDTO} from "~/server/dto/destination_images";
+import type {ShortLinksDTO} from "~/server/dto/short_links";
 
 type Card = {
     flyFrom: string;
@@ -19,7 +20,8 @@ export function dtoToCard(
     flightDTO: FlightTrackerDTO,
     departureMunicipalityDTO: MunicipalityDTO,
     destinationMunicipalityDTO: MunicipalityDTO,
-    destinationImageDTO: DestinationImageDTO
+    destinationImageDTO: DestinationImageDTO,
+    shortLinkDTO: ShortLinksDTO,
 ): Card {
     return {
         flyFrom: flightDTO.flyFrom,
@@ -31,6 +33,6 @@ export function dtoToCard(
         srcImage: destinationImageDTO.url,
         price: flightDTO.price,
         currency: flightDTO.currency,
-        flightLink: `/flight-tracker/${flightDTO.id}`,
+        flightLink: `https://flightmafia.com/${shortLinkDTO.slug}`,
     };
 }
