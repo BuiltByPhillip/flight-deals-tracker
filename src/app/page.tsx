@@ -14,7 +14,7 @@ export default async function Home() {
                 <section id="home">
                     <HeroSection/>
                 </section>
-                <div className="px-4 py-4 sm:px-8 sm:py-8 md:px-20 md:py-16">
+                <div className="px-4 py-4 sm:px-8 sm:py-8 md:px-20 lg:px-30 xl:px-60 md:py-16">
                     <section id="flight-trackers">
                         <FlightTrackerSection/>
                     </section>
