@@ -25,6 +25,7 @@ export const flightTrackerSchema = z.object({
 
 export function useSearchBarState() {
     const { isSignedIn } = useUser();
+    const utils = api.useUtils();
     const createFlightTracker = api.flightTrackers.create.useMutation();
 
     const [departureAirport, setDepartureAirport] = useState<string | null>(null);
@@ -103,6 +104,8 @@ export function useSearchBarState() {
             onSuccess: () => {
                 resetSearchState();
                 toast("Flight tracker was successfully saved!");
+                // Invalidate and refetch the cards query to show new card
+                utils.flightTrackers.getCards.invalidate();
                 onSuccess?.();
             },
             onError: (error) => {

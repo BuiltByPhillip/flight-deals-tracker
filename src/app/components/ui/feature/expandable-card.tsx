@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { useOutsideClick } from "~/app/hooks/useOutsideClick";
 import {PlaneLanding, PlaneTakeoff} from "lucide-react";
 import {useUser} from "@clerk/nextjs";
@@ -10,13 +10,15 @@ import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 
 export function ExpandableCard() {
     const { isSignedIn } = useUser();
-    const { cards, isLoading } = useFlightTrackerCards();
+    const { cards, isLoading, newlyAddedCards } = useFlightTrackerCards();
 
     const [active, setActive] = useState<Card | null>(
         null
     );
     const id = useId();
     const ref = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLUListElement>(null);
+    const isInView = useInView(containerRef, { once: true, amount: 0.2 });
 
     useEffect(() => {
         function onKeyDown(event: KeyboardEvent) {
@@ -142,14 +144,31 @@ export function ExpandableCard() {
             {isLoading ? (
                 <div className="text-center py-10">Loading your flight trackers...</div>
             ) : (
-                <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
-                    {cards?.map((card) => (
-                        <motion.div
-                            layoutId={`card-${card.id}-${id}`}
-                            key={card.id}
-                            onClick={() => setActive(card)}
-                            className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
-                        >
+                <ul ref={containerRef} className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
+                    {cards?.map((card, index) => {
+                        const isNewCard = newlyAddedCards.has(card.id);
+                        return (
+                            <motion.div
+                                key={`wrapper-${card.id}`}
+                                initial={{ opacity: 0, y: 60, scale: 0.8 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                whileHover={{
+                                    y: -8,
+                                    scale: 1.02,
+                                    transition: { duration: 0.2, ease: "easeOut" }
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: [0.25, 0.46, 0.45, 0.94],
+                                    delay: isNewCard ? 0 : index * 0.15
+                                }}
+                            >
+                                <motion.div
+                                    layoutId={`card-${card.id}-${id}`}
+                                    key={card.id}
+                                    onClick={() => setActive(card)}
+                                    className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
+                                >
                             <div className="flex flex-col w-full h-full overflow-hidden">
                                 <motion.div layoutId={`image-${card.id}-${id}`}
                                             className="relative rounded-2xl overflow-hidden h-full w-full">
@@ -208,8 +227,10 @@ export function ExpandableCard() {
 
                                 </motion.div>
                             </div>
-                        </motion.div>
-                    ))}
+                                </motion.div>
+                            </motion.div>
+                        );
+                    })}
                 </ul>
             )}
         </>
