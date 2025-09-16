@@ -23,7 +23,7 @@ export function HowItWorksSection() {
     const IconComponent = step.icon;
     return (
       <div className="w-72 flex flex-col items-center gap-6 text-center lg:text-center">
-        <div className="w-16 h-16 bg-green-500 rounded-2xl outline outline-1 outline-offset-[-1px] outline-white/10 backdrop-blur-md flex items-center justify-center">
+        <div className="w-16 h-16 bg-brand rounded-2xl outline outline-1 outline-offset-[-1px] outline-white/10 backdrop-blur-md flex items-center justify-center">
           <IconComponent className="w-8 h-8 text-neutral-900" />
         </div>
         <div className="flex flex-col gap-1">
@@ -40,16 +40,16 @@ export function HowItWorksSection() {
     <div className="mx-4 sm:mx-8 md:mx-16 mb-16">
       <div className="max-w-[1280px] px-4 sm:px-8 md:px-16 lg:px-28 py-16 relative bg-neutral-900 rounded-3xl overflow-hidden mx-auto">
         {/* Background decorative elements */}
-        <div className="absolute w-96 h-52 left-[808px] top-[-43px] opacity-5 bg-green-500/10 rounded-full blur-3xl" />
-        <div className="absolute w-96 h-52 left-[-303px] top-[-100px] opacity-5 bg-green-500/10 rounded-full blur-3xl" />
-        <div className="absolute w-80 h-40 left-[80px] top-[306px] opacity-5 bg-green-500/10 rounded-full blur-3xl" />
+        <div className="absolute w-96 h-52 left-[808px] top-[-43px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
+        <div className="absolute w-96 h-52 left-[-303px] top-[-100px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
+        <div className="absolute w-80 h-40 left-[80px] top-[306px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
 
         <div className="flex flex-col items-center gap-14">
           {/* Header */}
           <div className="text-center">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans leading-[48px] mb-3">
               <span className="text-white">How </span>
-              <span className="text-green-500">FlightMafia</span>
+              <span className="text-brand">FlightMafia</span>
               <span className="text-white"> Works</span>
             </h2>
             <p className="max-w-[556px] text-white font-sans leading-relaxed px-4">
@@ -86,12 +86,12 @@ export function HowItWorksSection() {
               {/* Plane Icons */}
               <div className="absolute top-[24px] left-[348px] z-20">
                 <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
-                  <Plane className="w-6 h-6 text-green-500 rotate-45" />
+                  <Plane className="w-6 h-6 text-brand rotate-45" />
                 </div>
               </div>
               <div className="absolute top-[24px] left-[741px] z-20">
                 <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
-                  <Plane className="w-6 h-6 text-green-500 rotate-45" />
+                  <Plane className="w-6 h-6 text-brand rotate-45" />
                 </div>
               </div>
             </div>

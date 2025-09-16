@@ -23,7 +23,7 @@ export function FooterSection() {
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 relative">
-                <div className="w-6 h-6 absolute top-1 left-1 border-2 border-green-500 rounded-sm" />
+                <div className="w-6 h-6 absolute top-1 left-1 border-2 border-brand rounded-sm" />
               </div>
               <div className="text-black text-2xl font-bold font-sans">
                 FLIGHTMAFIA
@@ -43,7 +43,7 @@ export function FooterSection() {
                   <a
                     key={item}
                     href="#"
-                    className="text-black font-sans capitalize leading-tight cursor-pointer hover:text-green-500 transition-colors"
+                    className="text-black font-sans capitalize leading-tight cursor-pointer hover:text-brand transition-colors"
                   >
                     {item}
                   </a>
