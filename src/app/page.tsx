@@ -14,14 +14,17 @@ export default async function Home() {
                 <section id="home">
                     <HeroSection/>
                 </section>
-                <section id="flight-trackers">
-                    <FlightTrackerSection/>
-                </section>
-                <section id="how-it-works">
-                    <HowItWorksSection/>
-                </section>
+                <div className="px-4 py-4 sm:px-8 sm:py-8 md:px-60 md:py-16">
+                    <section id="flight-trackers">
+                        <FlightTrackerSection/>
+                    </section>
+                    <section id="how-it-works">
+                        <HowItWorksSection/>
+                    </section>
+                </div>
+
                 <FooterSection/>
-			</main>
-		</HydrateClient>
-	);
+            </main>
+        </HydrateClient>
+    );
 }

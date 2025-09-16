@@ -28,7 +28,7 @@ export function HowItWorksSection() {
         </div>
         <div className="flex flex-col gap-1">
           <h3 className="text-white text-2xl sm:text-3xl font-bold font-sans leading-9">{step.title}</h3>
-          <p className="text-white font-sans leading-relaxed max-w-72 mx-auto lg:mx-0">
+          <p className="text-muted-foreground font-sans leading-relaxed max-w-72 mx-auto lg:mx-0">
             {step.description}
           </p>
         </div>
@@ -37,23 +37,19 @@ export function HowItWorksSection() {
   };
 
   return (
-    <div className="mx-4 sm:mx-8 md:mx-16 mb-16">
-      <div className="max-w-[1280px] px-4 sm:px-8 md:px-16 lg:px-28 py-16 relative bg-neutral-900 rounded-3xl overflow-hidden mx-auto">
-        {/* Background decorative elements */}
-        <div className="absolute w-96 h-52 left-[808px] top-[-43px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
-        <div className="absolute w-96 h-52 left-[-303px] top-[-100px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
-        <div className="absolute w-80 h-40 left-[80px] top-[306px] opacity-5 bg-brand/10 rounded-full blur-3xl" />
-
+    <div>
+      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-28 py-16 relative bg-neutral-900 rounded-3xl overflow-hidden mx-auto">
         <div className="flex flex-col items-center gap-14">
           {/* Header */}
           <div className="text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans leading-[48px] mb-3">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans leading-[48px]">
               <span className="text-white">How </span>
               <span className="text-brand">FlightMafia</span>
               <span className="text-white"> Works</span>
             </h2>
-            <p className="max-w-[556px] text-white font-sans leading-relaxed px-4">
-              Track flight prices effortlessly and get notified when your dream trip becomes affordable. Set your preferences once and let us handle the rest.
+            <p className="text-muted-foreground font-sans leading-relaxed px-4 pt-2">
+              Track flight prices effortlessly and get notified when <br/> your dream trip becomes affordable. Set your <br/> preferences
+              once and let us handle the rest.
             </p>
           </div>
 

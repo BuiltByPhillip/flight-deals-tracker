@@ -142,7 +142,7 @@ export function ExpandableCard() {
             {isLoading ? (
                 <div className="text-center py-10">Loading your flight trackers...</div>
             ) : (
-                <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
+                <ul className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl mx-auto gap-10">
                     {cards?.map((card) => (
                         <motion.div
                             layoutId={`card-${card.id}-${id}`}
