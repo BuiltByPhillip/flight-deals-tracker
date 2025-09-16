@@ -84,12 +84,12 @@ export function HowItWorksSection() {
               <div className="absolute top-8 left-[611px] w-52 h-0 border-t-2 border-dashed border-white z-10" />
 
               {/* Plane Icons */}
-              <div className="absolute top-[24px] left-[348px] z-20">
+              <div className="absolute top-[17px] left-[320px] z-20">
                 <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
                   <Plane className="w-6 h-6 text-brand rotate-45" />
                 </div>
               </div>
-              <div className="absolute top-[24px] left-[741px] z-20">
+              <div className="absolute top-[17px] left-[700px] z-20">
                 <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
                   <Plane className="w-6 h-6 text-brand rotate-45" />
                 </div>
