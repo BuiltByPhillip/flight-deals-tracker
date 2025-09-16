@@ -4,13 +4,23 @@ import { SearchBarDesktop } from "~/app/components/ui/feature/search-bar/search-
 import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
 import {HeroSection} from "~/app/components/ui/feature/sections/hero-section";
 import {FlightTrackerSection} from "~/app/components/ui/feature/sections/flight-tracker-section";
+import {HowItWorksSection} from "~/app/components/ui/feature/sections/how-it-works-section";
+import {FooterSection} from "~/app/components/ui/feature/sections/footer-section";
 
 export default async function Home() {
 	return (
 		<HydrateClient>
 			<main className="min-h-screen bg-foreground text-foreground scroll-smooth">
-                <HeroSection/>
-                <FlightTrackerSection/>
+                <section id="home">
+                    <HeroSection/>
+                </section>
+                <section id="flight-trackers">
+                    <FlightTrackerSection/>
+                </section>
+                <section id="how-it-works">
+                    <HowItWorksSection/>
+                </section>
+                <FooterSection/>
 			</main>
 		</HydrateClient>
 	);

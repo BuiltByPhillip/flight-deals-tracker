@@ -13,9 +13,10 @@ export function HeaderDesktop() {
     const { isSignedIn } = useUser()
 
     const navItems = [
-        { label: "Home", href: "/" },
-        { label: "Flight Alerts", href: "/alerts", requiresAuth: true},
-        { label: "About", href: "/about"}
+        { label: "Home", href: "#home" },
+        { label: "Flight Trackers", href: "#flight-trackers"},
+        { label: "How it Works", href: "#how-it-works"},
+        { label: "Flight Alerts", href: "/alerts", requiresAuth: true}
     ];
 
     return (

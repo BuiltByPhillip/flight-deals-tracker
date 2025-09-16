@@ -26,9 +26,10 @@ export function HeaderMobile() {
     const { isSignedIn } = useUser()
 
     const navItems = [
-        { label: "Home", href: "/" },
-        { label: "Flight Alerts", href: "/alerts", requiresAuth: true},
-        { label: "About", href: "/about"}
+        { label: "Home", href: "#home" },
+        { label: "Flight Trackers", href: "#flight-trackers"},
+        { label: "How it Works", href: "#how-it-works"},
+        { label: "Flight Alerts", href: "/alerts", requiresAuth: true}
     ];
 
     return (
@@ -61,28 +62,70 @@ export function HeaderMobile() {
                         <SheetContent className="w-[400px] sm:w-[540px]">
                             <DialogTitle title={WEBSITE_NAME}></DialogTitle>
                             <SheetHeader>
-                                <div className="grid grid-cols-1 gap-4 px-7">
-                                    <SignedOut>
-                                        <SignInButton mode="modal">
-                                            <Button
-                                                variant="outline"
-                                                className="col-span-1 rounded-full py-5"
-                                            >
-                                                Login
-                                            </Button>
-                                        </SignInButton>
-                                        <SignUpButton mode="modal">
-                                            <Button
-                                                variant="default"
-                                                className="col-span-1 rounded-full py-5"
-                                            >
-                                                Create login
-                                            </Button>
-                                        </SignUpButton>
-                                    </SignedOut>
-                                    <SignedIn>
-                                        <UserButton/>
-                                    </SignedIn>
+                                <div className="flex flex-col gap-6 px-7">
+                                    {/* Navigation Menu */}
+                                    <nav className="flex flex-col gap-3">
+                                        {navItems.map((item) => {
+                                            if (item.requiresAuth && !isSignedIn) return null;
+
+                                            // If it's an anchor link (starts with #), handle smooth scroll
+                                            if (item.href.startsWith('#')) {
+                                                const elementId = item.href.substring(1);
+                                                return (
+                                                    <Button
+                                                        key={item.href}
+                                                        variant="outline"
+                                                        className="justify-start rounded-full py-5"
+                                                        onClick={() => {
+                                                            const element = document.getElementById(elementId);
+                                                            if (element) {
+                                                                element.scrollIntoView({
+                                                                    behavior: 'smooth',
+                                                                    block: 'start'
+                                                                });
+                                                            }
+                                                        }}
+                                                    >
+                                                        {item.label}
+                                                    </Button>
+                                                );
+                                            }
+
+                                            // Otherwise, use regular link
+                                            return (
+                                                <Button key={item.href} variant="outline" asChild className="justify-start rounded-full py-5">
+                                                    <a href={item.href}>
+                                                        {item.label}
+                                                    </a>
+                                                </Button>
+                                            );
+                                        })}
+                                    </nav>
+
+                                    {/* Auth Buttons */}
+                                    <div className="flex flex-col gap-4">
+                                        <SignedOut>
+                                            <SignInButton mode="modal">
+                                                <Button
+                                                    variant="outline"
+                                                    className="col-span-1 rounded-full py-5"
+                                                >
+                                                    Login
+                                                </Button>
+                                            </SignInButton>
+                                            <SignUpButton mode="modal">
+                                                <Button
+                                                    variant="default"
+                                                    className="col-span-1 rounded-full py-5"
+                                                >
+                                                    Create login
+                                                </Button>
+                                            </SignUpButton>
+                                        </SignedOut>
+                                        <SignedIn>
+                                            <UserButton/>
+                                        </SignedIn>
+                                    </div>
                                 </div>
                             </SheetHeader>
                         </SheetContent>
