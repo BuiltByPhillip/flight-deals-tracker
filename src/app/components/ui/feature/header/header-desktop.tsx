@@ -16,7 +16,6 @@ export function HeaderDesktop() {
         { label: "Home", href: "#home" },
         { label: "Flight Trackers", href: "#flight-trackers"},
         { label: "How it Works", href: "#how-it-works"},
-        { label: "Flight Alerts", href: "/alerts", requiresAuth: true}
     ];
 
     return (
