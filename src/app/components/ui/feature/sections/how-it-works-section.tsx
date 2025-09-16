@@ -1,4 +1,5 @@
-import { MapPin, DollarSign, Bell, Plane } from "lucide-react";
+import { MapPin, DollarSign, Bell } from "lucide-react";
+import { DashedLineWithPlane } from "~/app/components/ui/feature/dashed-line-with-plane";
 
 export function HowItWorksSection() {
   const steps = [
@@ -37,8 +38,8 @@ export function HowItWorksSection() {
   };
 
   return (
-    <div>
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-28 py-16 relative bg-neutral-900 rounded-3xl overflow-hidden mx-auto">
+    <div className="w-full">
+      <div className="w-full px-4 sm:px-6 xl:px-28 py-16 relative bg-neutral-900 rounded-3xl overflow-hidden mx-auto">
         <div className="flex flex-col items-center gap-14">
           {/* Header */}
           <div className="text-center">
@@ -58,37 +59,45 @@ export function HowItWorksSection() {
             {/* Mobile: Vertical Layout */}
             <div className="flex flex-col items-center gap-12 lg:hidden">
               {steps.map((step, index) => (
-                <div key={index}>
+                <div key={index} className="flex flex-col items-center">
                   <StepCard step={step} index={index} />
                   {index < steps.length - 1 && (
-                    <div className="flex justify-center mt-12">
-                      <div className="w-0.5 h-12 bg-white/30" />
+                    <div className="mt-12">
+                      <DashedLineWithPlane
+                        size="md"
+                        orientation="vertical"
+                      />
                     </div>
                   )}
                 </div>
               ))}
             </div>
 
-            {/* Desktop: Horizontal Layout */}
-            <div className="hidden lg:flex lg:justify-between lg:items-start relative">
-              {steps.map((step, index) => (
-                <StepCard key={index} step={step} index={index} />
-              ))}
-
-              {/* Connecting Lines */}
-              <div className="absolute top-8 left-[232px] w-52 h-0 border-t-2 border-dashed border-white z-10" />
-              <div className="absolute top-8 left-[611px] w-52 h-0 border-t-2 border-dashed border-white z-10" />
-
-              {/* Plane Icons */}
-              <div className="absolute top-[17px] left-[320px] z-20">
-                <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
-                  <Plane className="w-6 h-6 text-brand rotate-45" />
-                </div>
+            {/* Desktop: Grid Layout */}
+            <div className="hidden lg:grid lg:grid-cols-5 lg:items-start lg:gap-0">
+              {/* Step 1 */}
+              <div className="flex justify-center">
+                {steps[0] && <StepCard step={steps[0]} index={0} />}
               </div>
-              <div className="absolute top-[17px] left-[700px] z-20">
-                <div className="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center">
-                  <Plane className="w-6 h-6 text-brand rotate-45" />
-                </div>
+
+              {/* Line 1 */}
+              <div className="flex items-center justify-center pt-8">
+                <DashedLineWithPlane size="lg" orientation="horizontal" />
+              </div>
+
+              {/* Step 2 */}
+              <div className="flex justify-center">
+                {steps[1] && <StepCard step={steps[1]} index={1} />}
+              </div>
+
+              {/* Line 2 */}
+              <div className="flex items-center justify-center pt-8">
+                <DashedLineWithPlane size="lg" orientation="horizontal" />
+              </div>
+
+              {/* Step 3 */}
+              <div className="flex justify-center">
+                {steps[2] && <StepCard step={steps[2]} index={2} />}
               </div>
             </div>
           </div>
