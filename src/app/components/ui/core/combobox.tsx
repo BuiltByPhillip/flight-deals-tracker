@@ -49,15 +49,21 @@ export function Combobox({
     const [filteredOptions, setFilteredOptions] = React.useState<{ iata: string; municipality: string; name: string; }[]>([]);
     const [focusedIndex, setFocusedIndex] = React.useState(0);
     const [isKeyboardNav, setIsKeyboardNav] = React.useState(false);
+    const [searchInput, setSearchInput] = React.useState("");
 
     const { data: airports, isLoading, error } = api.airports.getFiltered.useQuery();
 
-    // When data loads, set full list
+    // Don't show any options initially - only when user types
     React.useEffect(() => {
-        if (airports) {
-            setFilteredOptions(airports.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
+        if (airports && searchInput.trim().length > 0) {
+            const filtered = airports.filter((a) =>
+                `${a.name} ${a.iata}`.toLowerCase().includes(searchInput.toLowerCase())
+            ).slice(0, 10); // Limit to 10 results
+            setFilteredOptions(filtered.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
+        } else {
+            setFilteredOptions([]);
         }
-    }, [airports]);
+    }, [airports, searchInput]);
 
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -71,12 +77,8 @@ export function Combobox({
 
     const handleSearch = (input: string) => {
         setIsKeyboardNav(false);
-        if (!airports) return;
-        // TODO Get back to this, to make sure we are searching in a good way
-        const filtered = airports.filter((a) =>
-            `${a.name} ${a.iata}`.toLowerCase().includes(input.toLowerCase())
-        );
-        setFilteredOptions(filtered.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
+        setSearchInput(input);
+        // Filtering is now handled in useEffect above
     };
 
     const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -117,13 +119,15 @@ export function Combobox({
 
     // This is necessary for the list to work. And we have to use: useEffect since we are controlling the open/close state from the parent component
     React.useEffect(() => {
-        if (isOpen && airports) {
-            setFilteredOptions(airports.map((a) => ({ iata: a.iata, municipality: a.municipality, name: a.name })));
+        if (isOpen) {
             setFocusedIndex(0);
             requestAnimationFrame(() => virtualizer.measure());
             if (onOpenChange) {
                 onOpenChange(true);
             } // 🔁 ensure parent stays synced
+        } else {
+            // Clear search input when popover closes
+            setSearchInput("");
         }
     }, [isOpen, airports]);
 
@@ -189,7 +193,7 @@ export function Combobox({
                         onMouseMove={() => setIsKeyboardNav(false)}
                     >
                         <CommandEmpty>
-                            {isLoading ? "Loading..." : "No results found."}
+                            {isLoading ? "Loading..." : searchInput.trim().length === 0 ? "Start typing to search airports..." : "No results found."}
                         </CommandEmpty>
                         <CommandGroup>
                             <div
