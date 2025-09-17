@@ -148,87 +148,14 @@ export function ExpandableCard() {
                     {cards?.map((card, index) => {
                         const isNewCard = newlyAddedCards.has(card.id);
                         return (
-                            <motion.div
-                                key={`wrapper-${card.id}`}
-                                initial={{ opacity: 0, y: 60, scale: 0.8 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                whileHover={{
-                                    y: -8,
-                                    scale: 1.02,
-                                    transition: { duration: 0.2, ease: "easeOut" }
-                                }}
-                                transition={{
-                                    duration: 0.6,
-                                    ease: [0.25, 0.46, 0.45, 0.94],
-                                    delay: isNewCard ? 0 : index * 0.15
-                                }}
-                            >
-                                <motion.div
-                                    layoutId={`card-${card.id}-${id}`}
-                                    key={card.id}
-                                    onClick={() => setActive(card)}
-                                    className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
-                                >
-                            <div className="flex flex-col w-full h-full overflow-hidden">
-                                <motion.div layoutId={`image-${card.id}-${id}`}
-                                            className="relative rounded-2xl overflow-hidden h-full w-full">
-                                    <img
-                                        src={card.srcImage}
-                                        alt={`${card.departureMunicipality} to ${card.destinationMunicipality}`}
-                                        className="h-full w-full object-cover object-top"
-                                    />
-                                    {/* Overlay Container */}
-                                    <div className="absolute bottom-0 w-full h-34">
-
-                                        {/* Blur Background */}
-                                        <div className="w-full h-full absolute inset-0 backdrop-blur-md mask-to-t"/>
-
-
-                                        {/* Text Content */}
-                                        <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
-                                            {/* Left text content */}
-                                            <div className="flex flex-col">
-                                                <div className="flex">
-                                                    <h3 className="font-bold pr-2">
-                                                        {card.flyFrom}
-                                                    </h3>
-                                                    <PlaneTakeoff/>
-                                                </div>
-
-                                                <span className="text-xs">
-                                                    {card.departureMunicipality}
-                                                </span>
-
-                                                <span className="text-muted-foreground text-xs">
-                                                    {new Date(card.startDate).toLocaleDateString()}
-                                                </span>
-                                            </div>
-
-                                            {/* Right text content */}
-                                            <div className="flex flex-col text-right">
-                                                <div className="flex justify-end">
-                                                    <PlaneLanding/>
-                                                    <h3 className="font-bold pl-2">
-                                                        {card.flyTo}
-                                                    </h3>
-                                                </div>
-
-                                                <span className="text-xs">
-                                                    {card.destinationMunicipality}
-                                                </span>
-
-                                                <span className="text-muted-foreground text-xs">
-                                                    {new Date(card.endDate).toLocaleDateString()}
-                                                </span>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                </motion.div>
-                            </div>
-                                </motion.div>
-                            </motion.div>
+                            <FlightTrackerCard
+                                key={card.id}
+                                card={card}
+                                index={index}
+                                isNewCard={isNewCard}
+                                id={id}
+                                setActive={setActive}
+                            />
                         );
                     })}
                 </ul>
@@ -236,6 +163,99 @@ export function ExpandableCard() {
         </>
     );
 }
+
+const FlightTrackerCard = ({ card, index, isNewCard, id, setActive }: {
+    card: Card;
+    index: number;
+    isNewCard: boolean;
+    id: string;
+    setActive: (card: Card) => void;
+}) => {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const isInView = useInView(cardRef, { once: true, amount: 0.3 });
+
+    return (
+        <motion.div
+            ref={cardRef}
+            key={`wrapper-${card.id}`}
+            initial={{ opacity: 0, y: 60, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 60, scale: 0.8 }}
+            whileHover={{
+                y: -8,
+                scale: 1.02,
+                transition: { duration: 0.2, ease: "easeOut" }
+            }}
+            transition={{
+                duration: 0.6,
+                ease: [0.25, 0.46, 0.45, 0.94],
+                delay: isNewCard ? 0 : index * 0.15
+            }}
+        >
+            <motion.div
+                layoutId={`card-${card.id}-${id}`}
+                key={card.id}
+                onClick={() => setActive(card)}
+                className="flex flex-col rounded-xl cursor-pointer h-90 w-90"
+            >
+                <div className="flex flex-col w-full h-full overflow-hidden">
+                    <motion.div layoutId={`image-${card.id}-${id}`}
+                                className="relative rounded-2xl overflow-hidden h-full w-full">
+                        <img
+                            src={card.srcImage}
+                            alt={`${card.departureMunicipality} to ${card.destinationMunicipality}`}
+                            className="h-full w-full object-cover object-top"
+                        />
+                        {/* Overlay Container */}
+                        <div className="absolute bottom-0 w-full h-34">
+
+                            {/* Blur Background */}
+                            <div className="w-full h-full absolute inset-0 backdrop-blur-md mask-to-t"/>
+
+                            {/* Text Content */}
+                            <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
+                                {/* Left text content */}
+                                <div className="flex flex-col">
+                                    <div className="flex">
+                                        <h3 className="font-bold pr-2">
+                                            {card.flyFrom}
+                                        </h3>
+                                        <PlaneTakeoff/>
+                                    </div>
+
+                                    <span className="text-xs">
+                                        {card.departureMunicipality}
+                                    </span>
+
+                                    <span className="text-muted-foreground text-xs">
+                                        {new Date(card.startDate).toLocaleDateString()}
+                                    </span>
+                                </div>
+
+                                {/* Right text content */}
+                                <div className="flex flex-col text-right">
+                                    <div className="flex justify-end">
+                                        <PlaneLanding/>
+                                        <h3 className="font-bold pl-2">
+                                            {card.flyTo}
+                                        </h3>
+                                    </div>
+
+                                    <span className="text-xs">
+                                        {card.destinationMunicipality}
+                                    </span>
+
+                                    <span className="text-muted-foreground text-xs">
+                                        {new Date(card.endDate).toLocaleDateString()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </motion.div>
+        </motion.div>
+    );
+};
 
 export const CloseIcon = () => {
     return (
