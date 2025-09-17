@@ -2,9 +2,11 @@ import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} fr
 import Image from "next/image";
 import {WEBSITE_NAME} from "~/lib/constants";
 import {TextScramble} from "~/app/components/ui/effects/text-scramble";
-import {NavigationMenu} from "~/app/components/ui/feature/navigation-menu";
 import {Button} from "~/app/components/ui/core/button";
 import { Menu } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { motion } from "motion/react";
+import { scrollToElement } from "~/app/components/LenisProvider";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -23,14 +25,44 @@ import { DialogTitle } from "../../core/dialog";
 
 
 export function HeaderMobile() {
-    const { isSignedIn } = useUser()
+    const { isSignedIn } = useUser();
+    const [activeSection, setActiveSection] = useState<string>("home");
 
     const navItems = [
         { label: "Home", href: "#home" },
         { label: "Flight Trackers", href: "#flight-trackers"},
         { label: "How it Works", href: "#how-it-works"},
-        { label: "Flight Alerts", href: "/alerts", requiresAuth: true}
     ];
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const sections = ["home", "flight-trackers", "how-it-works"];
+            const scrollPosition = window.scrollY;
+            const viewportMiddle = window.innerHeight / 2;
+
+            for (const section of sections) {
+                const element = document.getElementById(section);
+                if (element) {
+                    const offsetTop = element.offsetTop;
+                    const offsetBottom = offsetTop + element.offsetHeight;
+
+                    // Check if the middle of the viewport is within this section
+                    const sectionMiddleInView = (scrollPosition + viewportMiddle) >= offsetTop &&
+                                              (scrollPosition + viewportMiddle) < offsetBottom;
+
+                    if (sectionMiddleInView) {
+                        setActiveSection(section);
+                        break;
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        handleScroll(); // Check initial position
+
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     return (
         <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
@@ -64,41 +96,59 @@ export function HeaderMobile() {
                             <SheetHeader>
                                 <div className="flex flex-col gap-6 px-7">
                                     {/* Navigation Menu */}
-                                    <nav className="flex flex-col gap-3">
+                                    <nav className="flex flex-col gap-6">
                                         {navItems.map((item) => {
                                             if (item.requiresAuth && !isSignedIn) return null;
 
                                             // If it's an anchor link (starts with #), handle smooth scroll
                                             if (item.href.startsWith('#')) {
                                                 const elementId = item.href.substring(1);
+                                                const isActive = activeSection === elementId;
+
                                                 return (
-                                                    <Button
+                                                    <button
                                                         key={item.href}
-                                                        variant="outline"
-                                                        className="justify-start rounded-full py-5"
                                                         onClick={() => {
-                                                            const element = document.getElementById(elementId);
-                                                            if (element) {
-                                                                element.scrollIntoView({
-                                                                    behavior: 'smooth',
-                                                                    block: 'start'
-                                                                });
-                                                            }
+                                                            scrollToElement(elementId);
+                                                            setActiveSection(elementId);
                                                         }}
+                                                        className={`relative text-left text-lg leading-6 no-underline transition-colors duration-200 ${
+                                                            isActive ? "font-bold text-white" : "text-card-foreground/70 hover:text-white"
+                                                        }`}
                                                     >
-                                                        {item.label}
-                                                    </Button>
+                                                        <span className="relative inline-block">
+                                                            {item.label}
+                                                            {isActive && (
+                                                                <motion.div className="absolute -bottom-[2px] left-0 right-0 h-[2px]">
+                                                                    <svg width="100%" height="10" viewBox="0 0 37 8" fill="none" className="w-full h-3">
+                                                                        <motion.path
+                                                                            d="M1 5.39971C7.48565 -1.08593 6.44837 -0.12827 8.33643 6.47992C8.34809 6.52075 11.6019 2.72875 12.3422 2.33912C13.8991 1.5197 16.6594 2.96924 18.3734 2.96924C21.665 2.96924 23.1972 1.69759 26.745 2.78921C29.7551 3.71539 32.6954 3.7794 35.8368 3.7794"
+                                                                            stroke="white"
+                                                                            strokeWidth="2"
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
+                                                                            initial={{
+                                                                                strokeDasharray: 84.20591735839844,
+                                                                                strokeDashoffset: 84.20591735839844,
+                                                                            }}
+                                                                            animate={{
+                                                                                strokeDashoffset: 0,
+                                                                            }}
+                                                                            transition={{
+                                                                                duration: 0.8,
+                                                                                ease: "easeInOut"
+                                                                            }}
+                                                                        />
+                                                                    </svg>
+                                                                </motion.div>
+                                                            )}
+                                                        </span>
+                                                    </button>
                                                 );
                                             }
 
-                                            // Otherwise, use regular link
-                                            return (
-                                                <Button key={item.href} variant="outline" asChild className="justify-start rounded-full py-5">
-                                                    <a href={item.href}>
-                                                        {item.label}
-                                                    </a>
-                                                </Button>
-                                            );
+                                            // Otherwise, use regular link (shouldn't happen with current nav items)
+                                            return null;
                                         })}
                                     </nav>
 

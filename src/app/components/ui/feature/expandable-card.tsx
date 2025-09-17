@@ -147,10 +147,18 @@ export function ExpandableCard() {
                 {!isSignedIn ? (
                     <>
                         {/* Background skeleton cards with blur */}
-                        <div className="absolute inset-0 z-0 grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] gap-10 blur-sm opacity-30">
-                            {Array.from({ length: 3 }).map((_, index) => (
-                                <ScrollTriggeredSkeleton key={`bg-skeleton-${index}`} index={index} isInView={isInView} />
-                            ))}
+                        <div className="absolute inset-0 z-0 blur-sm opacity-30">
+                            {/* Mobile: Single centered card */}
+                            <div className="flex justify-center items-center h-full sm:hidden">
+                                <ScrollTriggeredSkeleton key="bg-skeleton-mobile" index={0} isInView={isInView} />
+                            </div>
+
+                            {/* Desktop: Grid of 3 cards */}
+                            <div className="hidden sm:grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] gap-10 justify-center">
+                                {Array.from({ length: 3 }).map((_, index) => (
+                                    <ScrollTriggeredSkeleton key={`bg-skeleton-${index}`} index={index} isInView={isInView} />
+                                ))}
+                            </div>
                         </div>
 
                         {/* Overlay message with login button */}
