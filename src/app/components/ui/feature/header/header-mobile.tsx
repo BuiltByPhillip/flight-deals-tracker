@@ -98,8 +98,6 @@ export function HeaderMobile() {
                                     {/* Navigation Menu */}
                                     <nav className="flex flex-col gap-6">
                                         {navItems.map((item) => {
-                                            if (item.requiresAuth && !isSignedIn) return null;
-
                                             // If it's an anchor link (starts with #), handle smooth scroll
                                             if (item.href.startsWith('#')) {
                                                 const elementId = item.href.substring(1);
