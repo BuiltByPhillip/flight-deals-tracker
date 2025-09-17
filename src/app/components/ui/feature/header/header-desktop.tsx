@@ -46,7 +46,7 @@ export function HeaderDesktop() {
                 <div className="flex gap-2">
                     <SignedOut>
                         <SignInButton mode="modal">
-                            <Button variant="outline">Login</Button>
+                            <Button variant="outline" className="bg-card border-border hover:bg-[var(--muted-searchbar)] transition-colors duration-300 ease-in-out">Login</Button>
                         </SignInButton>
                         <SignUpButton mode="modal">
                             <Button variant="default">Create login</Button>

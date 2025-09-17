@@ -4,10 +4,11 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useOutsideClick } from "~/app/hooks/useOutsideClick";
 import {PlaneLanding, PlaneTakeoff} from "lucide-react";
-import {useUser} from "@clerk/nextjs";
+import {useUser, SignInButton} from "@clerk/nextjs";
 import type {Card} from "~/server/dto/card";
 import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 import {FlightTrackerCardSkeleton} from "~/app/components/ui/feature/flight-tracker-card-skeleton";
+import {Button} from "~/app/components/ui/core/button";
 
 export function ExpandableCard() {
     const { isSignedIn } = useUser();
@@ -142,12 +143,81 @@ export function ExpandableCard() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            <ul ref={containerRef} className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
-                {isLoading ? (
+            <ul ref={containerRef} className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10 relative min-h-[400px]">
+                {!isSignedIn ? (
+                    <>
+                        {/* Background skeleton cards with blur */}
+                        <div className="absolute inset-0 z-0 grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] gap-10 blur-sm opacity-30">
+                            {Array.from({ length: 3 }).map((_, index) => (
+                                <FlightTrackerCardSkeleton key={`bg-skeleton-${index}`} index={index} />
+                            ))}
+                        </div>
+
+                        {/* Overlay message with login button */}
+                        <div className="absolute inset-0 z-10 flex items-center justify-center">
+                            <motion.div
+                                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: [0.25, 0.46, 0.45, 0.94],
+                                    delay: 0.3
+                                }}
+                                className="text-center text-background bg-foreground/95 backdrop-blur-md rounded-2xl p-8 max-w-md mx-4 shadow-xl"
+                            >
+                                <motion.p
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                        duration: 0.5,
+                                        ease: [0.25, 0.46, 0.45, 0.94],
+                                        delay: 0.5
+                                    }}
+                                    className="text-xl font-semibold mb-2"
+                                >
+                                    Sign in to view your flight trackers
+                                </motion.p>
+                                <motion.p
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                        duration: 0.5,
+                                        ease: [0.25, 0.46, 0.45, 0.94],
+                                        delay: 0.6
+                                    }}
+                                    className="text-sm text-muted-foreground mb-6"
+                                >
+                                    Create an account to start tracking flight deals
+                                </motion.p>
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                        duration: 0.5,
+                                        ease: [0.25, 0.46, 0.45, 0.94],
+                                        delay: 0.7
+                                    }}
+                                >
+                                    <SignInButton mode="modal">
+                                        <Button variant="outline" className="bg-white text-black border-gray-300 hover:bg-gray-100 transition-colors duration-300 ease-in-out">
+                                            Sign In
+                                        </Button>
+                                    </SignInButton>
+                                </motion.div>
+                            </motion.div>
+                        </div>
+                    </>
+                ) : isLoading ? (
                     // Show 3 skeleton cards while loading
                     Array.from({ length: 3 }).map((_, index) => (
                         <FlightTrackerCardSkeleton key={`skeleton-${index}`} index={index} />
                     ))
+                ) : cards?.length === 0 ? (
+                    // Show message when no cards exist for signed-in user
+                    <div className="text-center text-background col-span-full py-8">
+                        <p className="text-lg mb-2">No flight trackers yet</p>
+                        <p className="text-sm text-muted-foreground">Use the search bar above to create your first flight tracker</p>
+                    </div>
                 ) : (
                     cards?.map((card, index) => {
                         const isNewCard = newlyAddedCards.has(card.id);

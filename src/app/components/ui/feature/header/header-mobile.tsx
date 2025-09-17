@@ -108,7 +108,7 @@ export function HeaderMobile() {
                                             <SignInButton mode="modal">
                                                 <Button
                                                     variant="outline"
-                                                    className="col-span-1 rounded-full py-5"
+                                                    className="col-span-1 rounded-full py-5 bg-card border-border hover:bg-[var(--muted-searchbar)] transition-colors duration-300 ease-in-out"
                                                 >
                                                     Login
                                                 </Button>
