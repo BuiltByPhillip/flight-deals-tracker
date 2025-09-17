@@ -83,10 +83,10 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                         onClick={onActivate}
                         className={cn(
                             buttonVariants({ variant: "searchBar"}),
-                            "cursor-pointer flex flex-col h-full w-full bg-transparent items-start justify-start justify-center",
+                            "cursor-pointer flex flex-col h-full w-full bg-transparent items-start justify-start justify-center rounded-2xl",
                             "transition-colors",
                             isActive
-                                ? "bg-primary shadow-md"
+                                ? "bg-primary shadow-md rounded-full"
                                 : "bg-transparent hover:bg-[var(--muted-searchbar)]"
                         )}
                     >
