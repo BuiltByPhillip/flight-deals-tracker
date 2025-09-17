@@ -149,7 +149,7 @@ export function ExpandableCard() {
                         {/* Background skeleton cards with blur */}
                         <div className="absolute inset-0 z-0 grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] gap-10 blur-sm opacity-30">
                             {Array.from({ length: 3 }).map((_, index) => (
-                                <FlightTrackerCardSkeleton key={`bg-skeleton-${index}`} index={index} />
+                                <ScrollTriggeredSkeleton key={`bg-skeleton-${index}`} index={index} isInView={isInView} />
                             ))}
                         </div>
 
@@ -157,21 +157,21 @@ export function ExpandableCard() {
                         <div className="absolute inset-0 z-10 flex items-center justify-center">
                             <motion.div
                                 initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.9 }}
                                 transition={{
                                     duration: 0.6,
                                     ease: [0.25, 0.46, 0.45, 0.94],
-                                    delay: 0.3
+                                    delay: isInView ? 0.3 : 0
                                 }}
                                 className="text-center text-background bg-foreground/95 backdrop-blur-md rounded-2xl p-8 max-w-md mx-4 shadow-xl"
                             >
                                 <motion.p
                                     initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
+                                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                                     transition={{
                                         duration: 0.5,
                                         ease: [0.25, 0.46, 0.45, 0.94],
-                                        delay: 0.5
+                                        delay: isInView ? 0.5 : 0
                                     }}
                                     className="text-xl font-semibold mb-2"
                                 >
@@ -179,11 +179,11 @@ export function ExpandableCard() {
                                 </motion.p>
                                 <motion.p
                                     initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
+                                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                                     transition={{
                                         duration: 0.5,
                                         ease: [0.25, 0.46, 0.45, 0.94],
-                                        delay: 0.6
+                                        delay: isInView ? 0.6 : 0
                                     }}
                                     className="text-sm text-muted-foreground mb-6"
                                 >
@@ -191,15 +191,15 @@ export function ExpandableCard() {
                                 </motion.p>
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
+                                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                                     transition={{
                                         duration: 0.5,
                                         ease: [0.25, 0.46, 0.45, 0.94],
-                                        delay: 0.7
+                                        delay: isInView ? 0.7 : 0
                                     }}
                                 >
                                     <SignInButton mode="modal">
-                                        <Button variant="outline" className="bg-white text-black border-gray-300 hover:bg-gray-100 transition-colors duration-300 ease-in-out">
+                                        <Button variant="outline" className="bg-foreground/95 text-background border-background/30 hover:bg-[var(--muted-searchbar)] hover:text-foreground transition-colors duration-300 ease-in-out">
                                             Sign In
                                         </Button>
                                     </SignInButton>
@@ -327,6 +327,57 @@ const FlightTrackerCard = ({ card, index, isNewCard, id, setActive }: {
                     </motion.div>
                 </div>
             </motion.div>
+        </motion.div>
+    );
+};
+
+const ScrollTriggeredSkeleton = ({ index, isInView }: { index: number; isInView: boolean }) => {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 60, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 60, scale: 0.8 }}
+            transition={{
+                duration: 0.6,
+                ease: [0.25, 0.46, 0.45, 0.94],
+                delay: isInView ? index * 0.15 : 0
+            }}
+            className="flex flex-col rounded-xl h-90 w-90"
+        >
+            <div className="flex flex-col w-full h-full overflow-hidden">
+                <div className="relative rounded-2xl overflow-hidden h-full w-full bg-gray-200 animate-pulse">
+                    {/* Image skeleton */}
+                    <div className="h-full w-full bg-gradient-to-br from-gray-200 to-gray-300" />
+
+                    {/* Overlay Container */}
+                    <div className="absolute bottom-0 w-full h-34">
+                        {/* Blur Background */}
+                        <div className="w-full h-full absolute inset-0 backdrop-blur-md bg-black/20" />
+
+                        {/* Text Content Skeleton */}
+                        <div className="flex justify-between absolute inset-x-0 bottom-0 z-10 px-3 py-3">
+                            {/* Left text content skeleton */}
+                            <div className="flex flex-col space-y-2">
+                                <div className="flex items-center space-x-2">
+                                    <div className="h-4 w-12 bg-white/40 rounded animate-pulse" />
+                                    <div className="h-4 w-4 bg-white/40 rounded animate-pulse" />
+                                </div>
+                                <div className="h-3 w-20 bg-white/30 rounded animate-pulse" />
+                                <div className="h-3 w-16 bg-white/30 rounded animate-pulse" />
+                            </div>
+
+                            {/* Right text content skeleton */}
+                            <div className="flex flex-col text-right space-y-2">
+                                <div className="flex items-center justify-end space-x-2">
+                                    <div className="h-4 w-4 bg-white/40 rounded animate-pulse" />
+                                    <div className="h-4 w-12 bg-white/40 rounded animate-pulse" />
+                                </div>
+                                <div className="h-3 w-20 bg-white/30 rounded animate-pulse" />
+                                <div className="h-3 w-16 bg-white/30 rounded animate-pulse" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </motion.div>
     );
 };

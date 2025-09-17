@@ -1,16 +1,17 @@
 "use client"
 
-
 import Image from "next/image";
+import { motion } from "motion/react";
 import { NavigationMenu } from "~/app/components/ui/feature/navigation-menu";
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import { Button } from "~/app/components/ui/core/button";
 import { TextScramble } from "~/app/components/ui/effects/text-scramble";
 import { WEBSITE_NAME } from "~/lib/constants";
-
+import { useScrollDirection } from "~/app/hooks/useScrollDirection";
 
 export function HeaderDesktop() {
-    const { isSignedIn } = useUser()
+    const { isSignedIn } = useUser();
+    const { isVisible } = useScrollDirection();
 
     const navItems = [
         { label: "Home", href: "#home" },
@@ -19,8 +20,16 @@ export function HeaderDesktop() {
     ];
 
     return (
-        <header className="w-full px-4 py-3 lg:px-32 lg:py-4">
-            <div className="flex items-center justify-between bg-card w-full rounded-2xl py-4 px-4">
+        <motion.header
+            className="sticky top-0 w-full px-4 py-3 lg:px-32 lg:py-4 z-50"
+            initial={{ y: 0 }}
+            animate={{ y: isVisible ? 0 : -100 }}
+            transition={{
+                duration: 0.3,
+                ease: [0.25, 0.46, 0.45, 0.94]
+            }}
+        >
+            <div className="flex items-center justify-between bg-card/95 backdrop-blur-md w-full rounded-2xl py-4 px-4 shadow-lg border border-border/20">
                 <a href="/public" className="flex items-center space-x-2">
                     <Image
                         src="/LogoBlack.svg"
@@ -56,8 +65,7 @@ export function HeaderDesktop() {
                         <UserButton/>
                     </SignedIn>
                 </div>
-
             </div>
-        </header>
+        </motion.header>
     );
 }

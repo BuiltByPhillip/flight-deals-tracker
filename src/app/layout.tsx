@@ -22,6 +22,7 @@ import {api} from "~/trpc/server";
 import {SessionProvider} from "~/app/components/SessionProvider";
 import {useIsMobile} from "~/app/hooks/useIsMobile";
 import {RootClientLayout} from "~/app/RootClientLayout";
+import {LenisProvider} from "~/app/components/LenisProvider";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
@@ -59,8 +60,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 			<ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem disableTransitionOnChange>
 				<TRPCReactProvider>
 					<SessionProvider>
-						<RootClientLayout>{children}</RootClientLayout>
-						<Analytics/>
+						<LenisProvider>
+							<RootClientLayout>{children}</RootClientLayout>
+							<Analytics/>
+						</LenisProvider>
 					</SessionProvider>
 
 				</TRPCReactProvider>

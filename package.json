@@ -45,6 +45,7 @@
 		"date-fns": "^4.1.0",
 		"drizzle-orm": "^0.41.0",
 		"input-otp": "^1.4.2",
+		"lenis": "^1.3.11",
 		"lucide-react": "^0.508.0",
 		"motion": "^12.23.12",
 		"next": "^15.2.3",
