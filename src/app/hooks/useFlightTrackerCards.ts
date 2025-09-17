@@ -2,7 +2,12 @@ import { useEffect, useState, useRef } from "react";
 import { api } from "~/trpc/react";
 
 export function useFlightTrackerCards() {
-    const { data, isLoading, error } = api.flightTrackers.getCards.useQuery();
+    const { data, isLoading, error } = api.flightTrackers.getCards.useQuery(undefined, {
+        staleTime: 5 * 60 * 1000, // Consider data fresh for 5 minutes
+        gcTime: 30 * 60 * 1000, // Keep in cache for 30 minutes
+        refetchOnWindowFocus: false, // Don't refetch when window regains focus
+        refetchOnMount: false, // Don't refetch on component mount if data exists
+    });
     const [newlyAddedCards, setNewlyAddedCards] = useState<Set<string>>(new Set());
     const previousCardIdsRef = useRef<Set<string>>(new Set());
 

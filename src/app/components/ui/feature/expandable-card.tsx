@@ -7,6 +7,7 @@ import {PlaneLanding, PlaneTakeoff} from "lucide-react";
 import {useUser} from "@clerk/nextjs";
 import type {Card} from "~/server/dto/card";
 import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
+import {FlightTrackerCardSkeleton} from "~/app/components/ui/feature/flight-tracker-card-skeleton";
 
 export function ExpandableCard() {
     const { isSignedIn } = useUser();
@@ -141,11 +142,14 @@ export function ExpandableCard() {
                     </div>
                 ) : null}
             </AnimatePresence>
-            {isLoading ? (
-                <div className="text-center py-10">Loading your flight trackers...</div>
-            ) : (
-                <ul ref={containerRef} className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
-                    {cards?.map((card, index) => {
+            <ul ref={containerRef} className="grid grid grid-cols-[repeat(auto-fit,minmax(350px,auto))] max-w-6xl justify-center mx-auto gap-10">
+                {isLoading ? (
+                    // Show 3 skeleton cards while loading
+                    Array.from({ length: 3 }).map((_, index) => (
+                        <FlightTrackerCardSkeleton key={`skeleton-${index}`} index={index} />
+                    ))
+                ) : (
+                    cards?.map((card, index) => {
                         const isNewCard = newlyAddedCards.has(card.id);
                         return (
                             <FlightTrackerCard
@@ -157,9 +161,9 @@ export function ExpandableCard() {
                                 setActive={setActive}
                             />
                         );
-                    })}
-                </ul>
-            )}
+                    })
+                )}
+            </ul>
         </>
     );
 }
