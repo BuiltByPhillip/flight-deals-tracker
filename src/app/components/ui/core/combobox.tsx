@@ -154,8 +154,7 @@ export function Combobox({
                     selectedValue ? "cursor-pointer" : "cursor-text",
                     isActive
                         ? "bg-primary shadow-md rounded-full"
-                        : "bg-transparent",
-                    (isFocused || (!selectedValue && !isActive)) && "hover:bg-[var(--muted-searchbar)]",
+                        : "bg-transparent hover:bg-[var(--muted-searchbar)]",
                     isFocused && !selectedValue && "bg-[var(--muted-searchbar)]"
                 )}
                 onClick={() => {
