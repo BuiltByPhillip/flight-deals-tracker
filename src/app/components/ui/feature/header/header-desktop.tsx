@@ -45,7 +45,7 @@ export function HeaderDesktop() {
                         height={40}
                         className="hidden dark:block"
                     />
-                    <TextScramble className="font-geist-mono text-xl uppercase">{WEBSITE_NAME}</TextScramble>
+                    <TextScramble className="font-geist-mono font-extrabold text-xl uppercase">{WEBSITE_NAME}</TextScramble>
                 </a>
 
                 <div className="absolute left-1/2 transform -translate-x-1/2">
