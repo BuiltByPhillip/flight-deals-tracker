@@ -167,7 +167,7 @@ export function Combobox({
                 }}
             >
                 {selectedValue ? (
-                    <div className="flex flex-col w-full items-start gap-0.5 h-full pl-6 pr-6 py-3">
+                    <div className="flex flex-col w-full items-start gap-0.5 h-full pl-4 pr-6 py-3">
                         <span className="text-xs text-muted-foreground">{heading}</span>
                         <div className="grid grid-cols-1 w-full">
                             <div className="flex justify-between">
