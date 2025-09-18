@@ -10,7 +10,7 @@ import {AdditionsSelectionPopover} from "~/app/components/ui/feature/additions-s
 import {VerticalSeparator} from "~/app/components/ui/feature/seperator/vertical-separator";
 import {Input} from "~/app/components/ui/feature/input";
 import {CurrencyDropdown} from "~/app/components/ui/feature/currency-dropdown";
-import {useState} from "react";
+import {useState, useRef, useEffect} from "react";
 import { cn } from "~/lib/utils";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
@@ -22,6 +22,21 @@ interface SearchBarMobileProps {
 export function SearchBarMobile({s}: SearchBarMobileProps) {
     const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
     const [isPriceFocused, setIsPriceFocused] = useState(false);
+    const priceFieldRef = useRef<HTMLDivElement>(null);
+
+    // Handle outside clicks to reset price field focus
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (priceFieldRef.current && !priceFieldRef.current.contains(event.target as Node)) {
+                setIsPriceFocused(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
 
     return (
         <div className="w-full mx-auto px-4 min-w-sm max-w-md md:min-w-md md:max-w-lg lg:min-w-lg lg:max-w-xl xl:min-w-xl xl:max-w-2xl">
@@ -106,6 +121,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                         {/* Price input row – right column */}
                         <div className="col-span-1 h-[var(--sb-field-h)] flex items-stretch">
                             <div
+                                ref={priceFieldRef}
                                 className={cn(
                                     "relative w-full h-full rounded-2xl overflow-hidden cursor-text",
                                     "bg-transparent hover:bg-[var(--muted-searchbar)]",
@@ -118,26 +134,10 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                     value={s.price}
                                     onChange={(e) => s.setPrice(e.target.value)}
                                     onFocus={() => setIsPriceFocused(true)}
-                                    onBlur={(e) => {
-                                        // Only blur if not moving to the currency dropdown
-                                        if (!e.relatedTarget?.closest('[data-currency-dropdown]')) {
-                                            setIsPriceFocused(false);
-                                        }
-                                    }}
                                     placeholder="Price per person"
                                     className="w-full h-full pr-16 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
                                 />
-                                <div
-                                    className="absolute inset-y-0 right-6 flex items-center"
-                                    data-currency-dropdown
-                                    onFocus={() => setIsPriceFocused(true)}
-                                    onBlur={(e) => {
-                                        // Only blur if not moving to the input field
-                                        if (!e.relatedTarget?.closest('input[type="number"]')) {
-                                            setIsPriceFocused(false);
-                                        }
-                                    }}
-                                >
+                                <div className="absolute inset-y-0 right-6 flex items-center">
                                     <CurrencyDropdown
                                         value={s.currency}
                                         onChange={s.setCurrency}
