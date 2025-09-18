@@ -39,6 +39,7 @@ export function Combobox({
     const [isFocused, setIsFocused] = React.useState(false);
     const inputRef = React.useRef<HTMLInputElement>(null);
     const dropdownRef = React.useRef<HTMLDivElement>(null);
+    const comboboxRef = React.useRef<HTMLDivElement>(null);
 
     const { data: airports, isLoading } = api.airports.getFiltered.useQuery();
 
@@ -127,8 +128,26 @@ export function Combobox({
         setFocusedIndex(0);
     }, [filteredOptions]);
 
+    // Handle outside clicks to close dropdown
+    React.useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (comboboxRef.current && !comboboxRef.current.contains(event.target as Node)) {
+                if (shouldShowDropdown) {
+                    onOpenChange?.(false);
+                    setQuery("");
+                    setIsFocused(false);
+                }
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [shouldShowDropdown, onOpenChange]);
+
     return (
-        <div className="relative w-full h-full">
+        <div className="relative w-full h-full" ref={comboboxRef}>
             <div
                 className={cn(
                     "relative flex flex-col w-full h-full rounded-2xl overflow-hidden",
