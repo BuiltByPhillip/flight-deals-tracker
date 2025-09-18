@@ -36,6 +36,7 @@ export function Combobox({
     const [query, setQuery] = React.useState("");
     const [focusedIndex, setFocusedIndex] = React.useState(0);
     const [isKeyboardNav, setIsKeyboardNav] = React.useState(false);
+    const [isFocused, setIsFocused] = React.useState(false);
     const inputRef = React.useRef<HTMLInputElement>(null);
     const dropdownRef = React.useRef<HTMLDivElement>(null);
 
@@ -111,9 +112,14 @@ export function Combobox({
     };
 
     const handleFocus = () => {
+        setIsFocused(true);
         if (!isActive) {
             onActivate?.();
         }
+    };
+
+    const handleBlur = () => {
+        setIsFocused(false);
     };
 
     // Reset focus index when options change
@@ -129,7 +135,9 @@ export function Combobox({
                     selectedValue ? "cursor-pointer" : "cursor-text",
                     isActive
                         ? "bg-primary shadow-md rounded-full"
-                        : "bg-transparent hover:bg-[var(--muted-searchbar)]"
+                        : "bg-transparent",
+                    (isFocused || (!selectedValue && !isActive)) && "hover:bg-[var(--muted-searchbar)]",
+                    isFocused && !selectedValue && "bg-[var(--muted-searchbar)]"
                 )}
                 onClick={() => {
                     if (selectedValue) {
@@ -183,9 +191,10 @@ export function Combobox({
                             value={query}
                             onChange={(e) => handleInputChange(e.target.value)}
                             onFocus={handleFocus}
+                            onBlur={handleBlur}
                             onKeyDown={handleKeyDown}
                             placeholder={searchInputText}
-                            className="w-full h-full pr-6 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 text-foreground placeholder:text-muted-foreground rounded-2xl"
+                            className="w-full h-full pr-6 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none text-foreground placeholder:text-muted-foreground rounded-2xl"
                         />
                     </div>
                 )}
