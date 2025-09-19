@@ -87,7 +87,7 @@ export function HowItWorksSection() {
               <span className="text-white"> Works</span>
             </h2>
             <motion.p
-              className="text-muted-foreground font-sans leading-relaxed px-4 pt-2"
+              className="text-muted-foreground font-sans leading-relaxed px-4 pt-2 max-w-lg sm:max-w-2xl mx-auto"
               initial={{ opacity: 0 }}
               animate={headerInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{
@@ -96,8 +96,11 @@ export function HowItWorksSection() {
                 delay: 0.2
               }}
             >
-              Track flight prices effortlessly and get notified when <br/> your dream trip becomes affordable. Set your <br/> preferences
-              once and let us handle the rest.
+              Track flight prices effortlessly and get notified when{" "}
+              <span className="hidden sm:inline"><br/></span>
+              your dream trip becomes affordable. Set your{" "}
+              <span className="hidden sm:inline"><br/></span>
+              preferences once and let us handle the rest.
             </motion.p>
           </motion.div>
 
