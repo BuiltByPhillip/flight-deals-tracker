@@ -3,6 +3,7 @@
 import * as React from "react"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
+import { useState, useEffect } from "react"
 
 import { cn } from "~/lib/utils"
 import { Button } from "./button"
@@ -36,6 +37,18 @@ export function DatePicker({
                                onActivate,
                                monthRender}: DatePickerProps) {
 
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkIsMobile = () => {
+            setIsMobile(window.innerWidth < 768 && 'ontouchstart' in window);
+        };
+
+        checkIsMobile();
+        window.addEventListener('resize', checkIsMobile);
+
+        return () => window.removeEventListener('resize', checkIsMobile);
+    }, []);
 
     if (!minDate) {
         minDate = new Date();
@@ -66,7 +79,10 @@ export function DatePicker({
                     </div>
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-auto p-0">
+            <PopoverContent className={cn(
+                "p-2",
+                isMobile ? "w-screen max-w-sm bg-background border shadow-lg" : "w-auto p-0"
+            )}>
                 <Calendar
                     mode="single"
                     selected={selectedDate ?? undefined}
@@ -74,6 +90,7 @@ export function DatePicker({
                     disabled={date => minDate ? date < minDate : false}
                     defaultMonth={monthRender ? monthRender : new Date()}
                     showOutsideDays={false}
+                    className={isMobile ? "text-lg mx-auto" : ""}
                 />
             </PopoverContent>
         </Popover>

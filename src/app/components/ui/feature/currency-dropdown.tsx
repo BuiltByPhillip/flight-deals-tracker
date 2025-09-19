@@ -16,7 +16,7 @@ export function CurrencyDropdown({value, onChange, triggerClassName}: CurrencyDr
     const currencies = ["DKK", "EUR", "USD", "GBP"];
 
     return (
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
             <DropdownMenuTrigger className={triggerClassName || "border-none rounded-md bg-card cursor-pointer w-full text-muted-foreground"}>{value}</DropdownMenuTrigger>
             <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] bg-card border-border/20 shadow-lg rounded-xl p-2 min-w-[120px]">
                 {currencies.map(currency => (
