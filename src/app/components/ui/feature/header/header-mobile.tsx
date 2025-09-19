@@ -1,7 +1,6 @@
 import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} from "@clerk/nextjs";
 import Image from "next/image";
 import {WEBSITE_NAME} from "~/lib/constants";
-import {TextScramble} from "~/app/components/ui/effects/text-scramble";
 import {Button} from "~/app/components/ui/core/button";
 import { Menu } from 'lucide-react';
 import { useState, useEffect } from "react";
@@ -82,7 +81,7 @@ export function HeaderMobile() {
                         height={30}
                         className="hidden dark:block"
                     />
-                    <TextScramble className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</TextScramble>
+                    <span className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</span>
                 </a>
                 <div>
                     <Sheet>

@@ -10,7 +10,7 @@ export function HowItWorksSection() {
     {
       icon: MapPin,
       title: "Set Your Route",
-      description: "Enter your departure and destination cities with your preferred travel dates."
+      description: "Enter your departure and destination with your preferred travel dates."
     },
     {
       icon: DollarSign,

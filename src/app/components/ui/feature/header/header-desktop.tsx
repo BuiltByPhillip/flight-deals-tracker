@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { NavigationMenu } from "~/app/components/ui/feature/navigation-menu";
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import { Button } from "~/app/components/ui/core/button";
-import { TextScramble } from "~/app/components/ui/effects/text-scramble";
 import { WEBSITE_NAME } from "~/lib/constants";
 import { useScrollDirection } from "~/app/hooks/useScrollDirection";
 
@@ -45,7 +44,7 @@ export function HeaderDesktop() {
                         height={40}
                         className="hidden dark:block"
                     />
-                    <TextScramble className="font-geist-mono font-extrabold text-xl uppercase">{WEBSITE_NAME}</TextScramble>
+                    <span className="font-geist-mono font-extrabold text-xl uppercase">{WEBSITE_NAME}</span>
                 </a>
 
                 <div className="absolute left-1/2 transform -translate-x-1/2">
