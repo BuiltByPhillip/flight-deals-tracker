@@ -39,7 +39,7 @@ export function HeaderDesktop() {
                             <Button variant="outline" className="bg-card/50 border-border/50 hover:bg-[var(--muted-searchbar)] transition-colors duration-300 ease-in-out backdrop-blur-md">Login</Button>
                         </SignInButton>
                         <SignUpButton mode="modal">
-                            <Button variant="default">Create login</Button>
+                            <Button variant="default" className="border border-black bg-white/50 backdrop-blur-md">Create login</Button>
                         </SignUpButton>
                     </SignedOut>
                     <SignedIn>
