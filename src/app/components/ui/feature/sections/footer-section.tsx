@@ -2,16 +2,15 @@ export function FooterSection() {
   const footerSections = [
     {
       title: <><span className="uppercase">A</span>bout</>,
-      items: ["About Us", "Savings", "Pro", "Careers"]
+      items: ["About Us"]
     },
     {
       title: "Help",
-      items: ["FAQS", "Customer help", "Payment Methods", "Contact Us"]
+      items: ["Contact Us"]
     }
   ];
 
   const contactInfo = [
-    { label: "Phone", value: "+35-09617-111-888", capitalize: true },
     { label: "Email", value: "flightmafia@gmail.com", capitalize: false }
   ];
 
@@ -30,7 +29,7 @@ export function FooterSection() {
               </div>
             </div>
             <p className="text-black font-sans max-w-64">
-              Easily book and manage your tickets anytime, anywhere!
+                Fly Smarter, Save More!
             </p>
           </div>
 
@@ -74,7 +73,7 @@ export function FooterSection() {
         <div className="w-full h-px bg-black opacity-20 my-8" />
 
         <p className="text-center text-black text-sm font-sans">
-          © 2025 FlightMafia. All rights reserved.
+          © 2025 NextLine Labs. All rights reserved, Company no. 45769658.
         </p>
       </div>
     </div>
