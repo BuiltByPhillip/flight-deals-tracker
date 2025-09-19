@@ -27,7 +27,7 @@ export function HeroSection() {
 
         {/* Subtext */}
         <motion.div
-            className="mt-2 px-2 text-sm sm:text-md lg:text-lg text-muted-foreground"
+            className="mt-2 px-2 text-sm sm:text-md lg:text-lg text-muted-foreground max-w-sm sm:max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -37,8 +37,9 @@ export function HeroSection() {
             }}
         >
             <p>
-                Set your target price and we'll notify you when flights drop below <br/> your budget.
-                Never overpay for flights again!
+                Set your target price and we'll notify you when flights drop below{" "}
+                <span className="hidden sm:inline"><br/></span>
+                your budget. Never overpay for flights again!
             </p>
         </motion.div>
 

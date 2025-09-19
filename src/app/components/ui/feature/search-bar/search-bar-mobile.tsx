@@ -128,15 +128,26 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                     isPriceFocused && "bg-[var(--muted-searchbar)]"
                                 )}
                             >
-                                <Input
-                                    type="number"
-                                    min={0}
-                                    value={s.price}
-                                    onChange={(e) => s.setPrice(e.target.value)}
-                                    onFocus={() => setIsPriceFocused(true)}
-                                    placeholder="Price per person"
-                                    className="w-full h-full pr-16 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none"
-                                />
+                                <>
+                                    <Input
+                                        type="number"
+                                        min={0}
+                                        value={s.price}
+                                        onChange={(e) => s.setPrice(e.target.value)}
+                                        onFocus={() => setIsPriceFocused(true)}
+                                        placeholder="Price per person"
+                                        className="w-full h-full pr-16 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none hidden sm:block"
+                                    />
+                                    <Input
+                                        type="number"
+                                        min={0}
+                                        value={s.price}
+                                        onChange={(e) => s.setPrice(e.target.value)}
+                                        onFocus={() => setIsPriceFocused(true)}
+                                        placeholder="Per person"
+                                        className="w-full h-full pr-16 border-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none block sm:hidden"
+                                    />
+                                </>
                                 <div className="absolute inset-y-0 right-6 flex items-center">
                                     <CurrencyDropdown
                                         value={s.currency}

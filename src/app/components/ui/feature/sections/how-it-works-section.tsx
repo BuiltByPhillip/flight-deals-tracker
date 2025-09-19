@@ -107,12 +107,12 @@ export function HowItWorksSection() {
           {/* Steps */}
           <div className="relative w-full">
             {/* Mobile: Vertical Layout */}
-            <div className="flex flex-col items-center gap-12 lg:hidden">
+            <div className="flex flex-col items-center gap-8 lg:hidden">
               {steps.map((step, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <StepCard step={step} index={index} />
                   {index < steps.length - 1 && (
-                    <div className="mt-12">
+                    <div className="mt-8">
                       <DashedLineWithPlane
                         size="md"
                         orientation="vertical"

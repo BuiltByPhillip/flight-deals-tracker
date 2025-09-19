@@ -40,7 +40,7 @@ const sizeConfig = {
     },
     vertical: {
       lineWidth: "w-0",
-      lineHeight: "h-20",
+      lineHeight: "h-30",
       borderWidth: "border-l-2",
       planeContainer: "w-8 h-8",
       planeIcon: "w-6 h-6",
