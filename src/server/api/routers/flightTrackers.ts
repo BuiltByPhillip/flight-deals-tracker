@@ -7,6 +7,8 @@ import {
 import {insertFlightTracker} from "~/server/services/flighttrackers/insert";
 import {TRPCError} from "@trpc/server";
 import {getFlightTrackersForUser, getFlightTrackerCardsForUser} from "~/server/services/flighttrackers/query";
+import {deleteFlightTracker} from "~/server/services/flighttrackers/delete";
+import {z} from "zod";
 import {dtoToCard} from "~/lib/mappers/flightTrackers";
 import type {Card} from "~/server/dto/card";
 import { getCityImage } from "~/server/api/images";
@@ -58,5 +60,13 @@ export const flightTrackersRouter = createTRPCRouter({
                     data.shortLink
                 );
             }));
+        }),
+    delete: publicProcedure
+        .input(z.object({ id: z.string() }))
+        .mutation(async ({ input, ctx }) => {
+            if (!ctx.userID) throw new TRPCError({ code: "UNAUTHORIZED" })
+
+            await deleteFlightTracker(input.id, ctx.userID);
+            return { success: true }
         })
 });

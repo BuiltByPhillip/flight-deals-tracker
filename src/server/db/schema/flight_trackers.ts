@@ -44,6 +44,7 @@ export const flight_trackers = pgTable('flight_trackers', {
     ticket_class_code: text('ticket_class_code')
         .notNull()
         .references(() => ticket_classes.code, { onDelete: "cascade" }),
+    deleted_at: timestamp('deleted_at', { withTimezone:true }),
     expired_at: timestamp('expired_at', { withTimezone:true }),
     created_at: timestamp('created_at', { withTimezone:true })
         .defaultNow()

@@ -1,6 +1,6 @@
 import { db } from "~/server/db";
 import { flight_trackers } from "~/server/db/schema/flight_trackers";
-import {and, eq, inArray, or} from "drizzle-orm";
+import {and, eq, inArray, or, isNull} from "drizzle-orm";
 import type {CreateFlightTrackerDto, FlightTrackerDTO} from "~/server/dto/flightTrackers";
 import { toFlightTrackerDTO } from "~/server/mappers/flightTrackers";
 import type {MunicipalityDTO} from "~/server/dto/municipalities";
@@ -21,7 +21,12 @@ export async function getFlightTrackersForUser(userID: string) : Promise<FlightT
     const rows = await db
         .select()
         .from(flight_trackers)
-        .where(eq(flight_trackers.user_id, userID));
+        .where(
+            and(
+                eq(flight_trackers.user_id, userID),
+                isNull(flight_trackers.deleted_at) // Only non-deleted trackers
+            )
+        );
 
     return rows.map(toFlightTrackerDTO);
 }
@@ -93,11 +98,16 @@ export async function getShortLinksByFlightTrackerIds(
 }
 
 export async function getFlightTrackerCardsForUser(userID: string) {
-    // Get all flight trackers for the user
+    // Get all non-deleted flight trackers for the user
     const flightTrackers = await db
         .select()
         .from(flight_trackers)
-        .where(eq(flight_trackers.user_id, userID));
+        .where(
+            and(
+                eq(flight_trackers.user_id, userID),
+                isNull(flight_trackers.deleted_at) // Only non-deleted trackers
+            )
+        );
 
     if (flightTrackers.length === 0) return [];
 

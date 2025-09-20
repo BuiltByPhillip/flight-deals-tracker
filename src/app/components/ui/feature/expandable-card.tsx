@@ -10,6 +10,9 @@ import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 import {FlightTrackerCardSkeleton} from "~/app/components/ui/feature/flight-tracker-card-skeleton";
 import {Button} from "~/app/components/ui/core/button";
 import { scrollToElement } from "~/app/components/LenisProvider";
+import { api } from "~/trpc/react";
+import { toast } from "sonner";
+import { Trash2 } from "lucide-react";
 
 interface ExpandableCardProps {
     showAll: boolean;
@@ -19,6 +22,8 @@ interface ExpandableCardProps {
 export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
     const { isSignedIn } = useUser();
     const { cards, isLoading, newlyAddedCards } = useFlightTrackerCards();
+    const utils = api.useUtils();
+    const deleteFlightTracker = api.flightTrackers.delete.useMutation();
 
     const [active, setActive] = useState<Card | null>(
         null
@@ -49,6 +54,19 @@ export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
     }, [active]);
 
     useOutsideClick(ref, () => setActive(null));
+
+    const handleDeleteCard = async (cardId: string) => {
+        try {
+            await deleteFlightTracker.mutateAsync({ id: cardId });
+            toast.success("Flight tracker deleted successfully");
+            setActive(null); // Close the modal
+            // Invalidate and refetch the cards query to update the UI
+            await utils.flightTrackers.getCards.invalidate();
+        } catch (error) {
+            toast.error("Failed to delete flight tracker");
+            console.error("Delete error:", error);
+        }
+    };
 
     return (
         <>
@@ -117,19 +135,33 @@ export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
                                         </motion.p>
                                     </div>
 
-                                    {active.flightLink && (
-                                        <motion.a
+                                    <div className="flex gap-2 items-center">
+                                        {active.flightLink && (
+                                            <motion.a
+                                                layout
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                exit={{ opacity: 0 }}
+                                                href={active.flightLink}
+                                                target="_blank"
+                                                className="px-4 py-3 text-sm rounded-full font-bold bg-green-500 text-white"
+                                            >
+                                                Book Flight
+                                            </motion.a>
+                                        )}
+                                        <motion.button
                                             layout
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
-                                            href={active.flightLink}
-                                            target="_blank"
-                                            className="px-4 py-3 text-sm rounded-full font-bold bg-green-500 text-white"
+                                            onClick={() => handleDeleteCard(active.id)}
+                                            disabled={deleteFlightTracker.isPending}
+                                            className="p-3 text-sm rounded-full font-bold bg-red-500 hover:bg-red-600 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                            title="Delete flight tracker"
                                         >
-                                            Book Flight
-                                        </motion.a>
-                                    )}
+                                            <Trash2 className="w-4 h-4" />
+                                        </motion.button>
+                                    </div>
                                 </div>
                                 <div className="pt-4 relative px-4">
                                     <motion.div
