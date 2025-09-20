@@ -18,36 +18,69 @@ type NavigationMenuProps = {
 
 export function NavigationMenu({ items, isLoggedIn}: NavigationMenuProps) {
     const [activeSection, setActiveSection] = useState<string>("home");
+    const [isManualNavigation, setIsManualNavigation] = useState(false);
 
     useEffect(() => {
+        let ticking = false;
+        let manualTimeoutId: NodeJS.Timeout | null = null;
+
         const handleScroll = () => {
-            const sections = ["home", "flight-trackers", "how-it-works"];
-            const scrollPosition = window.scrollY;
-            const viewportMiddle = window.innerHeight / 2;
+            // Skip scroll detection during manual navigation to prevent flickering
+            if (isManualNavigation) return;
 
-            for (const section of sections) {
-                const element = document.getElementById(section);
-                if (element) {
-                    const offsetTop = element.offsetTop;
-                    const offsetBottom = offsetTop + element.offsetHeight;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const sections = ["home", "flight-trackers", "how-it-works"];
+                    const scrollPosition = window.scrollY;
+                    const viewportMiddle = window.innerHeight / 2;
 
-                    // Check if the middle of the viewport is within this section
-                    const sectionMiddleInView = (scrollPosition + viewportMiddle) >= offsetTop &&
-                                              (scrollPosition + viewportMiddle) < offsetBottom;
+                    for (const section of sections) {
+                        const element = document.getElementById(section);
+                        if (element) {
+                            const offsetTop = element.offsetTop;
+                            const offsetBottom = offsetTop + element.offsetHeight;
 
-                    if (sectionMiddleInView) {
-                        setActiveSection(section);
-                        break;
+                            // Check if the middle of the viewport is within this section
+                            const sectionMiddleInView = (scrollPosition + viewportMiddle) >= offsetTop &&
+                                                      (scrollPosition + viewportMiddle) < offsetBottom;
+
+                            if (sectionMiddleInView) {
+                                setActiveSection(section);
+                                break;
+                            }
+                        }
                     }
-                }
+                    ticking = false;
+                });
+                ticking = true;
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        // Function to safely reset manual navigation
+        const resetManualNavigation = () => {
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            manualTimeoutId = setTimeout(() => {
+                setIsManualNavigation(false);
+                manualTimeoutId = null;
+            }, 2000); // Slightly longer than Lenis duration to be safe
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll(); // Check initial position
 
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+        // Expose reset function for click handlers
+        (window as any).resetManualNavigation = resetManualNavigation;
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            delete (window as any).resetManualNavigation;
+        };
+    }, [isManualNavigation]);
 
     return (
         <nav className="flex gap-8">
@@ -63,8 +96,14 @@ export function NavigationMenu({ items, isLoggedIn}: NavigationMenuProps) {
                         <button
                             key={item.href}
                             onClick={() => {
-                                scrollToElement(elementId);
+                                setIsManualNavigation(true);
                                 setActiveSection(elementId);
+                                scrollToElement(elementId);
+
+                                // Use the safer reset function
+                                if ((window as any).resetManualNavigation) {
+                                    (window as any).resetManualNavigation();
+                                }
                             }}
                             className={`relative text-sm leading-6 no-underline transition-colors duration-200 ${
                                 isActive ? "font-semibold text-white" : "text-card-foreground/70 hover:text-white"

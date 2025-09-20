@@ -17,6 +17,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       syncTouch: false,
     });
 
+
     // More efficient RAF that pauses when idle for longer periods
     function raf(time: number) {
       if (lenis) {
