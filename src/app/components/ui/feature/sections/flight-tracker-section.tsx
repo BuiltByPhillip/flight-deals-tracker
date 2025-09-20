@@ -32,7 +32,7 @@ export function FlightTrackerSection() {
                 )}
             </div>
             <div className="py-8">
-                <ExpandableCard showAll={showAll} />
+                <ExpandableCard showAll={showAll} setShowAll={setShowAll} />
             </div>
         </div>
 

@@ -9,12 +9,14 @@ import type {Card} from "~/server/dto/card";
 import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 import {FlightTrackerCardSkeleton} from "~/app/components/ui/feature/flight-tracker-card-skeleton";
 import {Button} from "~/app/components/ui/core/button";
+import { scrollToElement } from "~/app/components/LenisProvider";
 
 interface ExpandableCardProps {
     showAll: boolean;
+    setShowAll: (show: boolean) => void;
 }
 
-export function ExpandableCard({ showAll }: ExpandableCardProps) {
+export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
     const { isSignedIn } = useUser();
     const { cards, isLoading, newlyAddedCards } = useFlightTrackerCards();
 
@@ -238,6 +240,14 @@ export function ExpandableCard({ showAll }: ExpandableCardProps) {
                         {displayedCards?.map((card, index) => {
                             const isNewCard = newlyAddedCards.has(card.id);
                             const isExtraCard = index >= INITIAL_CARD_COUNT;
+                            // Calculate reverse exit delay for collapsing animation
+                            const totalExtraCards = Math.max(0, (cards?.length || 0) - INITIAL_CARD_COUNT);
+                            const extraIndex = index - INITIAL_CARD_COUNT;
+                            // Cap the animation to a reasonable duration (max 2 seconds for the first card)
+                            const maxDelay = 2; // 2 seconds max
+                            const delayPerCard = Math.min(0.1, maxDelay / totalExtraCards);
+                            const reverseExitDelay = isExtraCard ? (totalExtraCards - 1 - extraIndex) * delayPerCard : 0;
+
                             return (
                                 <FlightTrackerCard
                                     key={card.id}
@@ -245,6 +255,7 @@ export function ExpandableCard({ showAll }: ExpandableCardProps) {
                                     index={index}
                                     isNewCard={isNewCard}
                                     isExtraCard={isExtraCard}
+                                    reverseExitDelay={reverseExitDelay}
                                     id={id}
                                     setActive={setActive}
                                 />
@@ -253,15 +264,42 @@ export function ExpandableCard({ showAll }: ExpandableCardProps) {
                     </AnimatePresence>
                 )}
             </ul>
+
+            {/* Show Less Button at bottom - only when all cards are shown */}
+            {showAll && (
+                <motion.div
+                    className="flex justify-center mt-8 relative z-10"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                >
+                    <motion.div
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        <Button
+                            variant="outline"
+                            onClick={() => {
+                                setShowAll(false);
+                                scrollToElement("flight-trackers");
+                            }}
+                            className="!border-1 !border-background text-background hover:text-foreground"
+                        >
+                            Show Less
+                        </Button>
+                    </motion.div>
+                </motion.div>
+            )}
         </>
     );
 }
 
-const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, id, setActive }: {
+const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, reverseExitDelay, id, setActive }: {
     card: Card;
     index: number;
     isNewCard: boolean;
     isExtraCard?: boolean;
+    reverseExitDelay: number;
     id: string;
     setActive: (card: Card) => void;
 }) => {
@@ -285,7 +323,16 @@ const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, id, setActive 
             key={`wrapper-${card.id}`}
             initial={{ opacity: 0, y: 60, scale: 0.8 }}
             animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 60, scale: 0.8 }}
-            exit={{ opacity: 0, y: -30, scale: 0.8 }}
+            exit={{
+                opacity: 0,
+                y: -30,
+                scale: 0.8,
+                transition: {
+                    duration: 0.4,
+                    ease: [0.25, 0.46, 0.45, 0.94],
+                    delay: reverseExitDelay
+                }
+            }}
             whileHover={{
                 y: -8,
                 scale: 1.02,
