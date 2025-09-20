@@ -1,7 +1,5 @@
 // app/page.tsx (server or client)
 import { HydrateClient } from "~/trpc/server";
-import { SearchBarDesktop } from "~/app/components/ui/feature/search-bar/search-bar-desktop";
-import {SearchBarWrapper} from "~/app/components/ui/feature/search-bar/search-bar-wrapper";
 import {HeroSection} from "~/app/components/ui/feature/sections/hero-section";
 import {FlightTrackerSection} from "~/app/components/ui/feature/sections/flight-tracker-section";
 import {HowItWorksSection} from "~/app/components/ui/feature/sections/how-it-works-section";
