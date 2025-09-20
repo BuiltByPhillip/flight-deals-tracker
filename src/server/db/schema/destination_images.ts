@@ -14,6 +14,9 @@ export const destination_images = pgTable('destination_images', {
         .notNull(),
     url: text("url")
         .notNull(),
+    unsplashId: text("unsplash_id"),
+    photographer: text("photographer"),
+    photographerUrl: text("photographer_url"),
     createdAt: timestamp('created_at', { withTimezone:true })
         .defaultNow()
         .notNull(),

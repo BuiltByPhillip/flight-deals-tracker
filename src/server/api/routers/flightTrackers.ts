@@ -9,6 +9,7 @@ import {TRPCError} from "@trpc/server";
 import {getFlightTrackersForUser, getFlightTrackerCardsForUser} from "~/server/services/flighttrackers/query";
 import {dtoToCard} from "~/lib/mappers/flightTrackers";
 import type {Card} from "~/server/dto/card";
+import { getCityImage } from "~/server/api/images";
 
 
 export const flightTrackersRouter = createTRPCRouter({
@@ -32,14 +33,30 @@ export const flightTrackersRouter = createTRPCRouter({
 
             const cardData = await getFlightTrackerCardsForUser(ctx.userID);
 
-            return cardData.map(data =>
-                dtoToCard(
+            return await Promise.all(cardData.map(async (data) => {
+                // If no existing image, fetch from Unsplash
+                let imageUrl = data.destinationImage?.url;
+
+                if (!imageUrl) {
+                    try {
+                        const unsplashImage = await getCityImage(
+                            data.destinationMunicipality.name,
+                            data.destinationMunicipality.isoCountry
+                        );
+                        imageUrl = unsplashImage.url;
+                    } catch (error) {
+                        console.error('Failed to fetch Unsplash image:', error);
+                        imageUrl = '/default-city-image.jpg'; // fallback
+                    }
+                }
+
+                return dtoToCard(
                     data.flightTracker,
                     data.departureMunicipality,
                     data.destinationMunicipality,
-                    data.destinationImage,
+                    { ...data.destinationImage, url: imageUrl }, // Override with new URL
                     data.shortLink
-                )
-            );
+                );
+            }));
         })
 });
