@@ -16,24 +16,24 @@ export function HeaderDesktop() {
 
 
     return (
-        <header className="sticky top-0 w-full px-4 py-3 lg:px-32 lg:py-4 z-50">
+        <header className="sticky top-0 w-full px-4 py-3 lg:px-32 lg:py-4 z-50 pointer-events-none">
             <div className="flex items-center justify-between w-full py-4 px-4">
                 {/* Left: Website name (floating) */}
-                <a href="/public" className="z-10">
+                <a href="/public" className="z-10 pointer-events-auto">
                     <span className="font-geist-mono font-extrabold text-3xl uppercase text-foreground tracking-wide" style={{ textShadow: '1px 1px 0 var(--background), -1px -1px 0 var(--background), 1px -1px 0 var(--background), -1px 1px 0 var(--background)' }}>
                         {WEBSITE_NAME}
                     </span>
                 </a>
 
                 {/* Center: Navigation menu with muted background */}
-                <div className="absolute left-1/2 transform -translate-x-1/2">
+                <div className="absolute left-1/2 transform -translate-x-1/2 pointer-events-auto">
                     <div className="bg-card/50 backdrop-blur-md rounded-2xl px-6 py-3 shadow-lg border border-border/10">
                         <NavigationMenu items={navItems} isLoggedIn={isSignedIn || false}/>
                     </div>
                 </div>
 
                 {/* Right: Auth buttons (floating) */}
-                <div className="flex gap-2 z-10">
+                <div className="flex gap-2 z-10 pointer-events-auto">
                     <SignedOut>
                         <SignInButton mode="modal">
                             <Button variant="outline" className="bg-card/50 border-border/50 hover:bg-[var(--muted-searchbar)] transition-colors duration-300 ease-in-out backdrop-blur-md">Login</Button>

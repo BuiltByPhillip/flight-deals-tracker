@@ -43,7 +43,7 @@ export const flightTrackersRouter = createTRPCRouter({
                             data.destinationMunicipality.name,
                             data.destinationMunicipality.isoCountry
                         );
-                        imageUrl = unsplashImage.url;
+                        imageUrl = unsplashImage?.url || '/default-city-image.jpg';
                     } catch (error) {
                         console.error('Failed to fetch Unsplash image:', error);
                         imageUrl = '/default-city-image.jpg'; // fallback

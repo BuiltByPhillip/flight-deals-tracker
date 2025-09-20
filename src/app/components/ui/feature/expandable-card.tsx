@@ -10,7 +10,11 @@ import {useFlightTrackerCards} from "~/app/hooks/useFlightTrackerCards";
 import {FlightTrackerCardSkeleton} from "~/app/components/ui/feature/flight-tracker-card-skeleton";
 import {Button} from "~/app/components/ui/core/button";
 
-export function ExpandableCard() {
+interface ExpandableCardProps {
+    showAll: boolean;
+}
+
+export function ExpandableCard({ showAll }: ExpandableCardProps) {
     const { isSignedIn } = useUser();
     const { cards, isLoading, newlyAddedCards } = useFlightTrackerCards();
 
@@ -21,6 +25,9 @@ export function ExpandableCard() {
     const ref = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLUListElement>(null);
     const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+
+    const INITIAL_CARD_COUNT = 3;
+    const displayedCards = showAll ? cards : cards?.slice(0, INITIAL_CARD_COUNT);
 
     useEffect(() => {
         function onKeyDown(event: KeyboardEvent) {
@@ -227,34 +234,50 @@ export function ExpandableCard() {
                         <p className="text-sm text-muted-foreground">Use the search bar above to create your first flight tracker</p>
                     </div>
                 ) : (
-                    cards?.map((card, index) => {
-                        const isNewCard = newlyAddedCards.has(card.id);
-                        return (
-                            <FlightTrackerCard
-                                key={card.id}
-                                card={card}
-                                index={index}
-                                isNewCard={isNewCard}
-                                id={id}
-                                setActive={setActive}
-                            />
-                        );
-                    })
+                    <AnimatePresence mode="popLayout">
+                        {displayedCards?.map((card, index) => {
+                            const isNewCard = newlyAddedCards.has(card.id);
+                            const isExtraCard = index >= INITIAL_CARD_COUNT;
+                            return (
+                                <FlightTrackerCard
+                                    key={card.id}
+                                    card={card}
+                                    index={index}
+                                    isNewCard={isNewCard}
+                                    isExtraCard={isExtraCard}
+                                    id={id}
+                                    setActive={setActive}
+                                />
+                            );
+                        })}
+                    </AnimatePresence>
                 )}
             </ul>
         </>
     );
 }
 
-const FlightTrackerCard = ({ card, index, isNewCard, id, setActive }: {
+const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, id, setActive }: {
     card: Card;
     index: number;
     isNewCard: boolean;
+    isExtraCard?: boolean;
     id: string;
     setActive: (card: Card) => void;
 }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(cardRef, { once: true, amount: 0.3 });
+
+    // Calculate animation delay - extra cards get their own staggered animation
+    const getAnimationDelay = () => {
+        if (isNewCard) return 0;
+        if (isExtraCard) {
+            // For extra cards, reset the index to start staggering from 0
+            const extraIndex = index - 3;
+            return extraIndex * 0.15;
+        }
+        return index * 0.15;
+    };
 
     return (
         <motion.div
@@ -262,6 +285,7 @@ const FlightTrackerCard = ({ card, index, isNewCard, id, setActive }: {
             key={`wrapper-${card.id}`}
             initial={{ opacity: 0, y: 60, scale: 0.8 }}
             animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 60, scale: 0.8 }}
+            exit={{ opacity: 0, y: -30, scale: 0.8 }}
             whileHover={{
                 y: -8,
                 scale: 1.02,
@@ -270,7 +294,7 @@ const FlightTrackerCard = ({ card, index, isNewCard, id, setActive }: {
             transition={{
                 duration: 0.6,
                 ease: [0.25, 0.46, 0.45, 0.94],
-                delay: isNewCard ? 0 : index * 0.15
+                delay: getAnimationDelay()
             }}
         >
             <motion.div
