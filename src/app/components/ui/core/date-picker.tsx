@@ -80,8 +80,8 @@ export function DatePicker({
                 </Button>
             </PopoverTrigger>
             <PopoverContent className={cn(
-                "p-2",
-                isMobile ? "w-screen max-w-sm bg-background border shadow-lg" : "w-auto p-0"
+                "p-2 bg-card",
+                isMobile ? "w-screen max-w-sm border shadow-lg" : "w-auto p-0"
             )}>
                 <Calendar
                     mode="single"
