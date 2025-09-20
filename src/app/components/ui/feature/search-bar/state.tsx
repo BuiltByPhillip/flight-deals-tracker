@@ -68,6 +68,8 @@ export function useSearchBarState() {
         setNumChildren(0);
         setNumLayovers(0);
         setTicketClass("M");
+        setPrice("");
+        setCurrency("DKK");
         clearSection();
     }, [clearSection]);
 
