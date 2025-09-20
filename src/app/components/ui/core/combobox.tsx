@@ -222,7 +222,7 @@ export function Combobox({
             {shouldShowDropdown && (
                 <div
                     ref={dropdownRef}
-                    className="absolute top-full left-0 right-0 z-50 mt-1 bg-popover border border-border rounded-lg shadow-md max-h-[300px] overflow-hidden"
+                    className="absolute top-full left-0 right-0 z-50 mt-1 bg-card border border-border rounded-lg shadow-md max-h-[300px] overflow-hidden"
                 >
                     <div
                         ref={scrollRef}
