@@ -18,54 +18,18 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     });
 
 
-    // More efficient RAF that pauses when idle for longer periods
+    // Simple RAF loop for Lenis
     function raf(time: number) {
       if (lenis) {
         lenis.raf(time);
-
-        // Only pause RAF if no scroll activity for 5 seconds (instead of immediate)
-        // This keeps scrolling smooth while still saving CPU during long idle periods
-        if (time - lastScrollTime > 5000) {
-          rafId = null;
-          return;
-        }
-
-        rafId = requestAnimationFrame(raf);
+        requestAnimationFrame(raf);
       }
     }
 
-    // Update last scroll time and ensure RAF is running
-    function updateScrollActivity() {
-      lastScrollTime = performance.now();
-      if (!rafId) {
-        rafId = requestAnimationFrame(raf);
-      }
-    }
-
-    // Listen for any scroll-related activity
-    window.addEventListener('wheel', updateScrollActivity, { passive: true });
-    window.addEventListener('touchstart', updateScrollActivity, { passive: true });
-    window.addEventListener('touchmove', updateScrollActivity, { passive: true });
-    window.addEventListener('keydown', (e) => {
-      // Arrow keys, page up/down, space, home, end
-      if ([32, 33, 34, 35, 36, 37, 38, 39, 40].includes(e.keyCode)) {
-        updateScrollActivity();
-      }
-    });
-
-    // Start RAF immediately
-    lastScrollTime = performance.now();
-    rafId = requestAnimationFrame(raf);
+    requestAnimationFrame(raf);
 
     return () => {
       // Cleanup
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      window.removeEventListener('wheel', updateScrollActivity);
-      window.removeEventListener('touchstart', updateScrollActivity);
-      window.removeEventListener('touchmove', updateScrollActivity);
       lenis?.destroy();
       lenis = null;
     };
