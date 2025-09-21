@@ -1,6 +1,6 @@
 import { db } from "~/server/db";
 import { flight_trackers } from "~/server/db/schema/flight_trackers";
-import {and, eq, inArray, or} from "drizzle-orm";
+import {and, eq, inArray, or, desc} from "drizzle-orm";
 import type {CreateFlightTrackerDto, FlightTrackerDTO} from "~/server/dto/flightTrackers";
 import { toFlightTrackerDTO } from "~/server/mappers/flightTrackers";
 import type {MunicipalityDTO} from "~/server/dto/municipalities";
@@ -93,11 +93,12 @@ export async function getShortLinksByFlightTrackerIds(
 }
 
 export async function getFlightTrackerCardsForUser(userID: string) {
-    // Get all flight trackers for the user
+    // Get all flight trackers for the user (newest first)
     const flightTrackers = await db
         .select()
         .from(flight_trackers)
-        .where(eq(flight_trackers.user_id, userID));
+        .where(eq(flight_trackers.user_id, userID))
+        .orderBy(desc(flight_trackers.created_at));
 
     if (flightTrackers.length === 0) return [];
 
