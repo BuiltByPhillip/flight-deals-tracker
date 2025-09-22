@@ -58,7 +58,7 @@ export function MaxPriceDialog({
                     <DialogFooter>
                         <DialogClose asChild>
                             <Button
-                                onClick={() => onSubmit(Number(s.price), s.currency)}
+                                onClick={() => onSubmit(parseFloat(s.price) || 0, s.currency)}
                                 disabled={!s.price}
                                 type="button"
                             >

@@ -143,18 +143,27 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
                                 <Button
                                     variant={flightClassCode === "M" ? "default" : "outline"}
                                     onClick={economy}
-                                    className="w-full"
+                                    className={cn(
+                                        "w-full",
+                                        flightClassCode !== "M" && "bg-transparent border-border text-foreground hover:bg-muted hover:text-foreground"
+                                    )}
                                 >Economy</Button>
                             </div>
                             <div className="grid grid-cols-2 gap-2">
                                 <Button
                                     variant={flightClassCode === "C" ? "default" : "outline"}
                                     onClick={business}
+                                    className={cn(
+                                        flightClassCode !== "C" && "bg-transparent border-border text-foreground hover:bg-muted hover:text-foreground"
+                                    )}
                                 >Business</Button>
 
                                 <Button
                                     variant={flightClassCode === "F" ? "default" : "outline"}
                                     onClick={firstClass}
+                                    className={cn(
+                                        flightClassCode !== "F" && "bg-transparent border-border text-foreground hover:bg-muted hover:text-foreground"
+                                    )}
                                 >First Class</Button>
                             </div>
 

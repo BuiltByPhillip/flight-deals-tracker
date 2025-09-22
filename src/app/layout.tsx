@@ -28,6 +28,21 @@ export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
 	description: "A flight pricing tracker",
 	icons: [{ rel: "icon", url: "/LogoWhite.svg" }],
+	alternates: {
+		canonical: "https://flightmafia.com",
+	},
+	openGraph: {
+		title: `${WEBSITE_NAME_LOWER}`,
+		description: "A flight pricing tracker",
+		url: "https://flightmafia.com",
+		siteName: `${WEBSITE_NAME_LOWER}`,
+		type: "website",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: `${WEBSITE_NAME_LOWER}`,
+		description: "A flight pricing tracker",
+	},
 };
 
 const geist = Geist({
