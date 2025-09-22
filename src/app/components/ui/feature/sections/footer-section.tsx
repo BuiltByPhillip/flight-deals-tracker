@@ -11,7 +11,7 @@ export function FooterSection() {
   ];
 
   const contactInfo = [
-    { label: "Email", value: "flightmafia@gmail.com", capitalize: false }
+    { label: "Email", value: "support@flightmafia.com", capitalize: false }
   ];
 
   return (
@@ -61,9 +61,12 @@ export function FooterSection() {
                     {contact.label}
                   </span>
                   <br/>
-                  <span className={`font-bold font-sans ${contact.capitalize ? 'capitalize' : ''}`}>
+                  <a
+                    href={`mailto:${contact.value}`}
+                    className={`font-bold font-sans ${contact.capitalize ? 'capitalize' : ''} hover:text-brand transition-colors cursor-pointer`}
+                  >
                     {contact.value}
-                  </span>
+                  </a>
                 </div>
               ))}
             </div>
