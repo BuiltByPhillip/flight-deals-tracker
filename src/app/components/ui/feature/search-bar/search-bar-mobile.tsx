@@ -27,7 +27,15 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
     const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
     const [isPriceFocused, setIsPriceFocused] = useState(false);
     const [searchState, setSearchState] = useState<ButtonState>('idle');
+    const [errorMessage, setErrorMessage] = useState<string>('');
     const priceFieldRef = useRef<HTMLDivElement>(null);
+
+    // Clear error message when state changes to non-error
+    useEffect(() => {
+        if (searchState !== 'error') {
+            setErrorMessage('');
+        }
+    }, [searchState]);
 
     // Handle outside clicks to reset price field focus
     useEffect(() => {
@@ -171,37 +179,53 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <AnimatedSearchButton
                         showLabel={true}
                         state={searchState}
-                        onStateChange={setSearchState}
+                        onStateChange={(state, errorMsg) => {
+                            setSearchState(state);
+                            if (errorMsg) {
+                                setErrorMessage(errorMsg);
+                            }
+                        }}
+                        errorMessage={errorMessage}
                         className="w-full bg-brand py-5"
                         onClick={async () => {
-                            const priceNum = parseFloat(s.price) || 0;
+                            try {
+                                // Clear previous error message
+                                setErrorMessage('');
 
-                            // INSTANT validation - no loading animation if these fail
-                            if (!isSignedIn) {
-                                throw new Error("You have to be logged in to submit a flight tracker!");
-                            }
+                                const priceNum = parseFloat(s.price) || 0;
 
-                            if (!s.departureAirport) {
-                                throw new Error("Please select a departure airport");
-                            }
-                            if (!s.arrivalAirport) {
-                                throw new Error("Please select an arrival airport");
-                            }
-                            if (!s.startDate) {
-                                throw new Error("Please select a start date");
-                            }
-                            if (!s.endDate) {
-                                throw new Error("Please select an end date");
-                            }
-                            if (!priceNum || priceNum <= 0) {
-                                throw new Error("Please enter a valid price");
-                            }
+                                // INSTANT validation - no loading animation if these fail
+                                if (!isSignedIn) {
+                                    throw new Error("You have to be logged in to submit a flight tracker!");
+                                }
 
-                            // Use the new async function that handles everything!
-                            await s.handleFlightTrackerSubmitAsync(priceNum, s.currency);
+                                if (!s.departureAirport) {
+                                    throw new Error("Please select a departure airport");
+                                }
+                                if (!s.arrivalAirport) {
+                                    throw new Error("Please select an arrival airport");
+                                }
+                                if (!s.startDate) {
+                                    throw new Error("Please select a start date");
+                                }
+                                if (!s.endDate) {
+                                    throw new Error("Please select an end date");
+                                }
+                                if (!priceNum || priceNum <= 0) {
+                                    throw new Error("Please enter a valid price");
+                                }
 
-                            // If we get here, it succeeded
-                            setOpenDropdown(null);
+                                // Use the new async function that handles everything!
+                                await s.handleFlightTrackerSubmitAsync(priceNum, s.currency);
+
+                                // If we get here, it succeeded
+                                setOpenDropdown(null);
+                            } catch (error) {
+                                // Capture the error message for display
+                                const message = error instanceof Error ? error.message : 'An unknown error occurred';
+                                setErrorMessage(message);
+                                throw error; // Re-throw so the button shows error state
+                            }
                         }}
                     />
                 </div>
