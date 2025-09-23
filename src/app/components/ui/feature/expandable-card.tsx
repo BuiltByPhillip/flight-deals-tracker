@@ -12,7 +12,7 @@ import {Button} from "~/app/components/ui/core/button";
 import { scrollToElement } from "~/app/components/LenisProvider";
 import { api } from "~/trpc/react";
 import { toast } from "sonner";
-import { Trash2 } from "lucide-react";
+import { Trash2, Loader2 } from "lucide-react";
 
 interface ExpandableCardProps {
     showAll: boolean;
@@ -156,10 +156,14 @@ export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
                                             exit={{ opacity: 0 }}
                                             onClick={() => handleDeleteCard(active.id)}
                                             disabled={deleteFlightTracker.isPending}
-                                            className="p-3 text-sm rounded-full font-bold bg-red-500 hover:bg-red-600 text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                                            title="Delete flight tracker"
+                                            className="p-3 text-sm rounded-full font-bold bg-red-500 hover:bg-red-600 text-white transition-colors disabled:pointer-events-none"
+                                            title={deleteFlightTracker.isPending ? "Deleting..." : "Delete flight tracker"}
                                         >
-                                            <Trash2 className="w-4 h-4" />
+                                            {deleteFlightTracker.isPending ? (
+                                                <Loader2 className="w-4 h-4 animate-spin" />
+                                            ) : (
+                                                <Trash2 className="w-4 h-4" />
+                                            )}
                                         </motion.button>
                                     </div>
                                 </div>

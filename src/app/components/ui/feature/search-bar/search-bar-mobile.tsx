@@ -12,6 +12,9 @@ import {Input} from "~/app/components/ui/feature/input";
 import {CurrencyDropdown} from "~/app/components/ui/feature/currency-dropdown";
 import {useState, useRef, useEffect} from "react";
 import { cn } from "~/lib/utils";
+import {type ButtonState} from "~/app/hooks/useRippleEffect";
+import {AnimatedSearchButton} from "~/app/components/ui/feature/animated-search-button";
+import { useUser } from "@clerk/nextjs";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
 
@@ -20,8 +23,10 @@ interface SearchBarMobileProps {
 }
 
 export function SearchBarMobile({s}: SearchBarMobileProps) {
+    const { isSignedIn } = useUser();
     const [openDropdown, setOpenDropdown] = useState<SectionName | null>(null);
     const [isPriceFocused, setIsPriceFocused] = useState(false);
+    const [searchState, setSearchState] = useState<ButtonState>('idle');
     const priceFieldRef = useRef<HTMLDivElement>(null);
 
     // Handle outside clicks to reset price field focus
@@ -163,19 +168,42 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                 {/* Bottom Section */}
                 <div className="flex justify-center w-full pb-4 px-4 my-2">
-                    <Button
-                        variant="searchIcon"
+                    <AnimatedSearchButton
+                        showLabel={true}
+                        state={searchState}
+                        onStateChange={setSearchState}
                         className="w-full bg-brand py-5"
-                        onClick={() => {
+                        onClick={async () => {
                             const priceNum = parseFloat(s.price) || 0;
-                            s.handleFlightTrackerSubmit(priceNum, s.currency, () => {
-                                // Optional: Reset form or show success message
-                                setOpenDropdown(null);
-                            });
+
+                            // INSTANT validation - no loading animation if these fail
+                            if (!isSignedIn) {
+                                throw new Error("You have to be logged in to submit a flight tracker!");
+                            }
+
+                            if (!s.departureAirport) {
+                                throw new Error("Please select a departure airport");
+                            }
+                            if (!s.arrivalAirport) {
+                                throw new Error("Please select an arrival airport");
+                            }
+                            if (!s.startDate) {
+                                throw new Error("Please select a start date");
+                            }
+                            if (!s.endDate) {
+                                throw new Error("Please select an end date");
+                            }
+                            if (!priceNum || priceNum <= 0) {
+                                throw new Error("Please enter a valid price");
+                            }
+
+                            // Use the new async function that handles everything!
+                            await s.handleFlightTrackerSubmitAsync(priceNum, s.currency);
+
+                            // If we get here, it succeeded
+                            setOpenDropdown(null);
                         }}
-                    >
-                        Search
-                    </Button>
+                    />
                 </div>
             </div>
         </div>

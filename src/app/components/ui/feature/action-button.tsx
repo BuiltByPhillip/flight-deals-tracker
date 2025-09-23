@@ -1,6 +1,8 @@
 import {Minus, Plus, Search} from "lucide-react";
 import {Button} from "~/app/components/ui/core/button";
 import {cn} from "~/lib/utils";
+import {useRippleEffect, type ButtonState} from "~/app/hooks/useRippleEffect";
+import { AnimatedSearchButton } from "./animated-search-button";
 
 
 export function DecrementButton (props: React.ComponentProps<typeof Button>) {
@@ -20,24 +22,14 @@ export function IncrementButton (props: React.ComponentProps<typeof Button>) {
     )
 }
 
-interface SearchButtonProps extends React.ComponentProps<typeof Button> {
+interface SearchButtonProps extends React.ComponentProps<typeof AnimatedSearchButton> {
     showLabel?: boolean;
+    state?: ButtonState;
+    onStateChange?: (state: ButtonState) => void;
 }
 
-export function SearchButton ({showLabel, ...props}: SearchButtonProps) {
-    return (
-        <Button variant="searchIcon" size="icon" {...props}>
-            <Search size={16}/>
-            <span
-                className={cn(
-                    "transition-all duration-300",
-                    showLabel ? "inline" : "hidden group-hover:inline"
-                )}
-            >
-                Search
-            </span>
-        </Button>
-    )
+export function SearchButton (props: SearchButtonProps) {
+    return <AnimatedSearchButton {...props} />;
 }
 
 

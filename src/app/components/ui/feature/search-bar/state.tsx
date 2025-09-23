@@ -116,6 +116,44 @@ export function useSearchBarState() {
         });
     };
 
+    // Promise-based version for the animated button
+    const handleFlightTrackerSubmitAsync = async (price: number, currency: string): Promise<void> => {
+        if (!isSignedIn) {
+            throw new Error("You have to be logged in to submit a flight tracker!");
+        }
+
+        const payload = {
+            flyFrom: departureAirport,
+            flyTo: arrivalAirport,
+            startDate: startDate?.toISOString(),
+            endDate: endDate?.toISOString(),
+            price,
+            adults: numAdults,
+            children: numChildren,
+            layovers: numLayovers,
+            currency,
+            tripTypeId: tripTypeNameToId[tripType],
+            ticketClassCode: ticketClass,
+        };
+
+        const result = flightTrackerSchema.safeParse(payload);
+        if (!result.success) {
+            const errors = result.error.flatten().fieldErrors;
+            const firstKey = Object.keys(errors)[0] as keyof typeof errors | undefined;
+            const firstMessage = firstKey ? errors[firstKey]?.[0] : undefined;
+            throw new Error(firstMessage ?? "Missing or invalid input. Please review your selections.");
+        }
+
+        // Use mutateAsync for promise-based handling
+        await createFlightTracker.mutateAsync(result.data);
+
+        // Handle success actions
+        resetSearchState();
+        toast("Flight tracker was successfully saved!");
+        // Invalidate and refetch the cards query to show new card
+        utils.flightTrackers.getCards.invalidate();
+    };
+
     return {
         // state
         departureAirport, setDepartureAirport,
@@ -140,5 +178,9 @@ export function useSearchBarState() {
         handleEndDateChange,
         resetSearchState,
         handleFlightTrackerSubmit,
+        handleFlightTrackerSubmitAsync,
+
+        // mutation state
+        createFlightTracker,
     };
 }
