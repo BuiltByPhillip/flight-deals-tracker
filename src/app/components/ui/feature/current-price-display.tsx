@@ -15,23 +15,9 @@ interface CurrentPriceDisplayProps {
 export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }: CurrentPriceDisplayProps) {
   const { isLoading, price, currency, error } = state;
 
-  // Show the check price button if no data or error
+  // Hide completely when no data
   if (!isLoading && price === null && !error) {
-    return (
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={onCheckPrice}
-        disabled={disabled}
-        className={cn(
-          "w-full mb-3 text-sm border-dashed hover:border-solid transition-all duration-200",
-          className
-        )}
-      >
-        <Search className="w-4 h-4 mr-2" />
-        Check Current Price
-      </Button>
-    );
+    return null;
   }
 
   return (
