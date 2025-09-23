@@ -141,7 +141,15 @@ export function HowItWorksSection() {
                   delay: 0.8
                 }}
               >
-                <DashedLineWithPlane size="lg" orientation="horizontal" />
+                <div className="lg:hidden">
+                  <DashedLineWithPlane size="lg" orientation="horizontal" />
+                </div>
+                <div className="hidden lg:block 2xl:hidden">
+                  <DashedLineWithPlane size="lg" orientation="horizontal" />
+                </div>
+                <div className="hidden 2xl:block">
+                  <DashedLineWithPlane size="xl" orientation="horizontal" />
+                </div>
               </motion.div>
 
               {/* Step 2 */}
@@ -160,7 +168,15 @@ export function HowItWorksSection() {
                   delay: 1.2
                 }}
               >
-                <DashedLineWithPlane size="lg" orientation="horizontal" />
+                <div className="lg:hidden">
+                  <DashedLineWithPlane size="lg" orientation="horizontal" />
+                </div>
+                <div className="hidden lg:block 2xl:hidden">
+                  <DashedLineWithPlane size="lg" orientation="horizontal" />
+                </div>
+                <div className="hidden 2xl:block">
+                  <DashedLineWithPlane size="xl" orientation="horizontal" />
+                </div>
               </motion.div>
 
               {/* Step 3 */}

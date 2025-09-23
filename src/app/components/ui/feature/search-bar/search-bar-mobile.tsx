@@ -15,6 +15,8 @@ import { cn } from "~/lib/utils";
 import {type ButtonState} from "~/app/hooks/useRippleEffect";
 import {AnimatedSearchButton} from "~/app/components/ui/feature/animated-search-button";
 import { useUser } from "@clerk/nextjs";
+import { useCurrentPrice } from "~/app/hooks/useCurrentPrice";
+import { CurrentPriceDisplay } from "~/app/components/ui/feature/current-price-display";
 
 type SectionName = "departure" | "arrival" | "startDate" | "endDate" | "additions";
 
@@ -29,6 +31,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
     const [searchState, setSearchState] = useState<ButtonState>('idle');
     const [errorMessage, setErrorMessage] = useState<string>('');
     const priceFieldRef = useRef<HTMLDivElement>(null);
+    const currentPrice = useCurrentPrice();
 
     // Clear error message when state changes to non-error
     useEffect(() => {
@@ -36,6 +39,30 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
             setErrorMessage('');
         }
     }, [searchState]);
+
+    // Clear current price when form data changes
+    useEffect(() => {
+        currentPrice.clearPrice();
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.numLayovers, s.currency]);
+
+    const handleCheckCurrentPrice = () => {
+        // Validate required fields before making API call
+        if (!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate) {
+            currentPrice.clearPrice();
+            return;
+        }
+
+        currentPrice.fetchCurrentPrice({
+            flyFrom: s.departureAirport,
+            flyTo: s.arrivalAirport,
+            dateFrom: s.startDate.toISOString(),
+            dateTo: s.endDate.toISOString(),
+            adults: s.numAdults,
+            children: s.numChildren,
+            currency: s.currency,
+            maxStopovers: s.numLayovers,
+        });
+    };
 
     // Handle outside clicks to reset price field focus
     useEffect(() => {
@@ -175,7 +202,12 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                 </div>
 
                 {/* Bottom Section */}
-                <div className="flex justify-center w-full pb-4 px-4 my-2">
+                <div className="flex flex-col justify-center w-full pb-4 px-4 my-2">
+                    <CurrentPriceDisplay
+                        state={currentPrice}
+                        onCheckPrice={handleCheckCurrentPrice}
+                        disabled={!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate}
+                    />
                     <AnimatedSearchButton
                         showLabel={true}
                         state={searchState}

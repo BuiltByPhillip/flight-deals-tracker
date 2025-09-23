@@ -3,6 +3,7 @@ import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc/trpc";
 import { airportRouter } from "~/server/api/routers/airports";
 import { flightTrackersRouter } from "~/server/api/routers/flightTrackers";
 import { imageRouter } from "~/server/api/routers/images";
+import { kiwiRouter } from "~/server/api/routers/kiwi";
 
 /**
  * This is the primary router for your server.
@@ -14,6 +15,7 @@ export const appRouter = createTRPCRouter({
 	airports: airportRouter,
 	flightTrackers: flightTrackersRouter,
 	images: imageRouter,
+	kiwi: kiwiRouter,
 });
 
 // export type definition of API

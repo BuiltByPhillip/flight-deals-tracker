@@ -2,7 +2,7 @@ import { Plane } from "lucide-react";
 import { cn } from "~/lib/utils";
 
 interface DashedLineWithPlaneProps {
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   orientation?: "horizontal" | "vertical";
   className?: string;
 }
@@ -49,6 +49,26 @@ const sizeConfig = {
     }
   },
   lg: {
+    horizontal: {
+      lineWidth: "w-42",
+      lineHeight: "h-0",
+      borderWidth: "border-t-[2px]",
+      planeContainer: "w-10 h-10",
+      planeIcon: "w-7 h-7",
+      planeOffset: "-top-[19px] left-1/2 -translate-x-1/2",
+      planeRotation: "rotate-45"
+    },
+    vertical: {
+      lineWidth: "w-0",
+      lineHeight: "h-25",
+      borderWidth: "border-l-[3px]",
+      planeContainer: "w-10 h-10",
+      planeIcon: "w-7 h-7",
+      planeOffset: "-left-[20px] top-1/2 -translate-y-1/2",
+      planeRotation: "rotate-[135deg]"
+    }
+  },
+  xl: {
     horizontal: {
       lineWidth: "w-60",
       lineHeight: "h-0",
