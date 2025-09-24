@@ -46,6 +46,7 @@ export const kiwiRouter = createTRPCRouter({
         noDirectFlights: z.boolean(),
         minStopovers: z.number(),
         cheapestWithStopovers: z.number(),
+        cheapestFlightLayovers: z.number(),
       }).optional(),
     }))
     .query(async ({ input }) => {
@@ -255,6 +256,7 @@ export const kiwiRouter = createTRPCRouter({
 
               const minStopovers = fallbackFlights[0]!.stopovers;
               const cheapestWithStopovers = fallbackFlights[0]!.price;
+              const cheapestFlightLayovers = fallbackFlights[0]!.stopovers;
 
               return {
                 success: true,
@@ -265,6 +267,7 @@ export const kiwiRouter = createTRPCRouter({
                   noDirectFlights: true,
                   minStopovers,
                   cheapestWithStopovers,
+                  cheapestFlightLayovers,
                 },
               };
             }
@@ -273,6 +276,7 @@ export const kiwiRouter = createTRPCRouter({
 
         const cheapestPrice = flights.length > 0 ? flights[0]?.price : undefined;
         const minStopovers = flights.length > 0 ? Math.min(...flights.map(f => f.stopovers)) : input.maxStopovers;
+        const cheapestFlightLayovers = flights.length > 0 ? flights[0]?.stopovers ?? 0 : 0;
 
         // Check if user originally requested direct flights but none are available
         const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
@@ -289,6 +293,7 @@ export const kiwiRouter = createTRPCRouter({
             noDirectFlights,
             minStopovers,
             cheapestWithStopovers: cheapestPrice || 0,
+            cheapestFlightLayovers,
           },
         };
 
@@ -314,6 +319,7 @@ export const kiwiRouter = createTRPCRouter({
         noDirectFlights: z.boolean(),
         minStopovers: z.number(),
         cheapestWithStopovers: z.number(),
+        cheapestFlightLayovers: z.number(),
       }).optional(),
     }))
     .mutation(async ({ input }) => {
@@ -343,8 +349,8 @@ export const kiwiRouter = createTRPCRouter({
           adults: input.adults.toString(),
           children: input.children.toString(),
           curr: input.currency,
-          max_stopovers: input.maxStopovers.toString(),
-          limit: "1", // Only get the cheapest
+          max_stopovers: "5", // Search with max layovers to get all options
+          limit: "100", // Get multiple flights to analyze
           sort: "price",
         });
 
@@ -392,106 +398,50 @@ export const kiwiRouter = createTRPCRouter({
           currency: string;
         };
 
-
-        const cheapestFlight = data.data?.[0];
-
-        // If no flights found and user requested direct flights, try with stopovers
-        if (!cheapestFlight && input.maxStopovers === 0) {
-          console.log("No direct flights found for price check, searching with stopovers...");
-
-          // Create fallback search
-          const fallbackParams = new URLSearchParams({
-            fly_from: input.flyFrom,
-            fly_to: input.flyTo,
-            date_from: formatDateForKiwi(input.dateFrom),
-            date_to: formatDateForKiwi(input.dateFrom), // Same day for outbound
-            adults: input.adults.toString(),
-            children: input.children.toString(),
-            curr: input.currency,
-            max_stopovers: "3",
-            limit: "1",
-            sort: "price",
-          });
-
-          if (input.flightType === "round" && input.dateTo) {
-            fallbackParams.append("return_from", formatDateForKiwi(input.dateTo));
-            fallbackParams.append("return_to", formatDateForKiwi(input.dateTo)); // Same day for return
-          }
-
-          const fallbackResponse = await fetch(
-            `https://tequila-api.kiwi.com/search?${fallbackParams.toString()}`,
-            {
-              headers: {
-                "Accept": "application/json",
-                "apikey": apiKey,
-              },
-            }
-          );
-
-          if (fallbackResponse.ok) {
-            const fallbackData = await fallbackResponse.json() as typeof data;
-            const cheapestWithStopovers = fallbackData.data?.[0];
-
-            if (cheapestWithStopovers) {
-              // Calculate stopovers correctly for round-trip flights
-              let minStopovers = 0;
-              if (input.flightType === "round" && cheapestWithStopovers.route.length > 1) {
-                const totalSegments = cheapestWithStopovers.route.length;
-                const outboundSegments = Math.ceil(totalSegments / 2);
-                const returnSegments = totalSegments - outboundSegments;
-                const outboundStopovers = Math.max(0, outboundSegments - 1);
-                const returnStopovers = Math.max(0, returnSegments - 1);
-                minStopovers = Math.max(outboundStopovers, returnStopovers);
-              } else {
-                minStopovers = Math.max(0, cheapestWithStopovers.route.length - 1);
-              }
-
-              return {
-                success: true,
-                price: cheapestWithStopovers.price,
-                currency: fallbackData.currency,
-                deepLink: cheapestWithStopovers.deep_link,
-                fallbackInfo: {
-                  noDirectFlights: true,
-                  minStopovers,
-                  cheapestWithStopovers: cheapestWithStopovers.price,
-                },
-              };
-            }
-          }
+        if (!data.data || data.data.length === 0) {
+          return {
+            success: false,
+            error: "No flights found",
+          };
         }
 
-        // Calculate stopovers correctly for round-trip flights
-        let minStopovers = input.maxStopovers;
-        if (cheapestFlight) {
-          if (input.flightType === "round" && cheapestFlight.route.length > 1) {
-            const totalSegments = cheapestFlight.route.length;
+        // Process all flights to calculate their layovers and find minimum
+        const flightsWithLayovers = data.data.map(flight => {
+          let layovers = 0;
+          if (input.flightType === "round" && flight.route.length > 1) {
+            const totalSegments = flight.route.length;
             const outboundSegments = Math.ceil(totalSegments / 2);
             const returnSegments = totalSegments - outboundSegments;
             const outboundStopovers = Math.max(0, outboundSegments - 1);
             const returnStopovers = Math.max(0, returnSegments - 1);
-            minStopovers = Math.max(outboundStopovers, returnStopovers);
+            layovers = Math.max(outboundStopovers, returnStopovers);
           } else {
-            minStopovers = Math.max(0, cheapestFlight.route.length - 1);
+            layovers = Math.max(0, flight.route.length - 1);
           }
-        }
+          return { ...flight, layovers };
+        });
 
-        // Check if user originally requested direct flights but cheapest flight has stopovers
+        // Get the cheapest flight (first one, since already sorted by price)
+        const cheapestFlight = flightsWithLayovers[0]!;
+
+        // Find the true minimum layovers available across all flights
+        const actualMinStopovers = Math.min(...flightsWithLayovers.map(f => f.layovers));
+
+        // Check if user's current layover setting is lower than what's available for the route
         const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
-        const userRequestedDirectFlights = originalUserMaxStopovers === 0;
-        const cheapestIsDirectFlight = cheapestFlight && cheapestFlight.route.length === 1;
-        const noDirectFlights = userRequestedDirectFlights && !cheapestIsDirectFlight && !!cheapestFlight;
+        const userNeedsMoreLayovers = originalUserMaxStopovers < actualMinStopovers;
 
         return {
           success: true,
-          price: cheapestFlight?.price,
+          price: cheapestFlight.price,
           currency: data.currency,
-          deepLink: cheapestFlight?.deep_link,
-          fallbackInfo: cheapestFlight ? {
-            noDirectFlights,
-            minStopovers,
+          deepLink: cheapestFlight.deep_link,
+          fallbackInfo: {
+            noDirectFlights: userNeedsMoreLayovers, // Show button when user needs to increase layovers
+            minStopovers: actualMinStopovers, // This is the actual minimum layovers available for the route
             cheapestWithStopovers: cheapestFlight.price,
-          } : undefined,
+            cheapestFlightLayovers: cheapestFlight.layovers, // Layovers for the cheapest flight specifically
+          },
         };
 
       } catch (error) {

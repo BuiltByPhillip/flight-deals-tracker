@@ -105,10 +105,20 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                     className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 cursor-pointer transition-colors"
                   >
                     Current cheapest: {price} {currency}
+                    {state.fallbackInfo && (
+                      <span className="ml-2 text-xs text-muted-foreground font-normal">
+                        ({state.fallbackInfo.cheapestFlightLayovers === 0 ? 'direct' : `${state.fallbackInfo.cheapestFlightLayovers} layover${state.fallbackInfo.cheapestFlightLayovers !== 1 ? 's' : ''}`})
+                      </span>
+                    )}
                   </a>
                 ) : (
                   <span className="font-medium text-green-700 dark:text-green-200">
                     Current cheapest: {price} {currency}
+                    {state.fallbackInfo && (
+                      <span className="ml-2 text-xs text-muted-foreground font-normal">
+                        ({state.fallbackInfo.cheapestFlightLayovers === 0 ? 'direct' : `${state.fallbackInfo.cheapestFlightLayovers} layover${state.fallbackInfo.cheapestFlightLayovers !== 1 ? 's' : ''}`})
+                      </span>
+                    )}
                   </span>
                 )}
               </div>
@@ -122,11 +132,15 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                   }`}>
                     {/* Show warning text as long as button would be visible */}
                     {state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers ? (
-                      <>No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                      currentLayovers === 0 ? (
+                        <>No direct flights • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                      ) : (
+                        <>No flights with {currentLayovers} layover{currentLayovers !== 1 ? 's' : ''} • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                      )
                     ) : state.fallbackInfo.minStopovers === 0 ? (
-                      <>Direct flight</>
+                      <>Route is direct</>
                     ) : (
-                      <>{state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                      <>Route requires {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
                     )}
                   </span>
                   {state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
@@ -136,7 +150,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                       onClick={() => onAdjustLayovers(state.fallbackInfo!.minStopovers)}
                       className="h-6 px-3 py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
                     >
-                      Use {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
+                      Use {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
                     </Button>
                   )}
                 </div>

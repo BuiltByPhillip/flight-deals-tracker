@@ -13,6 +13,7 @@ export interface CurrentPriceState {
     noDirectFlights: boolean;
     minStopovers: number;
     cheapestWithStopovers: number;
+    cheapestFlightLayovers: number;
   } | null;
   lastSearch?: {
     flyFrom: string;
