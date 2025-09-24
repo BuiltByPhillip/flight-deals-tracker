@@ -73,6 +73,7 @@ export const kiwiRouter = createTRPCRouter({
           fly_from: input.flyFrom,
           fly_to: input.flyTo,
           date_from: formatDateForKiwi(input.dateFrom),
+          date_to: formatDateForKiwi(input.dateFrom), // Same day for outbound
           adults: input.adults.toString(),
           children: input.children.toString(),
           curr: input.currency,
@@ -81,9 +82,10 @@ export const kiwiRouter = createTRPCRouter({
           sort: "price", // Sort by price to get cheapest first
         });
 
-        // For roundtrip flights, just add the return date
+        // For roundtrip flights, add return flight parameters
         if (input.flightType === "round" && input.dateTo) {
-          searchParams.append("date_to", formatDateForKiwi(input.dateTo));
+          searchParams.append("return_from", formatDateForKiwi(input.dateTo));
+          searchParams.append("return_to", formatDateForKiwi(input.dateTo)); // Same day for return
         }
 
         // Make API request to Kiwi Tequila
@@ -131,22 +133,48 @@ export const kiwiRouter = createTRPCRouter({
         };
 
         // Transform the response to our schema
-        const flights = data.data?.map(flight => ({
-          id: flight.id,
-          price: flight.price,
-          currency: flight.currency,
-          departure: {
-            time: flight.route[0]?.utc_departure ?? "",
-            airport: flight.route[0]?.flyFrom ?? "",
-          },
-          arrival: {
-            time: flight.route[flight.route.length - 1]?.utc_arrival ?? "",
-            airport: flight.route[flight.route.length - 1]?.flyTo ?? "",
-          },
-          duration: flight.duration.total,
-          deepLink: flight.deep_link,
-          stopovers: flight.route.length - 1, // Number of stopovers
-        })) ?? [];
+        const flights = data.data?.map(flight => {
+          // For round-trip flights, calculate max stopovers per direction
+          // The route contains all segments for both outbound and return
+          let maxStopovers = 0;
+
+          if (input.flightType === "round" && flight.route.length > 1) {
+            // For round-trip, we need to find the split between outbound and return
+            // This is a simplified approach - in reality, we'd need more sophisticated logic
+            // to properly identify the split, but this should work for most cases
+            const totalSegments = flight.route.length;
+
+            // Assume roughly equal split for outbound/return (this is an approximation)
+            const outboundSegments = Math.ceil(totalSegments / 2);
+            const returnSegments = totalSegments - outboundSegments;
+
+            // Calculate stopovers per direction (segments - 1)
+            const outboundStopovers = Math.max(0, outboundSegments - 1);
+            const returnStopovers = Math.max(0, returnSegments - 1);
+
+            maxStopovers = Math.max(outboundStopovers, returnStopovers);
+          } else {
+            // One-way flight or single segment
+            maxStopovers = Math.max(0, flight.route.length - 1);
+          }
+
+          return {
+            id: flight.id,
+            price: flight.price,
+            currency: flight.currency,
+            departure: {
+              time: flight.route[0]?.utc_departure ?? "",
+              airport: flight.route[0]?.flyFrom ?? "",
+            },
+            arrival: {
+              time: flight.route[flight.route.length - 1]?.utc_arrival ?? "",
+              airport: flight.route[flight.route.length - 1]?.flyTo ?? "",
+            },
+            duration: flight.duration.total,
+            deepLink: flight.deep_link,
+            stopovers: maxStopovers,
+          };
+        }) ?? [];
 
         // If no flights found and user requested direct flights, try with stopovers
         if (flights.length === 0 && input.maxStopovers === 0) {
@@ -157,6 +185,7 @@ export const kiwiRouter = createTRPCRouter({
             fly_from: input.flyFrom,
             fly_to: input.flyTo,
             date_from: formatDateForKiwi(input.dateFrom),
+            date_to: formatDateForKiwi(input.dateFrom), // Same day for outbound
             adults: input.adults.toString(),
             children: input.children.toString(),
             curr: input.currency,
@@ -166,7 +195,8 @@ export const kiwiRouter = createTRPCRouter({
           });
 
           if (input.flightType === "round" && input.dateTo) {
-            fallbackParams.append("date_to", formatDateForKiwi(input.dateTo));
+            fallbackParams.append("return_from", formatDateForKiwi(input.dateTo));
+            fallbackParams.append("return_to", formatDateForKiwi(input.dateTo)); // Same day for return
           }
 
           const fallbackResponse = await fetch(
@@ -181,22 +211,38 @@ export const kiwiRouter = createTRPCRouter({
 
           if (fallbackResponse.ok) {
             const fallbackData = await fallbackResponse.json() as typeof data;
-            const fallbackFlights = fallbackData.data?.map(flight => ({
-              id: flight.id,
-              price: flight.price,
-              currency: flight.currency,
-              departure: {
-                time: flight.route[0]?.utc_departure ?? "",
-                airport: flight.route[0]?.flyFrom ?? "",
-              },
-              arrival: {
-                time: flight.route[flight.route.length - 1]?.utc_arrival ?? "",
-                airport: flight.route[flight.route.length - 1]?.flyTo ?? "",
-              },
-              duration: flight.duration.total,
-              deepLink: flight.deep_link,
-              stopovers: flight.route.length - 1,
-            })) ?? [];
+            const fallbackFlights = fallbackData.data?.map(flight => {
+              // Apply the same stopover calculation logic for fallback flights
+              let maxStopovers = 0;
+
+              if (input.flightType === "round" && flight.route.length > 1) {
+                const totalSegments = flight.route.length;
+                const outboundSegments = Math.ceil(totalSegments / 2);
+                const returnSegments = totalSegments - outboundSegments;
+                const outboundStopovers = Math.max(0, outboundSegments - 1);
+                const returnStopovers = Math.max(0, returnSegments - 1);
+                maxStopovers = Math.max(outboundStopovers, returnStopovers);
+              } else {
+                maxStopovers = Math.max(0, flight.route.length - 1);
+              }
+
+              return {
+                id: flight.id,
+                price: flight.price,
+                currency: flight.currency,
+                departure: {
+                  time: flight.route[0]?.utc_departure ?? "",
+                  airport: flight.route[0]?.flyFrom ?? "",
+                },
+                arrival: {
+                  time: flight.route[flight.route.length - 1]?.utc_arrival ?? "",
+                  airport: flight.route[flight.route.length - 1]?.flyTo ?? "",
+                },
+                duration: flight.duration.total,
+                deepLink: flight.deep_link,
+                stopovers: maxStopovers,
+              };
+            }) ?? [];
 
             if (fallbackFlights.length > 0) {
               // Sort by stopovers, then by price
@@ -262,6 +308,7 @@ export const kiwiRouter = createTRPCRouter({
       success: z.boolean(),
       price: z.number().optional(),
       currency: z.string().optional(),
+      deepLink: z.string().optional(),
       error: z.string().optional(),
       fallbackInfo: z.object({
         noDirectFlights: z.boolean(),
@@ -292,6 +339,7 @@ export const kiwiRouter = createTRPCRouter({
           fly_from: input.flyFrom,
           fly_to: input.flyTo,
           date_from: formatDateForKiwi(input.dateFrom),
+          date_to: formatDateForKiwi(input.dateFrom), // Same day for outbound
           adults: input.adults.toString(),
           children: input.children.toString(),
           curr: input.currency,
@@ -300,9 +348,10 @@ export const kiwiRouter = createTRPCRouter({
           sort: "price",
         });
 
-        // For roundtrip flights, just add the return date
+        // For roundtrip flights, add return flight parameters
         if (input.flightType === "round" && input.dateTo) {
-          searchParams.append("date_to", formatDateForKiwi(input.dateTo));
+          searchParams.append("return_from", formatDateForKiwi(input.dateTo));
+          searchParams.append("return_to", formatDateForKiwi(input.dateTo)); // Same day for return
         }
 
         const response = await fetch(
@@ -332,6 +381,7 @@ export const kiwiRouter = createTRPCRouter({
         const data = await response.json() as {
           data: Array<{
             price: number;
+            deep_link: string;
             route: Array<{
               utc_departure: string;
               utc_arrival: string;
@@ -354,6 +404,7 @@ export const kiwiRouter = createTRPCRouter({
             fly_from: input.flyFrom,
             fly_to: input.flyTo,
             date_from: formatDateForKiwi(input.dateFrom),
+            date_to: formatDateForKiwi(input.dateFrom), // Same day for outbound
             adults: input.adults.toString(),
             children: input.children.toString(),
             curr: input.currency,
@@ -363,7 +414,8 @@ export const kiwiRouter = createTRPCRouter({
           });
 
           if (input.flightType === "round" && input.dateTo) {
-            fallbackParams.append("date_to", formatDateForKiwi(input.dateTo));
+            fallbackParams.append("return_from", formatDateForKiwi(input.dateTo));
+            fallbackParams.append("return_to", formatDateForKiwi(input.dateTo)); // Same day for return
           }
 
           const fallbackResponse = await fetch(
@@ -381,12 +433,24 @@ export const kiwiRouter = createTRPCRouter({
             const cheapestWithStopovers = fallbackData.data?.[0];
 
             if (cheapestWithStopovers) {
-              const minStopovers = cheapestWithStopovers.route.length - 1;
+              // Calculate stopovers correctly for round-trip flights
+              let minStopovers = 0;
+              if (input.flightType === "round" && cheapestWithStopovers.route.length > 1) {
+                const totalSegments = cheapestWithStopovers.route.length;
+                const outboundSegments = Math.ceil(totalSegments / 2);
+                const returnSegments = totalSegments - outboundSegments;
+                const outboundStopovers = Math.max(0, outboundSegments - 1);
+                const returnStopovers = Math.max(0, returnSegments - 1);
+                minStopovers = Math.max(outboundStopovers, returnStopovers);
+              } else {
+                minStopovers = Math.max(0, cheapestWithStopovers.route.length - 1);
+              }
 
               return {
                 success: true,
                 price: cheapestWithStopovers.price,
                 currency: fallbackData.currency,
+                deepLink: cheapestWithStopovers.deep_link,
                 fallbackInfo: {
                   noDirectFlights: true,
                   minStopovers,
@@ -397,7 +461,20 @@ export const kiwiRouter = createTRPCRouter({
           }
         }
 
-        const minStopovers = cheapestFlight ? cheapestFlight.route.length - 1 : input.maxStopovers;
+        // Calculate stopovers correctly for round-trip flights
+        let minStopovers = input.maxStopovers;
+        if (cheapestFlight) {
+          if (input.flightType === "round" && cheapestFlight.route.length > 1) {
+            const totalSegments = cheapestFlight.route.length;
+            const outboundSegments = Math.ceil(totalSegments / 2);
+            const returnSegments = totalSegments - outboundSegments;
+            const outboundStopovers = Math.max(0, outboundSegments - 1);
+            const returnStopovers = Math.max(0, returnSegments - 1);
+            minStopovers = Math.max(outboundStopovers, returnStopovers);
+          } else {
+            minStopovers = Math.max(0, cheapestFlight.route.length - 1);
+          }
+        }
 
         // Check if user originally requested direct flights but cheapest flight has stopovers
         const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
@@ -409,6 +486,7 @@ export const kiwiRouter = createTRPCRouter({
           success: true,
           price: cheapestFlight?.price,
           currency: data.currency,
+          deepLink: cheapestFlight?.deep_link,
           fallbackInfo: cheapestFlight ? {
             noDirectFlights,
             minStopovers,

@@ -7,6 +7,7 @@ export interface CurrentPriceState {
   isLoading: boolean;
   price: number | null;
   currency: string | null;
+  deepLink: string | null;
   error: string | null;
   fallbackInfo?: {
     noDirectFlights: boolean;
@@ -31,6 +32,7 @@ export function useCurrentPrice() {
     isLoading: false,
     price: null,
     currency: null,
+    deepLink: null,
     error: null,
     fallbackInfo: null,
     lastSearch: null,
@@ -118,6 +120,7 @@ export function useCurrentPrice() {
           isLoading: false,
           price: result.price,
           currency: result.currency ?? params.currency,
+          deepLink: result.deepLink ?? null,
           error: null,
           fallbackInfo: result.fallbackInfo ?? null,
           lastSearch: searchParams,
@@ -141,6 +144,7 @@ export function useCurrentPrice() {
           isLoading: false,
           price: null,
           currency: null,
+          deepLink: null,
           error: result.error ?? "No flights found",
           fallbackInfo: null,
           lastSearch: searchParams,
@@ -153,6 +157,7 @@ export function useCurrentPrice() {
         isLoading: false,
         price: null,
         currency: null,
+        deepLink: null,
         error: error instanceof Error ? error.message : "Failed to fetch price",
         fallbackInfo: null,
         lastSearch: null,
@@ -165,6 +170,7 @@ export function useCurrentPrice() {
       isLoading: false,
       price: null,
       currency: null,
+      deepLink: null,
       error: null,
       fallbackInfo: null,
       lastSearch: null,

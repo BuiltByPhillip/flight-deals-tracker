@@ -16,7 +16,7 @@ interface CurrentPriceDisplayProps {
 }
 
 export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, currentLayovers, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
-  const { isLoading, price, currency, error, canRefresh } = state;
+  const { isLoading, price, currency, deepLink, error, canRefresh } = state;
 
   // Show a message when user has filled out the form but hasn't fetched a price yet
   const hasRequiredFields = !disabled; // disabled is true when required fields are missing
@@ -26,7 +26,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
     if (!isSignedIn) {
       return (
         <div className={cn("w-full mb-3", className)}>
-          <div className="px-4 py-3 rounded-lg border border-muted bg-muted/20">
+          <div className="px-4 py-3 rounded-2xl border border-muted bg-card">
             <div className="flex items-center justify-between">
               <div className="flex items-center text-sm text-muted-foreground">
                 <Lock className="w-4 h-4 mr-2" />
@@ -49,7 +49,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
     // Show price check option for signed-in users
     return (
       <div className={cn("w-full mb-3", className)}>
-        <div className="px-4 py-3 rounded-lg border border-muted bg-muted/20">
+        <div className="px-4 py-3 rounded-2xl border border-muted bg-card">
           <div className="flex items-center justify-between">
             <div className="flex items-center text-sm text-muted-foreground">
               <Search className="w-4 h-4 mr-2" />
@@ -78,10 +78,10 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
   return (
     <div className={cn("w-full mb-3", className)}>
       <div className={cn(
-        "px-4 py-3 rounded-lg border transition-all duration-200",
-        isLoading && "bg-muted/50 border-muted",
-        price && !error && "bg-green-50 border-green-200 dark:bg-green-950/20 dark:border-green-800/30",
-        error && "bg-red-50 border-red-200 dark:bg-red-950/20 dark:border-red-800/30"
+        "px-4 py-3 rounded-2xl border transition-all duration-200 bg-card",
+        isLoading && "border-muted",
+        price && !error && "border-green-200 dark:border-green-800/30",
+        error && "border-red-200 dark:border-red-800/30"
       )}>
         {isLoading && (
           <div className="flex items-center justify-center text-sm text-foreground">
@@ -95,9 +95,20 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
             <div className="flex flex-col text-sm">
               <div className="flex items-center">
                 <TrendingDown className="w-4 h-4 mr-2 text-green-600 dark:text-green-400" />
-                <span className="font-medium text-green-700 dark:text-green-200">
-                  Current cheapest: {price} {currency}
-                </span>
+                {deepLink ? (
+                  <a
+                    href={deepLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 underline decoration-dotted underline-offset-2 cursor-pointer transition-colors"
+                  >
+                    Current cheapest: {price} {currency}
+                  </a>
+                ) : (
+                  <span className="font-medium text-green-700 dark:text-green-200">
+                    Current cheapest: {price} {currency}
+                  </span>
+                )}
               </div>
               {state.fallbackInfo && (
                 <div className="ml-6 mt-1 flex items-center gap-2">
