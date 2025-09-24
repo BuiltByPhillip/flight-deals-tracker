@@ -138,21 +138,33 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                 </div>
               )}
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onCheckPrice}
-              disabled={disabled || !canRefresh || !isSignedIn}
-              className={cn(
-                "text-xs font-medium",
-                !canRefresh || !isSignedIn
-                  ? "opacity-40 cursor-not-allowed"
-                  : "bg-green-50 border-green-300 text-green-700 hover:bg-green-100 hover:border-green-400 hover:text-green-800 dark:bg-green-950/30 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/40 dark:hover:border-green-600 dark:hover:text-green-300"
-              )}
-              title={!isSignedIn ? "Sign in required" : !canRefresh ? "No changes to refresh" : "Refresh price"}
-            >
-              {!isSignedIn ? "Sign In Required" : !canRefresh ? "Up to date" : "Refresh"}
-            </Button>
+{!isSignedIn ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onCheckPrice}
+                disabled={true}
+                className="text-xs font-medium opacity-40 cursor-not-allowed"
+                title="Sign in required"
+              >
+                Sign In Required
+              </Button>
+            ) : !canRefresh ? (
+              <span className="text-xs font-medium text-muted-foreground">
+                Up to date
+              </span>
+            ) : (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onCheckPrice}
+                disabled={disabled}
+                className="text-xs font-medium bg-green-50 border-green-300 text-green-700 hover:bg-green-100 hover:border-green-400 hover:text-green-800 dark:bg-green-950/30 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/40 dark:hover:border-green-600 dark:hover:text-green-300"
+                title="Refresh price"
+              >
+                Refresh
+              </Button>
+            )}
           </div>
         )}
 
