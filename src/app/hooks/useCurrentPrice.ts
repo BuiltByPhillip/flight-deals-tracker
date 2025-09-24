@@ -23,6 +23,7 @@ export interface CurrentPriceState {
     children: number;
     currency: string;
     maxStopovers: number;
+    originalUserMaxStopovers?: number;
   } | null;
   canRefresh: boolean;
 }
@@ -114,6 +115,7 @@ export function useCurrentPrice() {
           children: params.children,
           currency: params.currency,
           maxStopovers: params.maxStopovers,
+          originalUserMaxStopovers: params.originalUserMaxStopovers,
         };
 
         setState({
@@ -138,6 +140,7 @@ export function useCurrentPrice() {
           children: params.children,
           currency: params.currency,
           maxStopovers: params.maxStopovers,
+          originalUserMaxStopovers: params.originalUserMaxStopovers,
         };
 
         setState({

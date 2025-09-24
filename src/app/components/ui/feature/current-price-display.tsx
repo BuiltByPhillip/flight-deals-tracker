@@ -18,6 +18,11 @@ interface CurrentPriceDisplayProps {
 export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, currentLayovers, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
   const { isLoading, price, currency, deepLink, error, canRefresh } = state;
 
+  // Check if user has manually adjusted layovers (different from original)
+  const hasManuallyAdjustedLayovers = state.lastSearch?.originalUserMaxStopovers !== undefined &&
+    currentLayovers !== undefined &&
+    currentLayovers !== state.lastSearch.originalUserMaxStopovers;
+
   // Show a message when user has filled out the form but hasn't fetched a price yet
   const hasRequiredFields = !disabled; // disabled is true when required fields are missing
 
@@ -113,11 +118,20 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
               {state.fallbackInfo && (
                 <div className="ml-6 mt-1 flex items-center gap-2">
                   <span className={`text-xs ${
-                    state.fallbackInfo.noDirectFlights
-                      ? "text-amber-600 dark:text-amber-400"
-                      : "text-muted-foreground"
+                    hasManuallyAdjustedLayovers
+                      ? "text-muted-foreground" // Always muted when manually adjusted
+                      : state.fallbackInfo.noDirectFlights
+                        ? "text-amber-600 dark:text-amber-400"
+                        : "text-muted-foreground"
                   }`}>
-                    {state.fallbackInfo.noDirectFlights ? (
+                    {hasManuallyAdjustedLayovers ? (
+                      // Show default text based on the price result's layovers when manually adjusted
+                      state.fallbackInfo.minStopovers === 0 ? (
+                        <>Direct flight</>
+                      ) : (
+                        <>{state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                      )
+                    ) : state.fallbackInfo.noDirectFlights ? (
                       <>No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
                     ) : state.fallbackInfo.minStopovers === 0 ? (
                       <>Direct flight</>
@@ -125,7 +139,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                       <>Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
                     )}
                   </span>
-                  {state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
+                  {!hasManuallyAdjustedLayovers && state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
                     <Button
                       variant="outline"
                       size="sm"
