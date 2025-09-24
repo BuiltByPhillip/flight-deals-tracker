@@ -176,8 +176,8 @@ export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
                                         className="text-neutral-600 text-xs md:text-sm lg:text-base h-40 md:h-fit pb-10 flex flex-col items-start gap-4 overflow-auto dark:text-neutral-400 [mask:linear-gradient(to_bottom,white,white,transparent)] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
                                     >
                                         <div className="flex flex-col gap-2">
-                                            <p><strong>Departure:</strong> {new Date(active.startDate).toLocaleDateString()}</p>
-                                            <p><strong>Return:</strong> {new Date(active.endDate).toLocaleDateString()}</p>
+                                            <p><strong>Departure:</strong> {new Date(active.startDate).toLocaleDateString('en-GB')}</p>
+                                            <p><strong>Return:</strong> {new Date(active.endDate).toLocaleDateString('en-GB')}</p>
                                             <p><strong>Route:</strong> {active.flyFrom} → {active.flyTo}</p>
                                             <p><strong>Price:</strong> {active.price} {active.currency}</p>
                                         </div>
@@ -416,7 +416,7 @@ const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, reverseExitDel
                                     </span>
 
                                     <span className="text-muted-foreground text-xs">
-                                        {new Date(card.startDate).toLocaleDateString()}
+                                        {new Date(card.startDate).toLocaleDateString('en-GB')}
                                     </span>
                                 </div>
 
@@ -434,7 +434,7 @@ const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, reverseExitDel
                                     </span>
 
                                     <span className="text-muted-foreground text-xs">
-                                        {new Date(card.endDate).toLocaleDateString()}
+                                        {new Date(card.endDate).toLocaleDateString('en-GB')}
                                     </span>
                                 </div>
                             </div>
