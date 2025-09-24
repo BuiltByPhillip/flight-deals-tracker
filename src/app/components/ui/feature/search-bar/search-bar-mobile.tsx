@@ -197,7 +197,13 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             <DatePicker
                                 heading={"Return"}
                                 selectedDate={s.endDate}
-                                onDateChange={s.handleEndDateChange}
+                                onDateChange={(date) => {
+                                    s.handleEndDateChange(date);
+                                    // Close the return date dropdown when a date is selected
+                                    if (date) {
+                                        setEndDateOpen(false);
+                                    }
+                                }}
                                 isOpen={endDateOpen}
                                 onOpenChange={setEndDateOpen}
                                 monthRender={s.endDate ?? s.startDate}
