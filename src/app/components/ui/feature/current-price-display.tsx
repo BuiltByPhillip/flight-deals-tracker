@@ -13,7 +13,7 @@ interface CurrentPriceDisplayProps {
 }
 
 export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }: CurrentPriceDisplayProps) {
-  const { isLoading, price, currency, error } = state;
+  const { isLoading, price, currency, error, canRefresh } = state;
 
   // Hide completely when no data
   if (!isLoading && price === null && !error) {
@@ -44,9 +44,19 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }
                   Current cheapest: {price} {currency}
                 </span>
               </div>
-              {state.fallbackInfo?.noDirectFlights && (
-                <span className="text-xs text-amber-600 dark:text-amber-400 ml-6 mt-1">
-                  No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
+              {state.fallbackInfo && (
+                <span className={`text-xs ml-6 mt-1 ${
+                  state.fallbackInfo.noDirectFlights
+                    ? "text-amber-600 dark:text-amber-400"
+                    : "text-muted-foreground"
+                }`}>
+                  {state.fallbackInfo.noDirectFlights ? (
+                    <>No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                  ) : state.fallbackInfo.minStopovers === 0 ? (
+                    <>Direct flight</>
+                  ) : (
+                    <>Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                  )}
                 </span>
               )}
             </div>
@@ -54,10 +64,16 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }
               variant="ghost"
               size="sm"
               onClick={onCheckPrice}
-              disabled={disabled}
-              className="text-xs opacity-60 hover:opacity-100"
+              disabled={disabled || !canRefresh}
+              className={cn(
+                "text-xs",
+                !canRefresh
+                  ? "opacity-40 cursor-not-allowed"
+                  : "opacity-60 hover:opacity-100"
+              )}
+              title={!canRefresh ? "No changes to refresh" : "Refresh price"}
             >
-              Refresh
+              {!canRefresh ? "Up to date" : "Refresh"}
             </Button>
           </div>
         )}

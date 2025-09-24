@@ -33,6 +33,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
     const [errorMessage, setErrorMessage] = useState<string>('');
     const priceFieldRef = useRef<HTMLDivElement>(null);
     const currentPrice = useCurrentPrice();
+    const [originalUserLayovers, setOriginalUserLayovers] = useState<number>(s.numLayovers);
 
     // Clear error message when state changes to non-error
     useEffect(() => {
@@ -41,43 +42,49 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
         }
     }, [searchState]);
 
+    // Track when user manually changes layovers (not auto-adjustment)
+    useEffect(() => {
+        if (!currentPrice.price) {
+            // No price yet, so this is a user change
+            setOriginalUserLayovers(s.numLayovers);
+        }
+    }, [s.numLayovers, currentPrice.price]);
+
     // Auto-fetch price when required fields are filled
     useEffect(() => {
         if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {
-            // Only fetch if we don't already have a price or if the core route has changed
-            if (!currentPrice.price ||
-                currentPrice.lastSearch?.flyFrom !== s.departureAirport ||
-                currentPrice.lastSearch?.flyTo !== s.arrivalAirport ||
-                currentPrice.lastSearch?.dateFrom !== s.startDate.toISOString() ||
-                currentPrice.lastSearch?.dateTo !== s.endDate.toISOString()) {
+            currentPrice.fetchCurrentPrice({
+                flyFrom: s.departureAirport,
+                flyTo: s.arrivalAirport,
+                dateFrom: s.startDate.toISOString(),
+                dateTo: s.endDate.toISOString(),
+                adults: s.numAdults,
+                children: s.numChildren,
+                currency: s.currency,
+                maxStopovers: s.numLayovers,
+                originalUserMaxStopovers: originalUserLayovers,
+            }, (minStopovers) => {
+                // Auto-update layovers when API finds flights requiring more stops
+                s.setNumLayovers(minStopovers);
 
-                currentPrice.fetchCurrentPrice({
-                    flyFrom: s.departureAirport,
-                    flyTo: s.arrivalAirport,
-                    dateFrom: s.startDate.toISOString(),
-                    dateTo: s.endDate.toISOString(),
-                    adults: s.numAdults,
-                    children: s.numChildren,
-                    currency: s.currency,
-                    maxStopovers: s.numLayovers,
-                }, (minStopovers) => {
-                    // Auto-update layovers when API finds flights requiring more stops
-                    const previousLayovers = s.numLayovers;
-                    s.setNumLayovers(minStopovers);
-
-                    // Show toast notification about the adjustment
-                    const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
-                    toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
-                });
-            }
+                // Show toast notification about the adjustment
+                const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
+                toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
+            });
         } else {
-            // Clear price only when required fields are missing
+            // Clear price when required fields are missing
             currentPrice.clearPrice();
         }
-    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate]);
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.numLayovers, s.currency, originalUserLayovers]);
+
+    // Mark parameters as changed when user modifies them
+    useEffect(() => {
+        if (currentPrice.price || currentPrice.error) {
+            currentPrice.markParametersChanged();
+        }
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.numLayovers, s.currency]);
 
     const handleCheckCurrentPrice = () => {
-        // Only fetch if something has actually changed since last search
         if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {
             const currentParams = {
                 flyFrom: s.departureAirport,
@@ -88,32 +95,18 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                 children: s.numChildren,
                 currency: s.currency,
                 maxStopovers: s.numLayovers,
+                originalUserMaxStopovers: originalUserLayovers,
             };
 
-            const lastSearch = currentPrice.lastSearch;
+            // Force refresh - this will bypass the parameter check
+            currentPrice.fetchCurrentPrice(currentParams, (minStopovers) => {
+                // Auto-update layovers when user clicks refresh and API finds flights requiring more stops
+                s.setNumLayovers(minStopovers);
 
-            // Check if any parameter has changed since last search
-            const hasChanged = !lastSearch ||
-                lastSearch.flyFrom !== currentParams.flyFrom ||
-                lastSearch.flyTo !== currentParams.flyTo ||
-                lastSearch.dateFrom !== currentParams.dateFrom ||
-                lastSearch.dateTo !== currentParams.dateTo ||
-                lastSearch.adults !== currentParams.adults ||
-                lastSearch.children !== currentParams.children ||
-                lastSearch.currency !== currentParams.currency ||
-                lastSearch.maxStopovers !== currentParams.maxStopovers;
-
-            if (hasChanged) {
-                currentPrice.fetchCurrentPrice(currentParams, (minStopovers) => {
-                    // Auto-update layovers when user clicks refresh and API finds flights requiring more stops
-                    s.setNumLayovers(minStopovers);
-
-                    // Show toast notification about the adjustment
-                    const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
-                    toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
-                });
-            }
-            // If nothing changed, do nothing (no API call)
+                // Show toast notification about the adjustment
+                const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
+                toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
+            }, true); // Force refresh = true
         }
     };
 

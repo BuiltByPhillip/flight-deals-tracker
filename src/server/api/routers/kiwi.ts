@@ -12,6 +12,7 @@ const kiwiSearchSchema = z.object({
   currency: z.string().length(3).default("EUR"),
   flightType: z.enum(["round", "oneway"]).default("round"),
   maxStopovers: z.number().min(0).max(5).default(0),
+  originalUserMaxStopovers: z.number().min(0).max(5).optional(),
 });
 
 // Schema for simplified flight result
@@ -225,12 +226,24 @@ export const kiwiRouter = createTRPCRouter({
         }
 
         const cheapestPrice = flights.length > 0 ? flights[0]?.price : undefined;
+        const minStopovers = flights.length > 0 ? Math.min(...flights.map(f => f.stopovers)) : input.maxStopovers;
+
+        // Check if user originally requested direct flights but none are available
+        const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
+        const userRequestedDirectFlights = originalUserMaxStopovers === 0;
+        const hasDirectFlights = flights.some(f => f.stopovers === 0);
+        const noDirectFlights = userRequestedDirectFlights && !hasDirectFlights && flights.length > 0;
 
         return {
           success: true,
           data: flights,
           cheapestPrice,
           currency: data.currency,
+          fallbackInfo: {
+            noDirectFlights,
+            minStopovers,
+            cheapestWithStopovers: cheapestPrice || 0,
+          },
         };
 
       } catch (error) {
@@ -383,10 +396,23 @@ export const kiwiRouter = createTRPCRouter({
           }
         }
 
+        const minStopovers = cheapestFlight ? cheapestFlight.route.length - 1 : input.maxStopovers;
+
+        // Check if user originally requested direct flights but cheapest flight has stopovers
+        const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
+        const userRequestedDirectFlights = originalUserMaxStopovers === 0;
+        const cheapestIsDirectFlight = cheapestFlight && cheapestFlight.route.length === 1;
+        const noDirectFlights = userRequestedDirectFlights && !cheapestIsDirectFlight && !!cheapestFlight;
+
         return {
           success: true,
           price: cheapestFlight?.price,
           currency: data.currency,
+          fallbackInfo: cheapestFlight ? {
+            noDirectFlights,
+            minStopovers,
+            cheapestWithStopovers: cheapestFlight.price,
+          } : undefined,
         };
 
       } catch (error) {
