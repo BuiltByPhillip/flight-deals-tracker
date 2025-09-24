@@ -441,6 +441,148 @@ describe('Kiwi API Router', () => {
       expect(result.fallbackInfo?.cheapestWithStopovers).toBe(300);
       expect(result.deepLink).toBe('https://kiwi.com/cheapest-2-layovers');
     });
+
+    it('should return criteria-specific price when different from absolute cheapest', async () => {
+      const mockApiResponse = {
+        data: [
+          {
+            price: 300, // Cheapest overall with 2 layovers
+            deep_link: 'https://kiwi.com/cheapest-2-layovers',
+            route: [
+              { utc_departure: '2024-10-11T10:00:00Z', utc_arrival: '2024-10-11T12:00:00Z', flyFrom: 'CPH', flyTo: 'AMS' },
+              { utc_departure: '2024-10-11T14:00:00Z', utc_arrival: '2024-10-11T18:00:00Z', flyFrom: 'AMS', flyTo: 'JFK' },
+              { utc_departure: '2024-10-11T20:00:00Z', utc_arrival: '2024-10-12T02:00:00Z', flyFrom: 'JFK', flyTo: 'LAX' }
+            ]
+          },
+          {
+            price: 450, // More expensive but matches user's 1 layover criteria
+            deep_link: 'https://kiwi.com/1-layover',
+            route: [
+              { utc_departure: '2024-10-11T12:00:00Z', utc_arrival: '2024-10-11T14:00:00Z', flyFrom: 'CPH', flyTo: 'JFK' },
+              { utc_departure: '2024-10-11T16:00:00Z', utc_arrival: '2024-10-11T20:00:00Z', flyFrom: 'JFK', flyTo: 'LAX' }
+            ]
+          },
+          {
+            price: 600, // Most expensive but direct
+            deep_link: 'https://kiwi.com/direct',
+            route: [
+              { utc_departure: '2024-10-11T15:00:00Z', utc_arrival: '2024-10-11T18:00:00Z', flyFrom: 'CPH', flyTo: 'LAX' }
+            ]
+          }
+        ],
+        currency: 'EUR'
+      };
+
+      (fetch as any).mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(mockApiResponse)
+      });
+
+      const result = await caller.getCheapestPrice({
+        flyFrom: 'CPH',
+        flyTo: 'LAX',
+        dateFrom: '2024-10-11T00:00:00.000Z',
+        flightType: 'oneway',
+        maxStopovers: 1, // User wants max 1 layover
+        originalUserMaxStopovers: 1
+      });
+
+      expect(result.success).toBe(true);
+      expect(result.price).toBe(300); // Absolute cheapest
+      expect(result.deepLink).toBe('https://kiwi.com/cheapest-2-layovers');
+      expect(result.fallbackInfo?.cheapestFlightLayovers).toBe(2); // Cheapest has 2 layovers
+      expect(result.fallbackInfo?.minStopovers).toBe(0); // Route minimum is 0
+
+      // Criteria-specific price should be returned because it's different
+      expect(result.criteriaSpecificPrice).toBeDefined();
+      expect(result.criteriaSpecificPrice?.price).toBe(450); // Cheapest matching 1 layover criteria
+      expect(result.criteriaSpecificPrice?.layovers).toBe(1);
+      expect(result.criteriaSpecificPrice?.deepLink).toBe('https://kiwi.com/1-layover');
+      expect(result.criteriaSpecificPrice?.currency).toBe('EUR');
+    });
+
+    it('should not return criteria-specific price when same as absolute cheapest', async () => {
+      const mockApiResponse = {
+        data: [
+          {
+            price: 400, // Cheapest flight has 1 layover and matches criteria
+            deep_link: 'https://kiwi.com/1-layover',
+            route: [
+              { utc_departure: '2024-10-11T12:00:00Z', utc_arrival: '2024-10-11T14:00:00Z', flyFrom: 'CPH', flyTo: 'JFK' },
+              { utc_departure: '2024-10-11T16:00:00Z', utc_arrival: '2024-10-11T20:00:00Z', flyFrom: 'JFK', flyTo: 'LAX' }
+            ]
+          },
+          {
+            price: 500, // More expensive direct flight
+            deep_link: 'https://kiwi.com/direct',
+            route: [
+              { utc_departure: '2024-10-11T15:00:00Z', utc_arrival: '2024-10-11T18:00:00Z', flyFrom: 'CPH', flyTo: 'LAX' }
+            ]
+          }
+        ],
+        currency: 'EUR'
+      };
+
+      (fetch as any).mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(mockApiResponse)
+      });
+
+      const result = await caller.getCheapestPrice({
+        flyFrom: 'CPH',
+        flyTo: 'LAX',
+        dateFrom: '2024-10-11T00:00:00.000Z',
+        flightType: 'oneway',
+        maxStopovers: 1, // User wants max 1 layover
+        originalUserMaxStopovers: 1
+      });
+
+      expect(result.success).toBe(true);
+      expect(result.price).toBe(400); // Absolute cheapest
+      expect(result.fallbackInfo?.cheapestFlightLayovers).toBe(1); // Cheapest has 1 layover
+
+      // Criteria-specific price should NOT be returned because it's the same as absolute cheapest
+      expect(result.criteriaSpecificPrice).toBeUndefined();
+    });
+
+    it('should not return criteria-specific price when no flights match criteria', async () => {
+      const mockApiResponse = {
+        data: [
+          {
+            price: 300, // Only available flight has 2 layovers
+            deep_link: 'https://kiwi.com/cheapest-2-layovers',
+            route: [
+              { utc_departure: '2024-10-11T10:00:00Z', utc_arrival: '2024-10-11T12:00:00Z', flyFrom: 'CPH', flyTo: 'AMS' },
+              { utc_departure: '2024-10-11T14:00:00Z', utc_arrival: '2024-10-11T18:00:00Z', flyFrom: 'AMS', flyTo: 'JFK' },
+              { utc_departure: '2024-10-11T20:00:00Z', utc_arrival: '2024-10-12T02:00:00Z', flyFrom: 'JFK', flyTo: 'LAX' }
+            ]
+          }
+        ],
+        currency: 'EUR'
+      };
+
+      (fetch as any).mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(mockApiResponse)
+      });
+
+      const result = await caller.getCheapestPrice({
+        flyFrom: 'CPH',
+        flyTo: 'LAX',
+        dateFrom: '2024-10-11T00:00:00.000Z',
+        flightType: 'oneway',
+        maxStopovers: 0, // User wants direct flights only
+        originalUserMaxStopovers: 0
+      });
+
+      expect(result.success).toBe(true);
+      expect(result.price).toBe(300); // Absolute cheapest
+      expect(result.fallbackInfo?.cheapestFlightLayovers).toBe(2);
+      expect(result.fallbackInfo?.noDirectFlights).toBe(true); // Should trigger fallback warning
+
+      // Criteria-specific price should NOT be returned because no flights match direct flight criteria
+      expect(result.criteriaSpecificPrice).toBeUndefined();
+    });
   });
 
   describe('Error Handling', () => {

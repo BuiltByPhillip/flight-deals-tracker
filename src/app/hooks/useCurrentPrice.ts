@@ -15,6 +15,12 @@ export interface CurrentPriceState {
     cheapestWithStopovers: number;
     cheapestFlightLayovers: number;
   } | null;
+  criteriaSpecificPrice?: {
+    price: number;
+    currency: string;
+    deepLink: string;
+    layovers: number;
+  } | null;
   lastSearch?: {
     flyFrom: string;
     flyTo: string;
@@ -37,6 +43,7 @@ export function useCurrentPrice() {
     deepLink: null,
     error: null,
     fallbackInfo: null,
+    criteriaSpecificPrice: null,
     lastSearch: null,
     canRefresh: true, // Allow initial fetch
   });
@@ -126,6 +133,7 @@ export function useCurrentPrice() {
           deepLink: result.deepLink ?? null,
           error: null,
           fallbackInfo: result.fallbackInfo ?? null,
+          criteriaSpecificPrice: result.criteriaSpecificPrice ?? null,
           lastSearch: searchParams,
           canRefresh: false, // Disable refresh after successful fetch
         });
@@ -151,6 +159,7 @@ export function useCurrentPrice() {
           deepLink: null,
           error: result.error ?? "No flights found",
           fallbackInfo: null,
+          criteriaSpecificPrice: null,
           lastSearch: searchParams,
           canRefresh: false, // Disable refresh after error as well
         });
@@ -164,6 +173,7 @@ export function useCurrentPrice() {
         deepLink: null,
         error: error instanceof Error ? error.message : "Failed to fetch price",
         fallbackInfo: null,
+        criteriaSpecificPrice: null,
         lastSearch: null,
       }));
     }
@@ -177,6 +187,7 @@ export function useCurrentPrice() {
       deepLink: null,
       error: null,
       fallbackInfo: null,
+      criteriaSpecificPrice: null,
       lastSearch: null,
       canRefresh: true, // Allow fetch when cleared
     });

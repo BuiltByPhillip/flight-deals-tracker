@@ -16,7 +16,12 @@ interface CurrentPriceDisplayProps {
 }
 
 export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, currentLayovers, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
-  const { isLoading, price, currency, deepLink, error, canRefresh } = state;
+  const { isLoading, price, currency, deepLink, error, canRefresh, criteriaSpecificPrice } = state;
+
+  // Helper function to format layover text
+  const formatLayoverText = (layovers: number) => {
+    return layovers === 0 ? 'direct' : `${layovers} layover${layovers !== 1 ? 's' : ''}`;
+  };
 
   // Check if user has manually adjusted layovers (different from original)
   const hasManuallyAdjustedLayovers = state.lastSearch?.originalUserMaxStopovers !== undefined &&
@@ -93,95 +98,130 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
         )}
 
         {price && !error && (
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col text-sm">
-              <div className="flex items-center">
-                <TrendingDown className="w-4 h-4 mr-2 text-green-600 dark:text-green-400" />
-                {deepLink ? (
-                  <a
-                    href={deepLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 cursor-pointer transition-colors"
-                  >
-                    Current cheapest: {price} {currency}
-                    {state.fallbackInfo && (
-                      <span className="ml-2 text-xs text-muted-foreground font-normal">
-                        ({state.fallbackInfo.cheapestFlightLayovers === 0 ? 'direct' : `${state.fallbackInfo.cheapestFlightLayovers} layover${state.fallbackInfo.cheapestFlightLayovers !== 1 ? 's' : ''}`})
-                      </span>
-                    )}
-                  </a>
-                ) : (
-                  <span className="font-medium text-green-700 dark:text-green-200">
-                    Current cheapest: {price} {currency}
-                    {state.fallbackInfo && (
-                      <span className="ml-2 text-xs text-muted-foreground font-normal">
-                        ({state.fallbackInfo.cheapestFlightLayovers === 0 ? 'direct' : `${state.fallbackInfo.cheapestFlightLayovers} layover${state.fallbackInfo.cheapestFlightLayovers !== 1 ? 's' : ''}`})
-                      </span>
-                    )}
-                  </span>
-                )}
+          <div className="space-y-3">
+            {/* Absolute cheapest price (always shown) */}
+            <div className="flex items-center justify-between">
+              <div className="flex flex-col text-sm">
+                <div className="flex items-center">
+                  <TrendingDown className="w-4 h-4 mr-2 text-green-600 dark:text-green-400" />
+                  {deepLink ? (
+                    <a
+                      href={deepLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 cursor-pointer transition-colors"
+                    >
+                      Current cheapest: {price} {currency}
+                      {state.fallbackInfo && (
+                        <span className="ml-2 text-xs text-muted-foreground font-normal">
+                          ({formatLayoverText(state.fallbackInfo.cheapestFlightLayovers)})
+                        </span>
+                      )}
+                    </a>
+                  ) : (
+                    <span className="font-medium text-green-700 dark:text-green-200">
+                      Current cheapest: {price} {currency}
+                      {state.fallbackInfo && (
+                        <span className="ml-2 text-xs text-muted-foreground font-normal">
+                          ({formatLayoverText(state.fallbackInfo.cheapestFlightLayovers)})
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </div>
               </div>
-              {state.fallbackInfo && (
-                <div className="ml-6 mt-1 flex items-center gap-2">
-                  <span className={`text-xs ${
-                    // Show orange warning as long as the button would be visible
-                    state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers
-                      ? "text-amber-600 dark:text-amber-400"
-                      : "text-muted-foreground"
-                  }`}>
-                    {/* Show warning text as long as button would be visible */}
-                    {state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers ? (
-                      currentLayovers === 0 ? (
-                        <>No direct flights • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
-                      ) : (
-                        <>No flights with {currentLayovers} layover{currentLayovers !== 1 ? 's' : ''} • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
-                      )
-                    ) : state.fallbackInfo.minStopovers === 0 ? (
+              {!isSignedIn ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={onCheckPrice}
+                  disabled={true}
+                  className="text-xs font-medium opacity-40 cursor-not-allowed"
+                  title="Sign in required"
+                >
+                  Sign In Required
+                </Button>
+              ) : !canRefresh ? (
+                <span className="text-xs font-medium text-muted-foreground">
+                  Up to date
+                </span>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={onCheckPrice}
+                  disabled={disabled}
+                  className="text-xs font-medium bg-brand/10 border-brand text-brand hover:bg-brand/20 hover:border-brand hover:text-brand dark:bg-brand/10 dark:border-brand dark:text-brand dark:hover:bg-brand/20 dark:hover:border-brand dark:hover:text-brand"
+                  title="Refresh price"
+                >
+                  Refresh
+                </Button>
+              )}
+            </div>
+
+            {/* Criteria-specific price (only shown when different) */}
+            {criteriaSpecificPrice && (
+              <div className="flex items-center justify-between">
+                <div className="flex flex-col text-sm">
+                  <div className="flex items-center">
+                    <TrendingDown className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
+                    <a
+                      href={criteriaSpecificPrice.deepLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-blue-700 dark:text-blue-200 hover:text-blue-800 dark:hover:text-blue-100 cursor-pointer transition-colors"
+                    >
+                      Current cheapest for your criteria: {criteriaSpecificPrice.price} {criteriaSpecificPrice.currency}
+                      <span className="ml-2 text-xs text-muted-foreground font-normal">
+                        ({formatLayoverText(criteriaSpecificPrice.layovers)})
+                      </span>
+                    </a>
+                  </div>
+                  <div className="ml-6 mt-1 flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground">
+                      Matches your {formatLayoverText(currentLayovers ?? 0)} preference
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Default fallback info and buttons (shown when no criteria-specific price OR when user needs more layovers) */}
+            {state.fallbackInfo && (!criteriaSpecificPrice || (state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers)) && (
+              <div className="ml-6 flex items-center gap-2">
+                <span className={`text-xs ${
+                  // Show orange warning when user needs more layovers
+                  state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers
+                    ? "text-amber-600 dark:text-amber-400"
+                    : "text-muted-foreground"
+                }`}>
+                  {/* Show warning text when user needs more layovers */}
+                  {state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers ? (
+                    currentLayovers === 0 ? (
+                      <>No direct flights • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                    ) : (
+                      <>No flights with {currentLayovers} layover{currentLayovers !== 1 ? 's' : ''} • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                    )
+                  ) : !criteriaSpecificPrice ? (
+                    // Only show route info when criteria-specific price is not shown
+                    state.fallbackInfo.minStopovers === 0 ? (
                       <>Route is direct</>
                     ) : (
                       <>Route requires {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
-                    )}
-                  </span>
-                  {state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onAdjustLayovers(state.fallbackInfo!.minStopovers)}
-                      className="h-6 px-3 py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
-                    >
-                      Use {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
-                    </Button>
-                  )}
-                </div>
-              )}
-            </div>
-{!isSignedIn ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onCheckPrice}
-                disabled={true}
-                className="text-xs font-medium opacity-40 cursor-not-allowed"
-                title="Sign in required"
-              >
-                Sign In Required
-              </Button>
-            ) : !canRefresh ? (
-              <span className="text-xs font-medium text-muted-foreground">
-                Up to date
-              </span>
-            ) : (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onCheckPrice}
-                disabled={disabled}
-                className="text-xs font-medium bg-brand/10 border-brand text-brand hover:bg-brand/20 hover:border-brand hover:text-brand dark:bg-brand/10 dark:border-brand dark:text-brand dark:hover:bg-brand/20 dark:hover:border-brand dark:hover:text-brand"
-                title="Refresh price"
-              >
-                Refresh
-              </Button>
+                    )
+                  ) : null}
+                </span>
+                {state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onAdjustLayovers(state.fallbackInfo!.minStopovers)}
+                    className="h-6 px-3 py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
+                  >
+                    Use {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
+                  </Button>
+                )}
+              </div>
             )}
           </div>
         )}

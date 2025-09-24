@@ -321,6 +321,12 @@ export const kiwiRouter = createTRPCRouter({
         cheapestWithStopovers: z.number(),
         cheapestFlightLayovers: z.number(),
       }).optional(),
+      criteriaSpecificPrice: z.object({
+        price: z.number(),
+        currency: z.string(),
+        deepLink: z.string(),
+        layovers: z.number(),
+      }).optional(),
     }))
     .mutation(async ({ input }) => {
       try {
@@ -427,9 +433,18 @@ export const kiwiRouter = createTRPCRouter({
         // Find the true minimum layovers available across all flights
         const actualMinStopovers = Math.min(...flightsWithLayovers.map(f => f.layovers));
 
-        // Check if user's current layover setting is lower than what's available for the route
+        // Find the cheapest flight that matches the user's layover criteria
         const originalUserMaxStopovers = input.originalUserMaxStopovers ?? input.maxStopovers;
+        const criteriaMatchingFlights = flightsWithLayovers.filter(f => f.layovers <= originalUserMaxStopovers);
+        const cheapestForCriteria = criteriaMatchingFlights.length > 0 ? criteriaMatchingFlights[0] : null;
+
+        // Check if user's current layover setting is lower than what's available for the route
         const userNeedsMoreLayovers = originalUserMaxStopovers < actualMinStopovers;
+
+        // Determine if we should show the criteria-specific price (only if different from absolute cheapest)
+        const shouldShowCriteriaPrice = cheapestForCriteria &&
+          (cheapestForCriteria.price !== cheapestFlight.price ||
+           cheapestForCriteria.layovers !== cheapestFlight.layovers);
 
         return {
           success: true,
@@ -442,6 +457,12 @@ export const kiwiRouter = createTRPCRouter({
             cheapestWithStopovers: cheapestFlight.price,
             cheapestFlightLayovers: cheapestFlight.layovers, // Layovers for the cheapest flight specifically
           },
+          criteriaSpecificPrice: shouldShowCriteriaPrice ? {
+            price: cheapestForCriteria.price,
+            currency: data.currency,
+            deepLink: cheapestForCriteria.deep_link,
+            layovers: cheapestForCriteria.layovers,
+          } : undefined,
         };
 
       } catch (error) {
