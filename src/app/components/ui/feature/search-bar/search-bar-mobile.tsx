@@ -105,18 +105,20 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
             };
 
             // Force refresh - this will bypass the parameter check
-            currentPrice.fetchCurrentPrice(currentParams, (minStopovers) => {
-                // Set the expected layover value before updating (so we know it's a system change)
-                setLastApiLayovers(minStopovers);
-
-                // Auto-update layovers when user clicks refresh and API finds flights requiring more stops
-                s.setNumLayovers(minStopovers);
-
-                // Show toast notification about the adjustment
-                const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
-                toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
-            }, true); // Force refresh = true
+            currentPrice.fetchCurrentPrice(currentParams, undefined, true); // Force refresh = true, no auto-adjustment callback
         }
+    };
+
+    const handleAdjustLayovers = (minStopovers: number) => {
+        // Set the expected layover value before updating (so we know it's a system change)
+        setLastApiLayovers(minStopovers);
+
+        // Update layovers when user clicks the button
+        s.setNumLayovers(minStopovers);
+
+        // Show toast notification about the adjustment
+        const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
+        toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
     };
 
     // Handle outside clicks to reset price field focus
@@ -278,6 +280,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                     <CurrentPriceDisplay
                         state={currentPrice}
                         onCheckPrice={handleCheckCurrentPrice}
+                        onAdjustLayovers={handleAdjustLayovers}
+                        currentLayovers={s.numLayovers}
                         disabled={!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate}
                         isSignedIn={isSignedIn}
                     />

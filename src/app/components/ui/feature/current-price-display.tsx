@@ -8,12 +8,14 @@ import type { CurrentPriceState } from "~/app/hooks/useCurrentPrice";
 interface CurrentPriceDisplayProps {
   state: CurrentPriceState;
   onCheckPrice: () => void;
+  onAdjustLayovers?: (minStopovers: number) => void;
+  currentLayovers?: number;
   className?: string;
   disabled?: boolean;
   isSignedIn?: boolean;
 }
 
-export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
+export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, currentLayovers, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
   const { isLoading, price, currency, error, canRefresh } = state;
 
   // Show a message when user has filled out the form but hasn't fetched a price yet
@@ -54,11 +56,11 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled, 
               <span>Click to check current prices</span>
             </div>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={onCheckPrice}
               disabled={disabled}
-              className="text-xs opacity-60 hover:opacity-100"
+              className="text-xs font-medium bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100 hover:border-blue-400 hover:text-blue-800 dark:bg-blue-950/30 dark:border-blue-700 dark:text-blue-400 dark:hover:bg-blue-900/40 dark:hover:border-blue-600 dark:hover:text-blue-300 disabled:opacity-40"
             >
               Check Price
             </Button>
@@ -98,31 +100,43 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled, 
                 </span>
               </div>
               {state.fallbackInfo && (
-                <span className={`text-xs ml-6 mt-1 ${
-                  state.fallbackInfo.noDirectFlights
-                    ? "text-amber-600 dark:text-amber-400"
-                    : "text-muted-foreground"
-                }`}>
-                  {state.fallbackInfo.noDirectFlights ? (
-                    <>No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
-                  ) : state.fallbackInfo.minStopovers === 0 ? (
-                    <>Direct flight</>
-                  ) : (
-                    <>Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                <div className="ml-6 mt-1 flex items-center gap-2">
+                  <span className={`text-xs ${
+                    state.fallbackInfo.noDirectFlights
+                      ? "text-amber-600 dark:text-amber-400"
+                      : "text-muted-foreground"
+                  }`}>
+                    {state.fallbackInfo.noDirectFlights ? (
+                      <>No direct flights • Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                    ) : state.fallbackInfo.minStopovers === 0 ? (
+                      <>Direct flight</>
+                    ) : (
+                      <>Min {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
+                    )}
+                  </span>
+                  {state.fallbackInfo.noDirectFlights && onAdjustLayovers && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onAdjustLayovers(state.fallbackInfo!.minStopovers)}
+                      className="h-6 px-3 py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
+                    >
+                      Use {state.fallbackInfo.minStopovers} stop{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
+                    </Button>
                   )}
-                </span>
+                </div>
               )}
             </div>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={onCheckPrice}
               disabled={disabled || !canRefresh || !isSignedIn}
               className={cn(
-                "text-xs",
+                "text-xs font-medium",
                 !canRefresh || !isSignedIn
                   ? "opacity-40 cursor-not-allowed"
-                  : "opacity-60 hover:opacity-100"
+                  : "bg-green-50 border-green-300 text-green-700 hover:bg-green-100 hover:border-green-400 hover:text-green-800 dark:bg-green-950/30 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/40 dark:hover:border-green-600 dark:hover:text-green-300"
               )}
               title={!isSignedIn ? "Sign in required" : !canRefresh ? "No changes to refresh" : "Refresh price"}
             >
@@ -140,11 +154,11 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled, 
               </span>
             </div>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={onCheckPrice}
               disabled={disabled}
-              className="text-xs opacity-60 hover:opacity-100"
+              className="text-xs font-medium bg-red-50 border-red-300 text-red-700 hover:bg-red-100 hover:border-red-400 hover:text-red-800 dark:bg-red-950/30 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/40 dark:hover:border-red-600 dark:hover:text-red-300 disabled:opacity-40"
             >
               Retry
             </Button>

@@ -124,10 +124,7 @@ export function useCurrentPrice() {
           canRefresh: false, // Disable refresh after successful fetch
         });
 
-        // Auto-update layovers if fallback found flights with more stops than user selected
-        if (result.fallbackInfo?.noDirectFlights && result.fallbackInfo.minStopovers > params.maxStopovers) {
-          onLayoversUpdate?.(result.fallbackInfo.minStopovers);
-        }
+        // Note: Auto-update layovers has been removed - now handled by manual button in UI
       } else {
         const searchParams = {
           flyFrom: params.flyFrom,
