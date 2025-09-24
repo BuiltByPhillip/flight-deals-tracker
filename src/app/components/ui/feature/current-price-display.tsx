@@ -100,7 +100,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                     href={deepLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 underline decoration-dotted underline-offset-2 cursor-pointer transition-colors"
+                    className="font-medium text-green-700 dark:text-green-200 hover:text-green-800 dark:hover:text-green-100 cursor-pointer transition-colors"
                   >
                     Current cheapest: {price} {currency}
                   </a>

@@ -11,7 +11,21 @@ process.env.KIWI_TEQUILA_API_KEY = 'test-api-key';
 describe('Kiwi API Router', () => {
   const createCaller = createCallerFactory(kiwiRouter);
   const caller = createCaller({
-    session: { userId: 'test-user' }, // Mock authenticated user
+    db: {} as any, // Mock database
+    userID: 'test-user',
+    headers: new Headers(),
+    session: {
+      userId: 'test-user',
+      sessionId: 'test-session-id',
+      sessionClaims: {},
+      sessionStatus: 'authenticated',
+      actor: null,
+      isAuthenticated: true,
+      getToken: vi.fn(),
+      has: vi.fn(),
+      debug: vi.fn(),
+      tokenType: 'session_token',
+    } as any, // Cast to any to avoid complex type matching
   });
 
   beforeEach(() => {
