@@ -55,6 +55,7 @@ export function AdditionsSelectionPopover ({isActive, onActivate, selectedAdults
         0,
         selectedLayovers,
         setSelectedLayovers,
+        5 // Maximum 5 layovers
     );
 
 
