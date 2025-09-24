@@ -208,6 +208,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 }}
                                 isOpen={endDateOpen}
                                 onOpenChange={setEndDateOpen}
+                                startDate={s.startDate} // Pass start date for visual muting
                                 monthRender={s.endDate ?? s.startDate}
                             />
                         </div>

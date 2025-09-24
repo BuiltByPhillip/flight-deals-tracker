@@ -21,6 +21,7 @@ interface DatePickerProps {
     onOpenChange?: (open: boolean) => void;
     isOpen?: boolean;
     minDate?: Date | null;
+    startDate?: Date | null; // For muting dates before start date in return date picker
     isActive?: boolean;
     onActivate?: () => void;
     monthRender?: Date | null;
@@ -33,6 +34,7 @@ export function DatePicker({
                                onOpenChange,
                                isOpen,
                                minDate,
+                               startDate,
                                isActive,
                                onActivate,
                                monthRender}: DatePickerProps) {
@@ -88,6 +90,12 @@ export function DatePicker({
                     selected={selectedDate ?? undefined}
                     onSelect={(date) => {onDateChange(date ?? null)}}
                     disabled={date => minDate ? date < minDate : false}
+                    modifiers={startDate ? {
+                        beforeStart: (date) => startDate && date < startDate && (!minDate || date >= minDate)
+                    } : undefined}
+                    modifiersClassNames={startDate ? {
+                        beforeStart: "text-muted-foreground opacity-50"
+                    } : undefined}
                     defaultMonth={monthRender ? monthRender : new Date()}
                     showOutsideDays={false}
                     className={isMobile ? "text-lg mx-auto" : ""}
