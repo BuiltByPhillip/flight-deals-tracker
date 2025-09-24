@@ -35,6 +35,8 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
     const currentPrice = useCurrentPrice();
     const [originalUserLayovers, setOriginalUserLayovers] = useState<number>(s.numLayovers);
     const [lastApiLayovers, setLastApiLayovers] = useState<number | null>(null);
+    const [startDateOpen, setStartDateOpen] = useState(false);
+    const [endDateOpen, setEndDateOpen] = useState(false);
 
     // Clear error message when state changes to non-error
     useEffect(() => {
@@ -174,7 +176,16 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                             <DatePicker
                                 heading={"Start"}
                                 selectedDate={s.startDate}
-                                onDateChange={s.handleStartDateChange}
+                                onDateChange={(date) => {
+                                    s.handleStartDateChange(date);
+                                    // Auto-jump to return date after selecting start date
+                                    if (date) {
+                                        setStartDateOpen(false);
+                                        setEndDateOpen(true);
+                                    }
+                                }}
+                                isOpen={startDateOpen}
+                                onOpenChange={setStartDateOpen}
                                 monthRender={s.startDate}
                             />
                         </div>
@@ -187,7 +198,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 heading={"Return"}
                                 selectedDate={s.endDate}
                                 onDateChange={s.handleEndDateChange}
-                                monthRender={s.endDate}
+                                isOpen={endDateOpen}
+                                onOpenChange={setEndDateOpen}
+                                monthRender={s.endDate ?? s.startDate}
                             />
                         </div>
                     </div>
