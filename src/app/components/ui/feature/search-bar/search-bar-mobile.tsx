@@ -34,6 +34,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
     const priceFieldRef = useRef<HTMLDivElement>(null);
     const currentPrice = useCurrentPrice();
     const [originalUserLayovers, setOriginalUserLayovers] = useState<number>(s.numLayovers);
+    const [lastApiLayovers, setLastApiLayovers] = useState<number | null>(null);
 
     // Clear error message when state changes to non-error
     useEffect(() => {
@@ -64,7 +65,30 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
         }
     }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.currency]);
 
+    // Handle layover changes - only mark as changed if user-initiated (not auto-adjusted)
+    useEffect(() => {
+        if (currentPrice.price || currentPrice.error) {
+            // Check if this is a user-initiated change
+            const isSystemChange = lastApiLayovers !== null && s.numLayovers === lastApiLayovers;
+
+            if (!isSystemChange) {
+                // This is a user-initiated layover change
+                currentPrice.markParametersChanged();
+            }
+
+            // Reset the expected value after checking
+            if (isSystemChange) {
+                setLastApiLayovers(null);
+            }
+        }
+    }, [s.numLayovers]);
+
     const handleCheckCurrentPrice = () => {
+        // Only allow API calls for signed-in users
+        if (!isSignedIn) {
+            return;
+        }
+
         if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {
             const currentParams = {
                 flyFrom: s.departureAirport,
@@ -80,6 +104,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
             // Force refresh - this will bypass the parameter check
             currentPrice.fetchCurrentPrice(currentParams, (minStopovers) => {
+                // Set the expected layover value before updating (so we know it's a system change)
+                setLastApiLayovers(minStopovers);
+
                 // Auto-update layovers when user clicks refresh and API finds flights requiring more stops
                 s.setNumLayovers(minStopovers);
 
@@ -233,6 +260,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                         state={currentPrice}
                         onCheckPrice={handleCheckCurrentPrice}
                         disabled={!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate}
+                        isSignedIn={isSignedIn}
                     />
                     <AnimatedSearchButton
                         showLabel={true}

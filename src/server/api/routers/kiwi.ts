@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createTRPCRouter, publicProcedure } from "~/server/api/trpc/trpc";
+import { createTRPCRouter, publicProcedure, protectedProcedure } from "~/server/api/trpc/trpc";
 
 // Schema for Kiwi flight search request
 const kiwiSearchSchema = z.object({
@@ -34,7 +34,7 @@ const flightResultSchema = z.object({
 });
 
 export const kiwiRouter = createTRPCRouter({
-  searchFlights: publicProcedure
+  searchFlights: protectedProcedure
     .input(kiwiSearchSchema)
     .output(z.object({
       success: z.boolean(),
@@ -256,7 +256,7 @@ export const kiwiRouter = createTRPCRouter({
     }),
 
   // Separate procedure to get just the cheapest price quickly
-  getCheapestPrice: publicProcedure
+  getCheapestPrice: protectedProcedure
     .input(kiwiSearchSchema)
     .output(z.object({
       success: z.boolean(),

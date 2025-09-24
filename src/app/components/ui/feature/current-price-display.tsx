@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, TrendingDown, AlertCircle, Search } from "lucide-react";
+import { Loader2, TrendingDown, AlertCircle, Search, Lock } from "lucide-react";
 import { Button } from "~/app/components/ui/core/button";
 import { cn } from "~/lib/utils";
 import type { CurrentPriceState } from "~/app/hooks/useCurrentPrice";
@@ -10,15 +10,41 @@ interface CurrentPriceDisplayProps {
   onCheckPrice: () => void;
   className?: string;
   disabled?: boolean;
+  isSignedIn?: boolean;
 }
 
-export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }: CurrentPriceDisplayProps) {
+export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled, isSignedIn }: CurrentPriceDisplayProps) {
   const { isLoading, price, currency, error, canRefresh } = state;
 
   // Show a message when user has filled out the form but hasn't fetched a price yet
   const hasRequiredFields = !disabled; // disabled is true when required fields are missing
 
   if (!isLoading && price === null && !error && hasRequiredFields) {
+    // Show authentication required message for non-signed-in users
+    if (!isSignedIn) {
+      return (
+        <div className={cn("w-full mb-3", className)}>
+          <div className="px-4 py-3 rounded-lg border border-muted bg-muted/20">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Lock className="w-4 h-4 mr-2" />
+                <span>Sign in to check current prices</span>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={true}
+                className="text-xs opacity-40 cursor-not-allowed"
+              >
+                Sign In Required
+              </Button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Show price check option for signed-in users
     return (
       <div className={cn("w-full mb-3", className)}>
         <div className="px-4 py-3 rounded-lg border border-muted bg-muted/20">
@@ -91,16 +117,16 @@ export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }
               variant="ghost"
               size="sm"
               onClick={onCheckPrice}
-              disabled={disabled || !canRefresh}
+              disabled={disabled || !canRefresh || !isSignedIn}
               className={cn(
                 "text-xs",
-                !canRefresh
+                !canRefresh || !isSignedIn
                   ? "opacity-40 cursor-not-allowed"
                   : "opacity-60 hover:opacity-100"
               )}
-              title={!canRefresh ? "No changes to refresh" : "Refresh price"}
+              title={!isSignedIn ? "Sign in required" : !canRefresh ? "No changes to refresh" : "Refresh price"}
             >
-              {!canRefresh ? "Up to date" : "Refresh"}
+              {!isSignedIn ? "Sign In Required" : !canRefresh ? "Up to date" : "Refresh"}
             </Button>
           </div>
         )}
