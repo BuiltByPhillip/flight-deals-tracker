@@ -342,6 +342,7 @@ export const kiwiRouter = createTRPCRouter({
           currency: string;
         };
 
+
         const cheapestFlight = data.data?.[0];
 
         // If no flights found and user requested direct flights, try with stopovers

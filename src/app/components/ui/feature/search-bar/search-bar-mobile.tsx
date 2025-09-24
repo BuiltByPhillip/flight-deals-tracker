@@ -50,39 +50,19 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
         }
     }, [s.numLayovers, currentPrice.price]);
 
-    // Auto-fetch price when required fields are filled
+    // Clear price when required fields are missing, but don't auto-fetch
     useEffect(() => {
-        if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {
-            currentPrice.fetchCurrentPrice({
-                flyFrom: s.departureAirport,
-                flyTo: s.arrivalAirport,
-                dateFrom: s.startDate.toISOString(),
-                dateTo: s.endDate.toISOString(),
-                adults: s.numAdults,
-                children: s.numChildren,
-                currency: s.currency,
-                maxStopovers: s.numLayovers,
-                originalUserMaxStopovers: originalUserLayovers,
-            }, (minStopovers) => {
-                // Auto-update layovers when API finds flights requiring more stops
-                s.setNumLayovers(minStopovers);
-
-                // Show toast notification about the adjustment
-                const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;
-                toast.info(`Layovers adjusted to ${stopText} (minimum available)`);
-            });
-        } else {
-            // Clear price when required fields are missing
+        if (!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate) {
             currentPrice.clearPrice();
         }
-    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.numLayovers, s.currency, originalUserLayovers]);
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate]);
 
     // Mark parameters as changed when user modifies them
     useEffect(() => {
         if (currentPrice.price || currentPrice.error) {
             currentPrice.markParametersChanged();
         }
-    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.numLayovers, s.currency]);
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.numAdults, s.numChildren, s.currency]);
 
     const handleCheckCurrentPrice = () => {
         if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {

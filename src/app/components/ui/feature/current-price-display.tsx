@@ -15,7 +15,34 @@ interface CurrentPriceDisplayProps {
 export function CurrentPriceDisplay({ state, onCheckPrice, className, disabled }: CurrentPriceDisplayProps) {
   const { isLoading, price, currency, error, canRefresh } = state;
 
-  // Hide completely when no data
+  // Show a message when user has filled out the form but hasn't fetched a price yet
+  const hasRequiredFields = !disabled; // disabled is true when required fields are missing
+
+  if (!isLoading && price === null && !error && hasRequiredFields) {
+    return (
+      <div className={cn("w-full mb-3", className)}>
+        <div className="px-4 py-3 rounded-lg border border-muted bg-muted/20">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center text-sm text-muted-foreground">
+              <Search className="w-4 h-4 mr-2" />
+              <span>Click to check current prices</span>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onCheckPrice}
+              disabled={disabled}
+              className="text-xs opacity-60 hover:opacity-100"
+            >
+              Check Price
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Hide completely when required fields are missing
   if (!isLoading && price === null && !error) {
     return null;
   }

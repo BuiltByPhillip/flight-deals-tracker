@@ -34,7 +34,7 @@ export function useCurrentPrice() {
     error: null,
     fallbackInfo: null,
     lastSearch: null,
-    canRefresh: false,
+    canRefresh: true, // Allow initial fetch
   });
 
   const getCheapestPrice = api.kiwi.getCheapestPrice.useMutation();
@@ -171,7 +171,7 @@ export function useCurrentPrice() {
       error: null,
       fallbackInfo: null,
       lastSearch: null,
-      canRefresh: false,
+      canRefresh: true, // Allow fetch when cleared
     });
   };
 
