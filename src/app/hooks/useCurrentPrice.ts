@@ -210,20 +210,30 @@ export function useCurrentPrice() {
       const matchingFlights = state.allFlights.filter(flight => flight.layovers <= newMaxStopovers);
 
       if (matchingFlights.length > 0) {
-        // Find the cheapest flight that matches the criteria
-        const cheapestForNewCriteria = matchingFlights.reduce((cheapest, flight) =>
-          flight.price < cheapest.price ? flight : cheapest
-        );
+        // Sort by price to get the cheapest
+        matchingFlights.sort((a, b) => a.price - b.price);
+        const cheapestForNewCriteria = matchingFlights[0];
 
-        // Get the absolute cheapest flight for comparison
-        const absoluteCheapest = state.allFlights.reduce((cheapest, flight) =>
-          flight.price < cheapest.price ? flight : cheapest
-        );
+        // Get the absolute cheapest flight for comparison (already sorted by price from API)
+        const absoluteCheapest = state.allFlights[0]; // First item should be cheapest from API
 
         // Only show criteria-specific price if it's different from absolute cheapest
+        // This prevents showing the same flight twice
         const shouldShowCriteriaPrice =
           cheapestForNewCriteria.price !== absoluteCheapest.price ||
           cheapestForNewCriteria.layovers !== absoluteCheapest.layovers;
+
+        // Debug logging
+        if (process.env.NODE_ENV === "development") {
+          console.log("updateCriteriaForLayovers:", {
+            newMaxStopovers,
+            totalFlights: state.allFlights.length,
+            matchingFlights: matchingFlights.length,
+            cheapestForCriteria: cheapestForNewCriteria,
+            absoluteCheapest,
+            shouldShow: shouldShowCriteriaPrice
+          });
+        }
 
         setState(prev => ({
           ...prev,
@@ -238,7 +248,18 @@ export function useCurrentPrice() {
             deepLink: cheapestForNewCriteria.deepLink,
             layovers: cheapestForNewCriteria.layovers,
           } : null,
-          canRefresh: true, // Allow refresh since criteria changed
+          canRefresh: false, // Don't need refresh since we just updated
+        }));
+      } else {
+        // No flights match the criteria, clear criteria-specific price
+        setState(prev => ({
+          ...prev,
+          criteriaSpecificPrice: null,
+          lastSearch: prev.lastSearch ? {
+            ...prev.lastSearch,
+            maxStopovers: newMaxStopovers,
+            originalUserMaxStopovers: newMaxStopovers,
+          } : prev.lastSearch,
         }));
       }
     }
