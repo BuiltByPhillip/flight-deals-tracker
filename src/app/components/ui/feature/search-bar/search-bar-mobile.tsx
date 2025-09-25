@@ -75,11 +75,12 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
             if (!isSystemChange) {
                 // This is a user-initiated layover change (not from adjustment button)
-                currentPrice.markParametersChanged();
                 // Update the criteria-specific price immediately using existing flight data
                 currentPrice.updateCriteriaForLayovers(s.numLayovers);
                 // Update original user layovers to current value to track manual adjustment
                 setOriginalUserLayovers(s.numLayovers);
+                // NOTE: We don't call markParametersChanged() for layover changes since
+                // we use existing flight data and want to keep showing "Up to date"
             }
 
             // Reset the expected value after checking
