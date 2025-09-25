@@ -1,4 +1,3 @@
-// app/components/SessionProvider.tsx
 'use client';
 
 import React, {type ReactNode, createContext, useContext, useEffect } from 'react';
