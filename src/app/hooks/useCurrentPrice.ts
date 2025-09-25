@@ -21,6 +21,11 @@ export interface CurrentPriceState {
     deepLink: string;
     layovers: number;
   } | null;
+  allFlights?: Array<{
+    price: number;
+    deepLink: string;
+    layovers: number;
+  }> | null;
   lastSearch?: {
     flyFrom: string;
     flyTo: string;
@@ -44,6 +49,7 @@ export function useCurrentPrice() {
     error: null,
     fallbackInfo: null,
     criteriaSpecificPrice: null,
+    allFlights: null,
     lastSearch: null,
     canRefresh: true, // Allow initial fetch
   });
@@ -134,6 +140,7 @@ export function useCurrentPrice() {
           error: null,
           fallbackInfo: result.fallbackInfo ?? null,
           criteriaSpecificPrice: result.criteriaSpecificPrice ?? null,
+          allFlights: result.allFlights ?? null,
           lastSearch: searchParams,
           canRefresh: false, // Disable refresh after successful fetch
         });
@@ -160,6 +167,7 @@ export function useCurrentPrice() {
           error: result.error ?? "No flights found",
           fallbackInfo: null,
           criteriaSpecificPrice: null,
+          allFlights: null,
           lastSearch: searchParams,
           canRefresh: false, // Disable refresh after error as well
         });
@@ -174,6 +182,7 @@ export function useCurrentPrice() {
         error: error instanceof Error ? error.message : "Failed to fetch price",
         fallbackInfo: null,
         criteriaSpecificPrice: null,
+        allFlights: null,
         lastSearch: null,
       }));
     }
@@ -188,9 +197,51 @@ export function useCurrentPrice() {
       error: null,
       fallbackInfo: null,
       criteriaSpecificPrice: null,
+      allFlights: null,
       lastSearch: null,
       canRefresh: true, // Allow fetch when cleared
     });
+  };
+
+  const updateCriteriaForLayovers = (newMaxStopovers: number) => {
+    // Calculate the cheapest price for the new layover criteria using existing flight data
+    if (state.allFlights && state.allFlights.length > 0) {
+      // Filter flights that match the new layover criteria
+      const matchingFlights = state.allFlights.filter(flight => flight.layovers <= newMaxStopovers);
+
+      if (matchingFlights.length > 0) {
+        // Find the cheapest flight that matches the criteria
+        const cheapestForNewCriteria = matchingFlights.reduce((cheapest, flight) =>
+          flight.price < cheapest.price ? flight : cheapest
+        );
+
+        // Get the absolute cheapest flight for comparison
+        const absoluteCheapest = state.allFlights.reduce((cheapest, flight) =>
+          flight.price < cheapest.price ? flight : cheapest
+        );
+
+        // Only show criteria-specific price if it's different from absolute cheapest
+        const shouldShowCriteriaPrice =
+          cheapestForNewCriteria.price !== absoluteCheapest.price ||
+          cheapestForNewCriteria.layovers !== absoluteCheapest.layovers;
+
+        setState(prev => ({
+          ...prev,
+          lastSearch: prev.lastSearch ? {
+            ...prev.lastSearch,
+            maxStopovers: newMaxStopovers,
+            originalUserMaxStopovers: newMaxStopovers,
+          } : prev.lastSearch,
+          criteriaSpecificPrice: shouldShowCriteriaPrice ? {
+            price: cheapestForNewCriteria.price,
+            currency: prev.currency ?? "EUR",
+            deepLink: cheapestForNewCriteria.deepLink,
+            layovers: cheapestForNewCriteria.layovers,
+          } : null,
+          canRefresh: true, // Allow refresh since criteria changed
+        }));
+      }
+    }
   };
 
   return {
@@ -198,5 +249,6 @@ export function useCurrentPrice() {
     fetchCurrentPrice,
     clearPrice,
     markParametersChanged,
+    updateCriteriaForLayovers,
   };
 }

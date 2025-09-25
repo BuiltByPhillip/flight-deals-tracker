@@ -74,7 +74,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
             const isSystemChange = lastApiLayovers !== null && s.numLayovers === lastApiLayovers;
 
             if (!isSystemChange) {
-                // This is a user-initiated layover change
+                // This is a user-initiated layover change (not from adjustment button)
                 currentPrice.markParametersChanged();
                 // Update original user layovers to current value to track manual adjustment
                 setOriginalUserLayovers(s.numLayovers);
@@ -120,6 +120,9 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
         // Update the original user layovers to the new value to hide fallback info
         setOriginalUserLayovers(minStopovers);
+
+        // Update the price criteria to reflect the new layovers without API call
+        currentPrice.updateCriteriaForLayovers(minStopovers);
 
         // Show toast notification about the adjustment
         const stopText = minStopovers === 1 ? "1 stop" : `${minStopovers} stops`;

@@ -327,6 +327,11 @@ export const kiwiRouter = createTRPCRouter({
         deepLink: z.string(),
         layovers: z.number(),
       }).optional(),
+      allFlights: z.array(z.object({
+        price: z.number(),
+        deepLink: z.string(),
+        layovers: z.number(),
+      })).optional(),
     }))
     .mutation(async ({ input }) => {
       try {
@@ -463,6 +468,11 @@ export const kiwiRouter = createTRPCRouter({
             deepLink: cheapestForCriteria.deep_link,
             layovers: cheapestForCriteria.layovers,
           } : undefined,
+          allFlights: flightsWithLayovers.map(flight => ({
+            price: flight.price,
+            deepLink: flight.deep_link,
+            layovers: flight.layovers,
+          })),
         };
 
       } catch (error) {
