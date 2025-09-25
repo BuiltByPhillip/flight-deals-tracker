@@ -5,9 +5,7 @@ import React, {type ReactNode, createContext, useContext, useEffect } from 'reac
 import {api} from '~/trpc/react';
 import type {InferSelectModel} from 'drizzle-orm';
 import { users } from '~/server/db/schema/users';
-import { useRouter } from 'next/navigation';
 import {useAuth} from "@clerk/nextjs";
-import {useQueryClient} from "@tanstack/react-query";
 
 // InferModel<'select'> gives you the shape coming back from your select queries
 type DbUser = InferSelectModel<typeof users>;
