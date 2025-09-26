@@ -1,5 +1,4 @@
 import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} from "@clerk/nextjs";
-import Image from "next/image";
 import {WEBSITE_NAME} from "~/lib/constants";
 import {Button} from "~/app/components/ui/core/button";
 import { Menu } from 'lucide-react';
@@ -26,6 +25,10 @@ import { DialogTitle } from "../../core/dialog";
 export function HeaderMobile() {
     const { isSignedIn } = useUser();
     const [activeSection, setActiveSection] = useState<string>("home");
+    const [isVisible, setIsVisible] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
+    const [isManualNavigation, setIsManualNavigation] = useState(false);
+    const [isSheetOpen, setIsSheetOpen] = useState(false);
 
     const navItems = [
         { label: "Home", href: "#home" },
@@ -34,59 +37,102 @@ export function HeaderMobile() {
     ];
 
     useEffect(() => {
+        let ticking = false;
+        let manualTimeoutId: NodeJS.Timeout | null = null;
+
         const handleScroll = () => {
-            const sections = ["home", "flight-trackers", "how-it-works"];
-            const scrollPosition = window.scrollY;
-            const viewportMiddle = window.innerHeight / 2;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const currentScrollY = window.scrollY;
+                    const sections = ["home", "flight-trackers", "how-it-works"];
+                    const viewportMiddle = window.innerHeight / 2;
 
-            for (const section of sections) {
-                const element = document.getElementById(section);
-                if (element) {
-                    const offsetTop = element.offsetTop;
-                    const offsetBottom = offsetTop + element.offsetHeight;
-
-                    // Check if the middle of the viewport is within this section
-                    const sectionMiddleInView = (scrollPosition + viewportMiddle) >= offsetTop &&
-                                              (scrollPosition + viewportMiddle) < offsetBottom;
-
-                    if (sectionMiddleInView) {
-                        setActiveSection(section);
-                        break;
+                    // Header visibility logic
+                    if (currentScrollY < 100) {
+                        // Always show header when near the top
+                        setIsVisible(true);
+                    } else if (currentScrollY > lastScrollY && currentScrollY > 150) {
+                        // Only hide when scrolling down AND past 150px
+                        setIsVisible(false);
+                    } else if (currentScrollY < lastScrollY) {
+                        // Show when scrolling up
+                        setIsVisible(true);
                     }
-                }
+                    setLastScrollY(currentScrollY);
+
+                    // Active section detection - skip during manual navigation
+                    if (!isManualNavigation) {
+                        for (const section of sections) {
+                            const element = document.getElementById(section);
+                            if (element) {
+                                const offsetTop = element.offsetTop;
+                                const offsetBottom = offsetTop + element.offsetHeight;
+
+                                const sectionMiddleInView = (currentScrollY + viewportMiddle) >= offsetTop &&
+                                                          (currentScrollY + viewportMiddle) < offsetBottom;
+
+                                if (sectionMiddleInView) {
+                                    setActiveSection(section);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    ticking = false;
+                });
+                ticking = true;
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
-        handleScroll(); // Check initial position
+        // Function to safely reset manual navigation
+        const resetManualNavigation = () => {
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            manualTimeoutId = setTimeout(() => {
+                setIsManualNavigation(false);
+                manualTimeoutId = null;
+            }, 2000);
+        };
 
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+        // Reset scroll position on mount
+        window.scrollTo(0, 0);
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // Expose reset function for click handlers
+        (window as any).resetManualNavigation = resetManualNavigation;
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            delete (window as any).resetManualNavigation;
+        };
+    }, [lastScrollY, isManualNavigation]);
 
     return (
-        <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
-            <div className="flex items-center justify-between bg-card w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3">
-                <a href="/public" className="flex items-center gap-2">
-                    <Image
-                        src="/LogoBlack.svg"
-                        alt={`${WEBSITE_NAME} logo (lightmode)`}
-                        width={30}
-                        height={30}
-                        className="block dark:hidden"
-                    />
-                    <Image
-                        src="/LogoWhite.svg"
-                        alt={`${WEBSITE_NAME} logo (darkmode)`}
-                        width={30}
-                        height={30}
-                        className="hidden dark:block"
-                    />
+        <motion.header
+            className="w-full px-4 py-3 sm:px-6 sm:py-4 fixed top-0 left-0 right-0 z-50"
+            initial={{ y: 0 }}
+            animate={{ y: isVisible ? 0 : -100 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
+            <div className="flex items-center justify-between w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3 backdrop-blur-md bg-white/10 dark:bg-black/10 border border-white/20 dark:border-white/10 shadow-lg">
+                <a href="/public" className="flex items-center pl-3">
                     <span className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</span>
                 </a>
                 <div>
-                    <Sheet>
+                    <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
-                            <Button variant="icon" className="bg-card [&>svg]:!w-6 [&>svg]:!h-6">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="!bg-transparent hover:!bg-transparent !border-none !shadow-none !outline-none focus:!outline-none focus-visible:!ring-0 focus-visible:!border-transparent [&>svg]:!w-6 [&>svg]:!h-6"
+                            >
                                 <Menu className="text-foreground" size={50}/>
                             </Button>
                         </SheetTrigger>
@@ -106,8 +152,20 @@ export function HeaderMobile() {
                                                     <button
                                                         key={item.href}
                                                         onClick={() => {
-                                                            scrollToElement(elementId);
+                                                            // Close the sheet first
+                                                            setIsSheetOpen(false);
+
+                                                            // Enable manual navigation protection
+                                                            setIsManualNavigation(true);
                                                             setActiveSection(elementId);
+
+                                                            // Scroll to element
+                                                            scrollToElement(elementId);
+
+                                                            // Reset manual navigation after scroll completes
+                                                            if ((window as any).resetManualNavigation) {
+                                                                (window as any).resetManualNavigation();
+                                                            }
                                                         }}
                                                         className={`relative text-left text-lg leading-6 no-underline transition-colors duration-200 ${
                                                             isActive ? "font-bold text-white" : "text-card-foreground/70 hover:text-white"
@@ -180,6 +238,6 @@ export function HeaderMobile() {
                 </div>
 
             </div>
-        </header>
+        </motion.header>
     );
 }
