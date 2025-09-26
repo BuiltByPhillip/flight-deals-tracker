@@ -27,7 +27,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
           size="sm"
           onClick={onCheckPrice}
           disabled={true}
-          className="text-xs font-medium opacity-40 cursor-not-allowed"
+          className="h-6 px-2.5 py-1 sm:h-8 sm:px-3 sm:py-2 text-xs font-medium opacity-40 cursor-not-allowed"
           title="Sign in required"
         >
           Sign In Required
@@ -43,7 +43,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
           onClick={onCheckPrice}
           disabled={disabled}
           className={cn(
-            "text-xs font-medium",
+            "h-6 px-2.5 py-1 sm:h-8 sm:px-3 sm:py-2 text-xs font-medium",
             error
               ? "bg-brand/10 border-brand text-brand hover:bg-brand/20 hover:border-brand hover:text-brand dark:bg-brand/10 dark:border-brand dark:text-brand dark:hover:bg-brand/20 dark:hover:border-brand dark:hover:text-brand disabled:opacity-40"
               : "bg-brand/10 border-brand text-brand hover:bg-brand/20 hover:border-brand hover:text-brand bg-brand/10 border-brand text-brand hover:bg-brand/20 hover:border-brand hover:text-brand"
@@ -198,8 +198,8 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
 
             {/* Default fallback info and buttons (shown when no criteria-specific price OR when user needs more layovers) */}
             {state.fallbackInfo && (!criteriaSpecificPrice || (state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers)) && (
-              <div className="ml-6 flex items-center gap-2">
-                <span className={`text-xs ${
+              <div className="ml-6 flex items-center gap-2 flex-wrap">
+                <span className={`text-xs whitespace-nowrap ${
                   // Show orange warning when user needs more layovers
                   state.fallbackInfo.noDirectFlights && currentLayovers !== undefined && currentLayovers < state.fallbackInfo.minStopovers
                     ? "text-amber-600 dark:text-amber-400"
@@ -232,7 +232,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                     variant="outline"
                     size="sm"
                     onClick={() => onAdjustLayovers(state.fallbackInfo!.minStopovers)}
-                    className="h-6 px-3 py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
+                    className="h-5 px-2 py-0.5 sm:h-6 sm:px-3 sm:py-1 text-xs bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100 hover:border-amber-400 hover:text-amber-800 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-600 dark:hover:text-amber-300 font-medium"
                   >
                     Use {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}
                   </Button>
