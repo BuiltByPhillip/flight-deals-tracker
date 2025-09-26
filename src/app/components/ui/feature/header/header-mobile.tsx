@@ -27,6 +27,8 @@ export function HeaderMobile() {
     const [activeSection, setActiveSection] = useState<string>("home");
     const [isVisible, setIsVisible] = useState(true);
     const [lastScrollY, setLastScrollY] = useState(0);
+    const [isManualNavigation, setIsManualNavigation] = useState(false);
+    const [isSheetOpen, setIsSheetOpen] = useState(false);
 
     const navItems = [
         { label: "Home", href: "#home" },
@@ -35,53 +37,78 @@ export function HeaderMobile() {
     ];
 
     useEffect(() => {
+        let ticking = false;
+        let manualTimeoutId: NodeJS.Timeout | null = null;
+
         const handleScroll = () => {
-            const currentScrollY = window.scrollY;
-            const sections = ["home", "flight-trackers", "how-it-works"];
-            const viewportMiddle = window.innerHeight / 2;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const currentScrollY = window.scrollY;
+                    const sections = ["home", "flight-trackers", "how-it-works"];
+                    const viewportMiddle = window.innerHeight / 2;
 
-            // Header visibility logic
-            console.log('Scroll:', currentScrollY, 'Last:', lastScrollY, 'Visible:', isVisible);
-
-            if (currentScrollY < 50) {
-                // Always show header at the top of the page
-                setIsVisible(true);
-            } else {
-                if (currentScrollY > lastScrollY) {
-                    // Scrolling down - hide header
-                    setIsVisible(false);
-                } else if (currentScrollY < lastScrollY) {
-                    // Scrolling up - show header
-                    setIsVisible(true);
-                }
-            }
-
-            setLastScrollY(currentScrollY);
-
-            // Active section detection
-            for (const section of sections) {
-                const element = document.getElementById(section);
-                if (element) {
-                    const offsetTop = element.offsetTop;
-                    const offsetBottom = offsetTop + element.offsetHeight;
-
-                    // Check if the middle of the viewport is within this section
-                    const sectionMiddleInView = (currentScrollY + viewportMiddle) >= offsetTop &&
-                                              (currentScrollY + viewportMiddle) < offsetBottom;
-
-                    if (sectionMiddleInView) {
-                        setActiveSection(section);
-                        break;
+                    // Header visibility logic
+                    if (currentScrollY < 50) {
+                        setIsVisible(true);
+                    } else {
+                        if (currentScrollY > lastScrollY) {
+                            setIsVisible(false);
+                        } else if (currentScrollY < lastScrollY) {
+                            setIsVisible(true);
+                        }
                     }
-                }
+                    setLastScrollY(currentScrollY);
+
+                    // Active section detection - skip during manual navigation
+                    if (!isManualNavigation) {
+                        for (const section of sections) {
+                            const element = document.getElementById(section);
+                            if (element) {
+                                const offsetTop = element.offsetTop;
+                                const offsetBottom = offsetTop + element.offsetHeight;
+
+                                const sectionMiddleInView = (currentScrollY + viewportMiddle) >= offsetTop &&
+                                                          (currentScrollY + viewportMiddle) < offsetBottom;
+
+                                if (sectionMiddleInView) {
+                                    setActiveSection(section);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    ticking = false;
+                });
+                ticking = true;
             }
         };
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll(); // Check initial position
+        // Function to safely reset manual navigation
+        const resetManualNavigation = () => {
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            manualTimeoutId = setTimeout(() => {
+                setIsManualNavigation(false);
+                manualTimeoutId = null;
+            }, 2000);
+        };
 
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [lastScrollY]);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // Expose reset function for click handlers
+        (window as any).resetManualNavigation = resetManualNavigation;
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (manualTimeoutId) {
+                clearTimeout(manualTimeoutId);
+            }
+            delete (window as any).resetManualNavigation;
+        };
+    }, [lastScrollY, isManualNavigation]);
 
     return (
         <motion.header
@@ -95,7 +122,7 @@ export function HeaderMobile() {
                     <span className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</span>
                 </a>
                 <div>
-                    <Sheet>
+                    <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                         <SheetTrigger asChild>
                             <Button
                                 variant="ghost"
@@ -121,8 +148,20 @@ export function HeaderMobile() {
                                                     <button
                                                         key={item.href}
                                                         onClick={() => {
-                                                            scrollToElement(elementId);
+                                                            // Close the sheet first
+                                                            setIsSheetOpen(false);
+
+                                                            // Enable manual navigation protection
+                                                            setIsManualNavigation(true);
                                                             setActiveSection(elementId);
+
+                                                            // Scroll to element
+                                                            scrollToElement(elementId);
+
+                                                            // Reset manual navigation after scroll completes
+                                                            if ((window as any).resetManualNavigation) {
+                                                                (window as any).resetManualNavigation();
+                                                            }
                                                         }}
                                                         className={`relative text-left text-lg leading-6 no-underline transition-colors duration-200 ${
                                                             isActive ? "font-bold text-white" : "text-card-foreground/70 hover:text-white"
