@@ -96,9 +96,6 @@ export function HeaderMobile() {
             }, 2000);
         };
 
-        // Reset scroll position on mount
-        window.scrollTo(0, 0);
-
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
 
