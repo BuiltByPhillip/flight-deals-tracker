@@ -187,11 +187,6 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                       </span>
                     </a>
                   </div>
-                  <div className="ml-6 mt-1 flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">
-                      Matches your {formatLayoverText(currentLayovers ?? 0)} preference
-                    </span>
-                  </div>
                 </div>
               </div>
             )}
@@ -217,13 +212,6 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
                         <span className="sm:hidden">No flights with {currentLayovers} layover{currentLayovers !== 1 ? 's' : ''}</span>
                         <span className="hidden sm:inline">No flights with {currentLayovers} layover{currentLayovers !== 1 ? 's' : ''} • Minimum {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</span>
                       </>
-                    )
-                  ) : !criteriaSpecificPrice ? (
-                    // Only show route info when criteria-specific price is not shown
-                    state.fallbackInfo.minStopovers === 0 ? (
-                      <>Route is direct</>
-                    ) : (
-                      <>Route requires {state.fallbackInfo.minStopovers} layover{state.fallbackInfo.minStopovers !== 1 ? 's' : ''}</>
                     )
                   ) : null}
                 </span>
