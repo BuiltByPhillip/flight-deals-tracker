@@ -16,11 +16,11 @@ export function HeaderDesktop() {
 
 
     return (
-        <header className="fixed top-0 w-full px-4 py-3 lg:px-32 lg:py-4 z-[60] pointer-events-none">
+        <header className="fixed top-0 w-full px-4 py-3 lg:px-8 xl:px-32 lg:py-4 z-[60] pointer-events-none">
             <div className="flex items-center justify-between w-full py-4 px-4">
                 {/* Left: Website name (floating) */}
                 <a href="/public" className="z-10 pointer-events-auto">
-                    <span className="font-geist-mono font-extrabold text-3xl uppercase text-foreground tracking-wide" style={{ textShadow: '1px 1px 0 var(--background), -1px -1px 0 var(--background), 1px -1px 0 var(--background), -1px 1px 0 var(--background)' }}>
+                    <span className="font-geist-mono font-extrabold text-2xl lg:text-3xl uppercase text-foreground tracking-wide" style={{ textShadow: '1px 1px 0 var(--background), -1px -1px 0 var(--background), 1px -1px 0 var(--background), -1px 1px 0 var(--background)' }}>
                         {WEBSITE_NAME}
                     </span>
                 </a>
