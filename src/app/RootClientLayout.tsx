@@ -15,7 +15,7 @@ export function RootClientLayout({ children }: { children: React.ReactNode }) {
                 <HeaderDesktop/>
             </div>
 
-            <div className="pt-10 md:pt-8">
+            <div className="pt-10">
                 {children}
             </div>
         </>
