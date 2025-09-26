@@ -61,10 +61,12 @@ export function NavigationMenu({ items, isLoggedIn}: NavigationMenuProps) {
             if (manualTimeoutId) {
                 clearTimeout(manualTimeoutId);
             }
+
+            // Use a fixed 3-second timeout - long enough for any scroll to complete
             manualTimeoutId = setTimeout(() => {
                 setIsManualNavigation(false);
                 manualTimeoutId = null;
-            }, 2000); // Slightly longer than Lenis duration to be safe
+            }, 3000);
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
@@ -98,12 +100,13 @@ export function NavigationMenu({ items, isLoggedIn}: NavigationMenuProps) {
                             onClick={() => {
                                 setIsManualNavigation(true);
                                 setActiveSection(elementId);
-                                scrollToElement(elementId);
 
-                                // Use the safer reset function
+                                // Call reset function BEFORE scrolling to ensure protection is active
                                 if ((window as any).resetManualNavigation) {
                                     (window as any).resetManualNavigation();
                                 }
+
+                                scrollToElement(elementId);
                             }}
                             className={`relative text-sm leading-6 no-underline transition-colors duration-200 ${
                                 isActive ? "font-semibold text-white" : "text-card-foreground/70 hover:text-white"
