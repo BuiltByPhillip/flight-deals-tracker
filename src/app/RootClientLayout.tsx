@@ -6,12 +6,16 @@ import { HeaderDesktop } from "~/app/components/ui/feature/header/header-desktop
 import { HeaderMobile } from "~/app/components/ui/feature/header/header-mobile"; // example
 
 export function RootClientLayout({ children }: { children: React.ReactNode }) {
-    const isMobile = useIsMobile();
-
     return (
         <>
-            {isMobile ? <HeaderMobile /> : <HeaderDesktop />}
-            <div className={isMobile ? "pt-14" : ""}>
+            <div className="block md:hidden">
+                <HeaderMobile/>
+            </div>
+            <div className="hidden md:block">
+                <HeaderDesktop/>
+            </div>
+
+            <div className="pt-10 md:pt-0">
                 {children}
             </div>
         </>
