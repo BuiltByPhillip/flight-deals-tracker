@@ -1,5 +1,4 @@
 import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton, useUser} from "@clerk/nextjs";
-import Image from "next/image";
 import {WEBSITE_NAME} from "~/lib/constants";
 import {Button} from "~/app/components/ui/core/button";
 import { Menu } from 'lucide-react';
@@ -65,28 +64,14 @@ export function HeaderMobile() {
 
     return (
         <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
-            <div className="flex items-center justify-between bg-card w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3">
-                <a href="/public" className="flex items-center gap-2">
-                    <Image
-                        src="/LogoBlack.svg"
-                        alt={`${WEBSITE_NAME} logo (lightmode)`}
-                        width={30}
-                        height={30}
-                        className="block dark:hidden"
-                    />
-                    <Image
-                        src="/LogoWhite.svg"
-                        alt={`${WEBSITE_NAME} logo (darkmode)`}
-                        width={30}
-                        height={30}
-                        className="hidden dark:block"
-                    />
+            <div className="flex items-center justify-between w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3 backdrop-blur-md bg-white/10 dark:bg-black/10 border border-white/20 dark:border-white/10 shadow-lg">
+                <a href="/public" className="flex items-center pl-3">
                     <span className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</span>
                 </a>
                 <div>
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button variant="icon" className="bg-card [&>svg]:!w-6 [&>svg]:!h-6">
+                            <Button variant="icon" className="backdrop-blur-sm bg-white/20 dark:bg-black/20 hover:bg-white/30 dark:hover:bg-black/30 [&>svg]:!w-6 [&>svg]:!h-6">
                                 <Menu className="text-foreground" size={50}/>
                             </Button>
                         </SheetTrigger>

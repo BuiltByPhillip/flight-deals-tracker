@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function FooterSection() {
   const footerSections = [
     {
@@ -39,13 +41,13 @@ export function FooterSection() {
               <h3 className="text-black text-xl font-bold font-sans">{section.title}</h3>
               <div className="flex flex-col gap-4">
                 {section.items.map((item) => (
-                  <a
+                  <Link
                     key={item}
-                    href="#"
+                    href="/under-construction"
                     className="text-black font-sans capitalize leading-tight cursor-pointer hover:text-brand transition-colors"
                   >
                     {item}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
