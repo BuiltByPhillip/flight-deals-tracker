@@ -48,14 +48,15 @@ export function HeaderMobile() {
                     const viewportMiddle = window.innerHeight / 2;
 
                     // Header visibility logic
-                    if (currentScrollY < 50) {
+                    if (currentScrollY < 100) {
+                        // Always show header when near the top
                         setIsVisible(true);
-                    } else {
-                        if (currentScrollY > lastScrollY) {
-                            setIsVisible(false);
-                        } else if (currentScrollY < lastScrollY) {
-                            setIsVisible(true);
-                        }
+                    } else if (currentScrollY > lastScrollY && currentScrollY > 150) {
+                        // Only hide when scrolling down AND past 150px
+                        setIsVisible(false);
+                    } else if (currentScrollY < lastScrollY) {
+                        // Show when scrolling up
+                        setIsVisible(true);
                     }
                     setLastScrollY(currentScrollY);
 
@@ -94,6 +95,9 @@ export function HeaderMobile() {
                 manualTimeoutId = null;
             }, 2000);
         };
+
+        // Reset scroll position on mount
+        window.scrollTo(0, 0);
 
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();

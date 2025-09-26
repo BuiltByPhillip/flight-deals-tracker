@@ -11,7 +11,9 @@ export function RootClientLayout({ children }: { children: React.ReactNode }) {
     return (
         <>
             {isMobile ? <HeaderMobile /> : <HeaderDesktop />}
-            {children}
+            <div className={isMobile ? "pt-14" : ""}>
+                {children}
+            </div>
         </>
     );
 }
