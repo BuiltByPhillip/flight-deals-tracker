@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, TrendingDown, AlertCircle, Search, Lock } from "lucide-react";
+import { Loader2, TrendingDown, AlertCircle, Lock } from "lucide-react";
 import { Button } from "~/app/components/ui/core/button";
 import { cn } from "~/lib/utils";
 import type { CurrentPriceState } from "~/app/hooks/useCurrentPrice";
@@ -62,8 +62,7 @@ export function CurrentPriceDisplay({ state, onCheckPrice, onAdjustLayovers, cur
         <div className="px-4 py-3 rounded-2xl border border-muted bg-card">
           <div className="flex items-center justify-between">
             <div className="flex items-center text-sm text-muted-foreground">
-              <Search className="w-4 h-4 mr-2" />
-              <span>Click to check current prices</span>
+              <span>See current prices</span>
             </div>
             <Button
               variant="outline"
