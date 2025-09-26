@@ -25,6 +25,8 @@ import { DialogTitle } from "../../core/dialog";
 export function HeaderMobile() {
     const { isSignedIn } = useUser();
     const [activeSection, setActiveSection] = useState<string>("home");
+    const [isVisible, setIsVisible] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
 
     const navItems = [
         { label: "Home", href: "#home" },
@@ -34,10 +36,29 @@ export function HeaderMobile() {
 
     useEffect(() => {
         const handleScroll = () => {
+            const currentScrollY = window.scrollY;
             const sections = ["home", "flight-trackers", "how-it-works"];
-            const scrollPosition = window.scrollY;
             const viewportMiddle = window.innerHeight / 2;
 
+            // Header visibility logic
+            console.log('Scroll:', currentScrollY, 'Last:', lastScrollY, 'Visible:', isVisible);
+
+            if (currentScrollY < 50) {
+                // Always show header at the top of the page
+                setIsVisible(true);
+            } else {
+                if (currentScrollY > lastScrollY) {
+                    // Scrolling down - hide header
+                    setIsVisible(false);
+                } else if (currentScrollY < lastScrollY) {
+                    // Scrolling up - show header
+                    setIsVisible(true);
+                }
+            }
+
+            setLastScrollY(currentScrollY);
+
+            // Active section detection
             for (const section of sections) {
                 const element = document.getElementById(section);
                 if (element) {
@@ -45,8 +66,8 @@ export function HeaderMobile() {
                     const offsetBottom = offsetTop + element.offsetHeight;
 
                     // Check if the middle of the viewport is within this section
-                    const sectionMiddleInView = (scrollPosition + viewportMiddle) >= offsetTop &&
-                                              (scrollPosition + viewportMiddle) < offsetBottom;
+                    const sectionMiddleInView = (currentScrollY + viewportMiddle) >= offsetTop &&
+                                              (currentScrollY + viewportMiddle) < offsetBottom;
 
                     if (sectionMiddleInView) {
                         setActiveSection(section);
@@ -56,14 +77,19 @@ export function HeaderMobile() {
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll(); // Check initial position
 
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [lastScrollY]);
 
     return (
-        <header className="w-full px-4 py-3 sm:px-6 sm:py-4">
+        <motion.header
+            className="w-full px-4 py-3 sm:px-6 sm:py-4 fixed top-0 left-0 right-0 z-50"
+            initial={{ y: 0 }}
+            animate={{ y: isVisible ? 0 : -100 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
             <div className="flex items-center justify-between w-full rounded-2xl px-2 py-2 sm:py-3 sm:px-3 backdrop-blur-md bg-white/10 dark:bg-black/10 border border-white/20 dark:border-white/10 shadow-lg">
                 <a href="/public" className="flex items-center pl-3">
                     <span className="font-geist font-medium text-base uppercase">{WEBSITE_NAME}</span>
@@ -71,7 +97,11 @@ export function HeaderMobile() {
                 <div>
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button variant="icon" className="backdrop-blur-sm bg-white/20 dark:bg-black/20 hover:bg-white/30 dark:hover:bg-black/30 [&>svg]:!w-6 [&>svg]:!h-6">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="!bg-transparent hover:!bg-transparent !border-none !shadow-none !outline-none focus:!outline-none focus-visible:!ring-0 focus-visible:!border-transparent [&>svg]:!w-6 [&>svg]:!h-6"
+                            >
                                 <Menu className="text-foreground" size={50}/>
                             </Button>
                         </SheetTrigger>
@@ -165,6 +195,6 @@ export function HeaderMobile() {
                 </div>
 
             </div>
-        </header>
+        </motion.header>
     );
 }
