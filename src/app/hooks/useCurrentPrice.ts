@@ -220,8 +220,8 @@ export function useCurrentPrice() {
         // Only show criteria-specific price if it's different from absolute cheapest
         // This prevents showing the same flight twice
         const shouldShowCriteriaPrice =
-          cheapestForNewCriteria.price !== absoluteCheapest.price ||
-          cheapestForNewCriteria.layovers !== absoluteCheapest.layovers;
+          cheapestForNewCriteria?.price !== absoluteCheapest?.price ||
+          cheapestForNewCriteria?.layovers !== absoluteCheapest?.layovers;
 
         // Debug logging
         if (process.env.NODE_ENV === "development") {
@@ -242,7 +242,7 @@ export function useCurrentPrice() {
             maxStopovers: newMaxStopovers,
             originalUserMaxStopovers: newMaxStopovers,
           } : prev.lastSearch,
-          criteriaSpecificPrice: shouldShowCriteriaPrice ? {
+          criteriaSpecificPrice: shouldShowCriteriaPrice && cheapestForNewCriteria ? {
             price: cheapestForNewCriteria.price,
             currency: prev.currency ?? "EUR",
             deepLink: cheapestForNewCriteria.deepLink,
