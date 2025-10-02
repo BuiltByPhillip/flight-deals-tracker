@@ -1,0 +1,82 @@
+The project is a flight price tracking platform designed to help travelers save money and discover affordable travel opportunities. Its core purpose is to monitor airfare prices in real time and notify users when tickets to their chosen destinations become available at lower prices. The platform is not just about finding the cheapest flights, but about ensuring that people don't overpay for the journeys they want to take. It emphasizes smart savings, transparency, and convenience, making air travel more accessible. By combining price alerts, destination inspiration, and a clear user experience, the project aims to empower travelers to make informed decisions, plan trips with confidence, and feel assured that they are getting genuine value for their money.
+
+## Claude Code Rules
+1. After work has been completed successfully, it should be added to the prompt.txt if it is relevant to the context. If it is minor, it can of course be left out, otherwise it would be a very large file.
+2. Always ask questions if you are not 100% on what I want you to do or if you in general are unsure of something.
+
+## Technical Overview
+
+### Tech Stack
+- **Framework**: Next.js 15.2.3 (App Router) with TypeScript
+- **Database**: PostgreSQL with Drizzle ORM and Neon Database
+- **Authentication**: Clerk for user authentication with Discord OAuth
+- **Styling**: TailwindCSS 4.0.15 with Radix UI components
+- **API**: tRPC v11 for type-safe API calls
+- **State Management**: TanStack Query (React Query) v5
+- **Testing**: Vitest with Testing Library
+- **Deployment**: Vercel with Analytics
+- **Development**: Biome for linting/formatting, Turbo for dev mode
+
+### Project Structure
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── components/ui/      # UI components (core, feature, effects)
+│   ├── hooks/             # Custom React hooks
+│   ├── layout.tsx         # Root layout with Clerk provider
+│   └── page.tsx           # Homepage with sections
+├── server/                # Backend logic
+│   ├── api/               # tRPC routers
+│   ├── db/schema/         # Database schema definitions
+│   ├── dto/               # Data transfer objects
+│   └── types/             # TypeScript type definitions
+├── trpc/                  # tRPC client setup
+├── lib/                   # Utilities and constants
+├── env.js                 # Environment validation
+└── middleware.ts          # Next.js middleware
+```
+
+### Database Schema
+Key tables managed with Drizzle ORM:
+- **flight_trackers**: Core entity storing user flight search preferences (origin, destination, dates, price limits, passenger details)
+- **users**: User profiles (integrated with Clerk)
+- **airports**: Airport data with IATA codes
+- **municipalities**: City/location data
+- **currencies**: Supported currency codes
+- **ticket_classes**: Flight class types (economy, business, etc.)
+- **trip_types**: Round-trip, one-way configurations
+- **flight_tracker_results**: Historical price data and alerts
+
+### API Integration
+- **Kiwi.com API**: Primary flight data provider for price tracking
+- **Unsplash API**: Background images for destinations
+- **Discord OAuth**: Authentication via Clerk
+
+### Key Features Implemented
+1. **Flight Tracker Creation**: Users can set up price alerts for specific routes
+2. **Airport Search**: Auto-complete airport selection
+3. **User Authentication**: Full auth flow with Clerk
+4. **Responsive Design**: Mobile-first UI with dark theme
+5. **Real-time Updates**: tRPC subscriptions for live data
+
+### Development Commands
+- `npm run dev`: Start development server with Turbo
+- `npm run build`: Production build
+- `npm run typecheck`: TypeScript validation
+- `npm run check`: Biome linting
+- `npm run test`: Run Vitest tests
+- `npm run db:push`: Push schema changes to database
+- `npm run db:studio`: Open Drizzle Studio
+
+### Environment Variables
+Required for operation:
+- `DATABASE_URL`: Neon PostgreSQL connection
+- `AUTH_DISCORD_ID/SECRET`: Discord OAuth credentials
+- `UNSPLASH_ACCESS_KEY`: For destination images
+- `AUTH_SECRET`: NextAuth secret for production
+
+### Current Git State
+- Working branch: `development`
+- Main branch: `main` (for PRs)
+- Recent commits focus on migration files and logic simplification
+- Clean working directory
