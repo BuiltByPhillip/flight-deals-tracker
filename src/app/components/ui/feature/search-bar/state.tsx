@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { z } from "zod";
 import { useUser } from "@clerk/nextjs";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { api } from "~/trpc/react";
 import { tripTypeNameToId } from "~/server/mappers/tripTypes";
 import type { TripTypeName } from "~/server/types/tripTypes";
 import { useActiveSection } from "~/app/hooks/useActiveSection";
+import { useUserCurrency } from "~/app/hooks/useUserCurrency";
 
 export const flightTrackerSchema = z.object({
     flyFrom: z.string().min(1),
@@ -27,6 +28,7 @@ export function useSearchBarState() {
     const { isSignedIn } = useUser();
     const utils = api.useUtils();
     const createFlightTracker = api.flightTrackers.create.useMutation();
+    const { currency: detectedCurrency, isLoading: currencyLoading } = useUserCurrency();
 
     const [departureAirport, setDepartureAirport] = useState<string | null>(null);
     const [arrivalAirport, setArrivalAirport] = useState<string | null>(null);
@@ -39,10 +41,25 @@ export function useSearchBarState() {
     const [numLayovers, setNumLayovers] = useState(0);
     const [ticketClass, setTicketClass] = useState("M");
     const [price, setPrice] = useState("");
-    const [currency, setCurrency] = useState("DKK")
+    const [currency, setCurrency] = useState("USD"); // Default to USD initially
+    const [hasUserModifiedCurrency, setHasUserModifiedCurrency] = useState(false);
 
     const searchBarRef = useRef<HTMLDivElement>(null);
     const { activeSection, toggleSection, clearSection } = useActiveSection();
+
+    // Update currency when location-based currency is detected
+    useEffect(() => {
+        if (!currencyLoading && detectedCurrency && !hasUserModifiedCurrency) {
+            // Only update if user hasn't manually changed currency and detection is complete
+            setCurrency(detectedCurrency);
+        }
+    }, [detectedCurrency, currencyLoading, hasUserModifiedCurrency]);
+
+    // Create a wrapper for setCurrency that tracks user modifications
+    const handleSetCurrency = useCallback((newCurrency: string) => {
+        setCurrency(newCurrency);
+        setHasUserModifiedCurrency(true);
+    }, []);
 
     function handleStartDateChange (date: Date | null) {
         if (endDate && date && endDate < date) setEndDate(null);
@@ -69,9 +86,10 @@ export function useSearchBarState() {
         setNumLayovers(0);
         setTicketClass("M");
         setPrice("");
-        setCurrency("DKK");
+        setCurrency(detectedCurrency || "USD"); // Use detected currency or fallback to USD
+        setHasUserModifiedCurrency(false); // Reset the modification flag
         clearSection();
-    }, [clearSection]);
+    }, [clearSection, detectedCurrency]);
 
     const handleFlightTrackerSubmit = (price: number, currency: string, onSuccess?: () => void) => {
         if (!isSignedIn) {
@@ -167,7 +185,7 @@ export function useSearchBarState() {
         numLayovers, setNumLayovers,
         ticketClass, setTicketClass,
         price, setPrice,
-        currency, setCurrency,
+        currency, setCurrency: handleSetCurrency,
 
         // refs & flow
         searchBarRef,
