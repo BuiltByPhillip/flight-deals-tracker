@@ -7,7 +7,7 @@ import { ThemeProvider } from "~/app/components/ui/core/theme-provider"
 import { TRPCReactProvider } from "~/trpc/react";
 import { Toaster } from "~/app/components/ui/core/sonner"
 import { WEBSITE_NAME, WEBSITE_NAME_LOWER } from "~/lib/constants";
-import { Analytics } from "@vercel/analytics/next"
+import { ConditionalAnalytics } from "~/app/components/ConditionalAnalytics"
 import {
 	ClerkProvider,
 	SignInButton,
@@ -22,6 +22,7 @@ import {api} from "~/trpc/server";
 import {SessionProvider} from "~/app/components/SessionProvider";
 import {RootClientLayout} from "~/app/RootClientLayout";
 import {LenisProvider} from "~/app/components/LenisProvider";
+import {CookieConsentBanner} from "~/app/components/ui/feature/cookie-consent-banner";
 
 export const metadata: Metadata = {
 	title: `${WEBSITE_NAME_LOWER}`,
@@ -76,7 +77,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 					<SessionProvider>
 						<LenisProvider>
 							<RootClientLayout>{children}</RootClientLayout>
-							<Analytics/>
+							<ConditionalAnalytics/>
+							<CookieConsentBanner/>
 						</LenisProvider>
 					</SessionProvider>
 
