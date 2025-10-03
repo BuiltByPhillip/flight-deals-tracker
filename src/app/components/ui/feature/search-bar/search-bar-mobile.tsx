@@ -317,7 +317,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
                                 // INSTANT validation - no loading animation if these fail
                                 if (!isSignedIn) {
-                                    throw new Error("You have to be logged in to submit a flight tracker!");
+                                    throw new Error("You have to be logged in to create a flight tracker!");
                                 }
 
                                 if (!s.departureAirport) {
