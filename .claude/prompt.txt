@@ -84,6 +84,14 @@ Required for operation:
   - Comprehensive test coverage with 22 test cases covering all scenarios
   - Files: `src/app/hooks/useUserCurrency.ts`, `src/app/hooks/useUserCurrency.test.ts`, updated search bar state
 
+- **Local Database Development Setup**:
+  - Modified `src/server/db/index.ts` to auto-detect local vs Neon databases
+  - Added conditional driver selection (postgres-js for local, neon-http for remote)
+  - Created `scripts/seed-local.ts` for local database seeding
+  - Local development uses PostgreSQL database `flight-deals-dev`
+  - Environment variables in `.env` file for local development
+  - Commands: `npx tsx scripts/seed-local.ts` to seed, `npm run dev` auto-detects local DB
+
 ### Current Git State
 - Working branch: `development`
 - Main branch: `main` (for PRs)
