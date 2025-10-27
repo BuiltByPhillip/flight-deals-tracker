@@ -101,13 +101,13 @@ export function AnimatedSearchButton({
   const getLabel = () => {
     switch (currentState) {
       case 'loading':
-        return 'Searching...';
+        return 'Creating flight tracker...';
       case 'success':
         return 'Flight tracker added';
       case 'error':
         return currentErrorMessage || 'Failed';
       default:
-        return 'Search';
+        return 'Create flight tracker';
     }
   };
 
