@@ -27,10 +27,8 @@ export const flight_tracker_results = pgTable('flight_tracker_results', {
         .notNull(),
     local_outbound_end_date: timestamp('local_outbound_end_date', { withTimezone: true })
         .notNull(),
-    local_return_start_date: timestamp('local_return_start_date', { withTimezone: true })
-        .notNull(),
-    local_return_end_date: timestamp('local_return_end_date', { withTimezone: true })
-        .notNull(),
+    local_return_start_date: timestamp('local_return_start_date', { withTimezone: true }),
+    local_return_end_date: timestamp('local_return_end_date', { withTimezone: true }),
     price: integer('price')
         .notNull(),
     currency: text('currency')
