@@ -5,7 +5,7 @@ export const createFlightTrackerSchema = z.object({
     flyFrom: z.string().min(3), // IATA code
     flyTo: z.string().min(3),
     startDate: z.string().datetime(),
-    endDate: z.string().datetime(),
+    endDate: z.string().datetime().optional(),
     price: z.number().int(),
     currency: z.string().length(3), // e.g. DKK
     tripTypeId: z.number().int(),
@@ -22,6 +22,8 @@ export const FlightTrackerDTO = createFlightTrackerSchema.extend({
     expiredAt: z.date().nullable(),
     createdAt: z.date(),
     updatedAt: z.date(),
+}).omit({ endDate: true }).extend({
+    endDate: z.string().datetime().optional(),
 })
 
 export type CreateFlightTrackerDto = z.infer<typeof createFlightTrackerSchema>;

@@ -177,7 +177,7 @@ export function ExpandableCard({ showAll, setShowAll }: ExpandableCardProps) {
                                     >
                                         <div className="flex flex-col gap-2">
                                             <p><strong>Departure:</strong> {new Date(active.startDate).toLocaleDateString('en-GB')}</p>
-                                            <p><strong>Return:</strong> {new Date(active.endDate).toLocaleDateString('en-GB')}</p>
+                                            {active.endDate && <p><strong>Return:</strong> {new Date(active.endDate).toLocaleDateString('en-GB')}</p>}
                                             <p><strong>Route:</strong> {active.flyFrom} → {active.flyTo}</p>
                                             <p><strong>Price:</strong> {active.price} {active.currency}</p>
                                         </div>
@@ -434,7 +434,7 @@ const FlightTrackerCard = ({ card, index, isNewCard, isExtraCard, reverseExitDel
                                     </span>
 
                                     <span className="text-muted-foreground text-xs">
-                                        {new Date(card.endDate).toLocaleDateString('en-GB')}
+                                        {card.endDate ? new Date(card.endDate).toLocaleDateString('en-GB') : 'One way'}
                                     </span>
                                 </div>
                             </div>

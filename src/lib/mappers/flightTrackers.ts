@@ -8,7 +8,7 @@ type Card = {
     flyFrom: string;
     flyTo: string;
     startDate: string;
-    endDate: string;
+    endDate: string | undefined;
     departureMunicipality: string;
     destinationMunicipality: string;
     srcImage: string;

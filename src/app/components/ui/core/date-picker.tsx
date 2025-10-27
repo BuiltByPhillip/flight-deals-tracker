@@ -25,6 +25,7 @@ interface DatePickerProps {
     isActive?: boolean;
     onActivate?: () => void;
     monthRender?: Date | null;
+    disabled?: boolean;
 }
 
 export function DatePicker({
@@ -37,7 +38,8 @@ export function DatePicker({
                                startDate,
                                isActive,
                                onActivate,
-                               monthRender}: DatePickerProps) {
+                               monthRender,
+                               disabled}: DatePickerProps) {
 
     const [isMobile, setIsMobile] = useState(false);
 
@@ -57,17 +59,19 @@ export function DatePicker({
     }
 
     return (
-        <Popover open={isOpen} onOpenChange={onOpenChange}>
+        <Popover open={disabled ? false : isOpen} onOpenChange={onOpenChange}>
             <PopoverTrigger asChild>
                 <Button
                     onClick={onActivate}
                     variant="searchBar"
                     data-empty={!selectedDate}
+                    disabled={disabled}
                     className={cn(
                         "flex flex-col gap-0.3 pr-6 h-full items-start rounded-2xl justify-start justify-center min-w-[121px]",
                         isActive
                             ? "bg-primary shadow-md rounded-full"
-                            : "bg-transparent hover:bg-[var(--muted-searchbar)]"
+                            : "bg-transparent hover:bg-[var(--muted-searchbar)]",
+                        disabled && "opacity-50 cursor-not-allowed hover:bg-transparent"
                     )}
                 >
                     <div className="flex justify-between w-full items-center">

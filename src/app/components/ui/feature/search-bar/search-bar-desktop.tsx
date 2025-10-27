@@ -122,6 +122,7 @@ export function SearchBarDesktop({s}: SearchBarDesktopProps) {
                                 onOpenChange={(open) => setOpenDropdown(open ? "endDate" : null)}
                                 isOpen={openDropdown === "endDate"}
                                 monthRender={s.endDate ?? s.startDate}
+                                disabled={s.tripType === "one-way"}
                             />
                         </div>
 

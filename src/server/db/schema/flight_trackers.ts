@@ -24,8 +24,7 @@ export const flight_trackers = pgTable('flight_trackers', {
         .references(() => airports.iataCode, { onDelete: "cascade" }),
     start_date: timestamp('start_date', { withTimezone: true })
         .notNull(),
-    end_date: timestamp('end_date', { withTimezone: true })
-        .notNull(),
+    end_date: timestamp('end_date', { withTimezone: true }),
     price: integer('price')
         .notNull(),
     currency: text('currency')

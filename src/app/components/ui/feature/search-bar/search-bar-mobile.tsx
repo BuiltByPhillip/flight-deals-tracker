@@ -55,10 +55,12 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
 
     // Clear price when required fields are missing, but don't auto-fetch
     useEffect(() => {
-        if (!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate) {
+        const isReturnTrip = s.tripType === "return";
+        const requiredFieldsMissing = !s.departureAirport || !s.arrivalAirport || !s.startDate || (isReturnTrip && !s.endDate);
+        if (requiredFieldsMissing) {
             currentPrice.clearPrice();
         }
-    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate]);
+    }, [s.departureAirport, s.arrivalAirport, s.startDate, s.endDate, s.tripType]);
 
     // Mark parameters as changed when user modifies them
     useEffect(() => {
@@ -96,12 +98,15 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
             return;
         }
 
-        if (s.departureAirport && s.arrivalAirport && s.startDate && s.endDate) {
+        const isReturnTrip = s.tripType === "return";
+        const hasRequiredFields = s.departureAirport && s.arrivalAirport && s.startDate && (!isReturnTrip || s.endDate);
+
+        if (hasRequiredFields && s.startDate) {
             const currentParams = {
-                flyFrom: s.departureAirport,
-                flyTo: s.arrivalAirport,
+                flyFrom: s.departureAirport!,
+                flyTo: s.arrivalAirport!,
                 dateFrom: s.startDate.toISOString(),
-                dateTo: s.endDate.toISOString(),
+                dateTo: s.endDate?.toISOString() ?? s.startDate.toISOString(), // Use start date as fallback for one-way
                 adults: s.numAdults,
                 children: s.numChildren,
                 currency: s.currency,
@@ -221,6 +226,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 onOpenChange={setEndDateOpen}
                                 startDate={s.startDate} // Pass start date for visual muting
                                 monthRender={s.endDate ?? s.startDate}
+                                disabled={s.tripType === "one-way"}
                             />
                         </div>
                     </div>
@@ -294,7 +300,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                         onCheckPrice={handleCheckCurrentPrice}
                         onAdjustLayovers={handleAdjustLayovers}
                         currentLayovers={s.numLayovers}
-                        disabled={!s.departureAirport || !s.arrivalAirport || !s.startDate || !s.endDate}
+                        disabled={!s.departureAirport || !s.arrivalAirport || !s.startDate || (s.tripType === "return" && !s.endDate)}
                         isSignedIn={isSignedIn}
                     />
                     <AnimatedSearchButton
@@ -329,7 +335,7 @@ export function SearchBarMobile({s}: SearchBarMobileProps) {
                                 if (!s.startDate) {
                                     throw new Error("Please select a start date");
                                 }
-                                if (!s.endDate) {
+                                if (s.tripType === "return" && !s.endDate) {
                                     throw new Error("Please select an end date");
                                 }
                                 if (!priceNum || priceNum <= 0) {

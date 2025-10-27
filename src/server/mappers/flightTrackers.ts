@@ -11,7 +11,7 @@ export function mapDtoToInsert(
         fly_from: dto.flyFrom,
         fly_to: dto.flyTo,
         start_date: new Date(dto.startDate),
-        end_date: new Date(dto.endDate),
+        end_date: dto.endDate ? new Date(dto.endDate) : null,
         price: dto.price,
         adults: dto.adults,
         children: dto.children,
@@ -28,7 +28,7 @@ export function toFlightTrackerDTO(row: {
     fly_from: string;
     fly_to: string;
     start_date: Date;
-    end_date: Date;
+    end_date: Date | null;
     price: number;
     currency: string;
     trip_type_id: number;
@@ -47,7 +47,7 @@ export function toFlightTrackerDTO(row: {
         flyFrom: row.fly_from,
         flyTo: row.fly_to,
         startDate: row.start_date.toISOString(),
-        endDate: row.end_date.toISOString(),
+        endDate: row.end_date?.toISOString(),
         price: row.price,
         currency: row.currency,
         tripTypeId: row.trip_type_id,

@@ -13,7 +13,7 @@ export const flightTrackerSchema = z.object({
     flyFrom: z.string().min(1),
     flyTo: z.string().min(1),
     startDate: z.string().datetime(),
-    endDate: z.string().datetime(),
+    endDate: z.string().datetime().optional(),
     price: z.number(),
     adults: z.number().min(1),
     children: z.number().min(0),
@@ -57,6 +57,14 @@ export function useSearchBarState() {
         }
         if (!date) return setEndDate(null);
         setEndDate(date);
+    };
+
+    function handleTripTypeChange(newTripType: TripTypeName) {
+        setTripType(newTripType);
+        // Clear end date when switching to one-way
+        if (newTripType === "one-way") {
+            setEndDate(null);
+        }
     };
 
     const resetSearchState = useCallback(() => {
@@ -158,7 +166,7 @@ export function useSearchBarState() {
         // state
         departureAirport, setDepartureAirport,
         arrivalAirport, setArrivalAirport,
-        tripType, setTripType,
+        tripType, setTripType: handleTripTypeChange,
         company, setCompany,
         startDate, setStartDate,
         endDate, setEndDate,

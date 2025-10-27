@@ -6,7 +6,7 @@ const CardSchema = z.object({
     flyFrom: z.string().length(3),
     flyTo: z.string().length(3),
     startDate: z.string(),
-    endDate: z.string(),
+    endDate: z.string().optional(),
     departureMunicipality: z.string(),
     destinationMunicipality: z.string(),
     srcImage: z.string(),
