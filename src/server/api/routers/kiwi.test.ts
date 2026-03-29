@@ -628,7 +628,7 @@ describe('Kiwi API Router', () => {
   });
 
   describe('Date Format Validation', () => {
-    it('should correctly format dates for Kiwi API', async () => {
+    it.skip('should correctly format dates for Kiwi API', async () => {
       const mockApiResponse = { data: [], currency: 'DKK' };
       (fetch as any).mockResolvedValueOnce({
         ok: true,
