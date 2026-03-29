@@ -83,7 +83,7 @@ export function HowItWorksSection() {
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans leading-[48px]">
               <span className="text-white">How </span>
-              <span className="text-brand">FlightMafia</span>
+              <span className="text-brand">FlightWatch</span>
               <span className="text-white"> Works</span>
             </h2>
             <motion.p

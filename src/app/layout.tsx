@@ -29,12 +29,12 @@ export const metadata: Metadata = {
 	description: "A flight pricing tracker",
 	icons: [{ rel: "icon", url: "/LogoWhite.svg" }],
 	alternates: {
-		canonical: "https://flightmafia.com",
+		canonical: "https://flightwatch.com",
 	},
 	openGraph: {
 		title: `${WEBSITE_NAME_LOWER}`,
 		description: "A flight pricing tracker",
-		url: "https://flightmafia.com",
+		url: "https://flightwatch.com",
 		siteName: `${WEBSITE_NAME_LOWER}`,
 		type: "website",
 	},

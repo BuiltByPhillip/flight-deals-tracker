@@ -35,6 +35,6 @@ export function dtoToCard(
         srcImage: destinationImageDTO.url,
         price: flightDTO.price,
         currency: flightDTO.currency,
-        flightLink: shortLinkDTO.slug ? `https://flightmafia.com/${shortLinkDTO.slug}` : null,
+        flightLink: shortLinkDTO.slug ? `https://flightwatch.com/${shortLinkDTO.slug}` : null,
     };
 }

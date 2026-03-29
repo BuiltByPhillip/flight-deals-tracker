@@ -6,10 +6,10 @@ import {HowItWorksSection} from "~/app/components/ui/feature/sections/how-it-wor
 import {FooterSection} from "~/app/components/ui/feature/sections/footer-section";
 
 export const metadata = {
-  title: "FlightMafia",
+  title: "FlightWatch",
   description: "Track flight deals and get notified when prices drop for your favorite destinations. Set up personalized flight alerts and never miss a great deal.",
   openGraph: {
-    title: "FlightMafia",
+    title: "FlightWatch",
     description: "Track flight deals and get notified when prices drop for your favorite destinations.",
   },
 };

@@ -13,7 +13,7 @@ export function FooterSection() {
   ];
 
   const contactInfo = [
-    { label: "Email", value: "support@flightmafia.com", capitalize: false }
+    { label: "Email", value: "support@flightwatch.com", capitalize: false }
   ];
 
   return (
@@ -27,7 +27,7 @@ export function FooterSection() {
                 <div className="w-6 h-6 absolute top-1 left-1 border-2 border-brand rounded-sm" />
               </div>
               <div className="text-black text-2xl font-bold font-sans">
-                FLIGHTMAFIA
+                FLIGHTWATCH
               </div>
             </div>
             <p className="text-black font-sans max-w-64">
